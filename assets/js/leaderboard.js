@@ -85,7 +85,7 @@ export async function mount(el) {
     h('div', { class: 'lb__top' }, tabs, h('div', { class: 'lb__controls' }, groupChips, keep, primary)),
     h('div', { class: 'lb__meta' }, caption, legend, colset),
     groupNote, hintEl, scroll,
-    h('div', { class: 'lb__foot' }, h('p', { class: 'lb__sort' }, L.sort_hint, ' Best bold, second underlined; ', icon('warn'), ' few episodes, not ranked.'), notes));
+    h('div', { class: 'lb__foot' }, h('p', { class: 'lb__sort' }, L.sort_hint, ' Best bold, second underlined.'), notes));
 
   /* ------------------------------------------------ helpers */
   function viewOf(id) { return views.find((v) => v.id === id); }
