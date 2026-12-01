@@ -8,15 +8,13 @@
 
 <img src="assets/banner.png" width="72%" />
 
-<h1>
+<h2>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/surgent-mark-white.svg">
-  <img src="assets/surgent-mark.svg" alt="" height="44" align="top">
+  <img src="assets/surgent-mark.svg" alt="" height="30" align="top">
 </picture>
-SURGENT
-</h1>
-
-<h3><i>A Benchmark for Tool-Using Agents on Cataract Surgical Videos</i></h3>
+SURGENT: A Benchmark for Tool-Using Agents on Cataract Surgical Videos
+</h2>
 
 <p>
 <a href="https://www.tajamulashraf.com/">Tajamul Ashraf</a><sup>1</sup> &nbsp;·&nbsp;
