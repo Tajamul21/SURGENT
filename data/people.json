@@ -1,16 +1,72 @@
 {
   "authors": [
-    {"name": "Tajamul Ashraf", "slug": "tajamul-ashraf", "photo": "assets/authors/tajamul-ashraf.webp", "photo_2x": "assets/authors/tajamul-ashraf@2x.webp", "url": "https://www.tajamulashraf.com/"},
-    {"name": "Tomas A. Cort", "slug": "tomas-a-cort", "photo": null, "photo_2x": null, "url": null},
-    {"name": "Ibrahim Dehshini Ali", "slug": "ibrahim-dehshini-ali", "photo": null, "photo_2x": null, "url": "https://orcid.org/0009-0004-7198-8607"},
-    {"name": "Shameema Sikder", "slug": "shameema-sikder", "photo": "assets/authors/shameema-sikder.webp", "photo_2x": "assets/authors/shameema-sikder@2x.webp", "url": "https://profiles.hopkinsmedicine.org/provider/shameema-sikder/2704317"},
-    {"name": "S. Swaroop Vedula", "slug": "s-swaroop-vedula", "photo": "assets/authors/s-swaroop-vedula.webp", "photo_2x": "assets/authors/s-swaroop-vedula@2x.webp", "url": "https://malonecenter.jhu.edu/people/swaroop-vedula/"},
-    {"name": "Daniel Khashabi", "slug": "daniel-khashabi", "photo": "assets/authors/daniel-khashabi.webp", "photo_2x": "assets/authors/daniel-khashabi@2x.webp", "url": "https://danielkhashabi.com/"},
-    {"name": "Vishal M. Patel", "slug": "vishal-m-patel", "photo": "assets/authors/vishal-m-patel.webp", "photo_2x": "assets/authors/vishal-m-patel@2x.webp", "url": "https://engineering.jhu.edu/vpatel36/"}
+    {
+      "name": "Tajamul Ashraf",
+      "slug": "tajamul-ashraf",
+      "photo": "assets/authors/tajamul-ashraf.webp",
+      "photo_2x": "assets/authors/tajamul-ashraf@2x.webp",
+      "url": "https://www.tajamulashraf.com/"
+    },
+    {
+      "name": "Tomas A. Cort",
+      "slug": "tomas-a-cort",
+      "photo": "assets/authors/tomas-a-cort.webp",
+      "photo_2x": "assets/authors/tomas-a-cort@2x.webp",
+      "url": null
+    },
+    {
+      "name": "Ibrahim Dehshini Ali",
+      "slug": "ibrahim-dehshini-ali",
+      "photo": "assets/authors/ibrahim-dehshini-ali.webp",
+      "photo_2x": "assets/authors/ibrahim-dehshini-ali@2x.webp",
+      "url": "https://orcid.org/0009-0004-7198-8607"
+    },
+    {
+      "name": "Shameema Sikder",
+      "slug": "shameema-sikder",
+      "photo": "assets/authors/shameema-sikder.webp",
+      "photo_2x": "assets/authors/shameema-sikder@2x.webp",
+      "url": "https://profiles.hopkinsmedicine.org/provider/shameema-sikder/2704317"
+    },
+    {
+      "name": "S. Swaroop Vedula",
+      "slug": "s-swaroop-vedula",
+      "photo": "assets/authors/s-swaroop-vedula.webp",
+      "photo_2x": "assets/authors/s-swaroop-vedula@2x.webp",
+      "url": "https://malonecenter.jhu.edu/people/swaroop-vedula/"
+    },
+    {
+      "name": "Daniel Khashabi",
+      "slug": "daniel-khashabi",
+      "photo": "assets/authors/daniel-khashabi.webp",
+      "photo_2x": "assets/authors/daniel-khashabi@2x.webp",
+      "url": "https://danielkhashabi.com/"
+    },
+    {
+      "name": "Vishal M. Patel",
+      "slug": "vishal-m-patel",
+      "photo": "assets/authors/vishal-m-patel.webp",
+      "photo_2x": "assets/authors/vishal-m-patel@2x.webp",
+      "url": "https://engineering.jhu.edu/vpatel36/"
+    }
   ],
   "logos": [
-    {"aff": 1, "name": "Johns Hopkins University", "src": "assets/logos/jhu-logo-horizontal-blue.svg", "src_dark": "assets/logos/jhu-logo-horizontal-white.svg", "w": 257, "h": 78},
-    {"aff": 2, "name": "Wilmer Eye Institute, Johns Hopkins University", "src": null, "src_dark": null, "w": null, "h": null}
+    {
+      "aff": 1,
+      "name": "Johns Hopkins University",
+      "src": "assets/logos/jhu-logo-horizontal-blue.svg",
+      "src_dark": "assets/logos/jhu-logo-horizontal-white.svg",
+      "w": 257,
+      "h": 78
+    },
+    {
+      "aff": 2,
+      "name": "Wilmer Eye Institute, Johns Hopkins University",
+      "src": null,
+      "src_dark": null,
+      "w": null,
+      "h": null
+    }
   ],
   "credits": "Photos: official Johns Hopkins University and Johns Hopkins Medicine profile pages, and the first author's homepage. The Johns Hopkins University logo is a trademark of The Johns Hopkins University, shown unaltered only to identify the authors' affiliation; this does not imply endorsement."
 }
