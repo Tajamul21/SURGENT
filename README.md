@@ -12,31 +12,25 @@
 
 <h3><i>A Benchmark for Tool-Using Agents on Cataract Surgical Videos</i></h3>
 
+<p>
 <a href="https://www.tajamulashraf.com/">Tajamul Ashraf</a><sup>1</sup> &nbsp;·&nbsp;
 Tomas A. Cort<sup>2</sup> &nbsp;·&nbsp;
 <a href="https://orcid.org/0009-0004-7198-8607">Ibrahim Dehshini Ali</a><sup>2</sup> &nbsp;·&nbsp;
-<a href="https://profiles.hopkinsmedicine.org/provider/shameema-sikder/2704317">Shameema Sikder</a><sup>2,3</sup>
-<br>
+<a href="https://profiles.hopkinsmedicine.org/provider/shameema-sikder/2704317">Shameema Sikder</a><sup>2,3</sup><br>
 <a href="https://malonecenter.jhu.edu/people/swaroop-vedula/">S. Swaroop Vedula</a><sup>3</sup> &nbsp;·&nbsp;
 <a href="https://danielkhashabi.com/">Daniel Khashabi</a><sup>1</sup> &nbsp;·&nbsp;
 <a href="https://engineering.jhu.edu/vpatel36/">Vishal M. Patel</a><sup>1,4</sup>
-
-<br><br>
-
-<sub>
-<sup>1</sup> Department of Computer Science &nbsp;&nbsp;
-<sup>2</sup> Wilmer Eye Institute
-<br>
-<sup>3</sup> Malone Center for Engineering in Healthcare &nbsp;&nbsp;
-<sup>4</sup> Department of Electrical and Computer Engineering
-</sub>
-
-<br><br>
-
+</p>
+<p><sub>
+<sup>1</sup> Department of Computer Science &nbsp;&nbsp; <sup>2</sup> Wilmer Eye Institute<br>
+<sup>3</sup> Malone Center for Engineering in Healthcare &nbsp;&nbsp; <sup>4</sup> Department of Electrical and Computer Engineering
+</sub></p>
+<p>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/jhu-logo-horizontal-white.svg">
   <img src="assets/jhu-logo-horizontal-blue.svg" alt="Johns Hopkins University" width="240">
 </picture>
+</p>
 
 </div>
 
