@@ -26,9 +26,9 @@
 <link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/surgent.css?v=202612011218">
-<script src="assets/js/theme-init.js?v=202612011218"></script>
-<script type="module" src="assets/js/main.js?v=202612011218"></script>
+<link rel="stylesheet" href="assets/css/surgent.css?v=202612011221">
+<script src="assets/js/theme-init.js?v=202612011221"></script>
+<script type="module" src="assets/js/main.js?v=202612011221"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -197,7 +197,8 @@
     </div>
     <div class="bib bib--placeholder" data-site="bibtex">
       <div class="bib__bar"><span>BibTeX · preview</span>
-        <button class="pill pill--quiet" type="button" data-copy="#bibtex" disabled aria-disabled="true"><svg class="ic" viewBox="0 0 14 14" aria-hidden="true"><rect x="4.5" y="4.5" width="7" height="7" rx="1.4"/><path d="M9.5 2.5h-6a1 1 0 0 0-1 1v6"/></svg><span>Copy BibTeX</span></button></div>
+        <button class="pill pill--quiet" type="button" data-copy="#bibtex" disabled aria-disabled="true"><svg class="ic" viewBox="0 0 14 14" aria-hidden="true"><rect x="4.5" y="4.5" width="7" height="7" rx="1.4"/><path d="M9.5 2.5h-6a1 1 0 0 0-1 1v6"/></svg><span>Copy BibTeX</span></button>
+        <a class="pill pill--quiet" href="surgent.bib" download="surgent.bib"><svg class="ic" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6h7M6.5 3l3 3-3 3"/></svg><span>Download .bib</span></a></div>
       <p class="bib__note" data-bib-note>The BibTeX entry arrives with the arXiv version.</p><pre class="bib__code" id="bibtex" tabindex="0">@article{ashraf2026surgent,
   title   = {{SURGENT}: A Benchmark for Tool-Using Agents on Cataract Surgical Videos},
   author  = {Tajamul Ashraf and Tomas A. Cort and Ibrahim Dehshini Ali and
@@ -212,8 +213,7 @@
 </main>
 <footer class="foot" id="footer">
   <div class="shell">
-    <ul class="foot__logos" data-site="logos" aria-label="Affiliations"><li><img class="logo logo--light" src="assets/logos/jhu-logo-horizontal-blue.svg" width="257" height="78" alt="Johns Hopkins University" loading="lazy"><img class="logo logo--dark" src="assets/logos/jhu-logo-horizontal-white.svg" width="257" height="78" alt="" loading="lazy"></li></ul>
-    <p class="foot__end"><span>SURGENT</span><a href="#overview">Back to top</a></p>
+    <div class="foot__end"><span>SURGENT</span><ul class="foot__logos" aria-label="Affiliation"><li><img class="logo logo--light" src="assets/logos/jhu-logo-horizontal-blue.svg" width="257" height="78" alt="Johns Hopkins University" loading="lazy"><img class="logo logo--dark" src="assets/logos/jhu-logo-horizontal-white.svg" width="257" height="78" alt="" loading="lazy"></li></ul><a href="#overview">Back to top</a></div>
   </div>
 </footer>
 <div class="tooltip" id="tooltip" role="tooltip" hidden></div>
