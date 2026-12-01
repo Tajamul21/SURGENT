@@ -1,0 +1,8 @@
+# The surgical tool server (Python 3.11). Install GTA's AgentLego first: https://github.com/open-compass/GTA
+torch
+torchvision          # RAFT optical flow
+transformers         # Grounding DINO, SAM 2
+easyocr
+opencv-python
+pillow
+requests

@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.ipynb_checkpoints/
+.DS_Store
+# runs, data and media stay out of git
+outputs/
+opencompass/outputs/
+opencompass/data/
+*.mp4
+*.parquet
+.env

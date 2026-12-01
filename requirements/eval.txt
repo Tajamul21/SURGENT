@@ -1,0 +1,13 @@
+# OpenCompass runs, scoring, the reasoning judge and the analyses (Python 3.10)
+# Install GTA's OpenCompass first: https://github.com/open-compass/GTA
+lagent
+transformers
+sentence-transformers
+opencv-python
+requests
+numpy
+pandas
+scipy
+scikit-learn
+matplotlib
+tqdm
