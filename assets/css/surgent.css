@@ -1121,3 +1121,6 @@ td.h--end-1 { background-color: rgb(var(--h-end) / .04); } td.h--end-2 { backgro
 /* author: no paper-location labels ("Table 4", "Sec. 4.3") anywhere on the site */
 .stat__src, .cap--src, .finding .src, p.src { display: none !important; }
 .tab small, .scard__fig { display: none !important; }
+/* author: one affiliation per line */
+.affils .affil { flex-basis: 100%; }
+@media (min-width: 700px) { .affils .affil span { white-space: nowrap; } }
