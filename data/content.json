@@ -1,0 +1,1350 @@
+{
+ "_about": "Words of the SURGENT project site, written from the SURGENT paper (main text and supplement). Numbers inside sentences are as printed in the paper; tables and charts take their numbers from the site's other data files. Model names, question types, evaluation modes and metric names follow the paper.",
+ "updated": "2026-11-30",
+ "nav": {
+  "benchmark": "Benchmark",
+  "leaderboard": "Leaderboard",
+  "findings": "Findings",
+  "explorer": "Explorer",
+  "examples": "Examples",
+  "cite": "Cite",
+  "paper": "Paper",
+  "code": "Code",
+  "data": "Data"
+ },
+ "hero": {
+  "eyebrow": "A benchmark for tool-using agents on surgical video",
+  "name": "SURGENT",
+  "title": "SURGENT: A Benchmark for Tool-Using Agents on Cataract Surgical Videos",
+  "subtitle": "A Benchmark for Tool-Using Agents on Cataract Surgical Videos",
+  "question": "Can tool-using agents find the evidence in a surgical video?",
+  "claim": "SURGENT has 1,905 clinician-verified tasks on cataract surgery videos. Even the strongest tool-using agents answer fewer than half of the questions (46.0%, on the 200-task subset); open-weight agents at most 31.4%.",
+  "summary": "SURGENT asks tool-using agents the kind of questions surgeons ask when they review recorded cataract operations, such as when a complication began or how long a step took. Each of its 1,905 tasks on 537 videos comes with a clinician-verified solution: an executable sequence of tool calls that leads to the answer. Across 17 vision-language models (VLMs), the strongest agents answer fewer than half of the questions (46.0%, on the 200-task subset), and open-weight agents gain up to 48 points when given the verified evidence: finding the evidence, not reasoning over it, is the main bottleneck.",
+  "cta": {
+   "explore": "Explore the answers",
+   "leaderboard": "See the leaderboard",
+   "paper": "Paper",
+   "code": "Code",
+   "data": "Data"
+  },
+  "abstract_heading": "Abstract",
+  "abstract": "Surgeons improve by reviewing recorded operations, and the questions they ask there can rarely be answered from a single frame: Did the capsulorhexis stay controlled? When did the complication begin? How long did each step take? Answering them means searching a long procedure for a brief moment, inspecting and measuring what happens there, and judging it against how the operation should unfold. Tool-using agents are built for exactly this kind of active investigation, yet no benchmark tests whether they can carry it out on surgical video. We introduce SURGENT, a benchmark for tool-using agents on surgical video, developed with surgeons and built on cataract surgery, one of the most common operations worldwide. SURGENT contains 1,905 tasks that probe situation awareness, surgical technique, intraoperative events, and temporal reasoning. Every task comes with a clinician-verified, executable trajectory over 20 diverse tools for temporal search, perception, spatial localization, measurement, and knowledge retrieval, totalling 9,198 verified steps. We evaluate agents in three complementary modes: predicting each next step from a verified history, solving each task end to end with live tool outputs, and auditing whether their reasoning is grounded in evidence and consistent with the surgical workflow. Benchmarking 17 general, medical, and proprietary vision-language models, we find that the strongest agents answer fewer than half of the questions (46.0%) and open-weight agents at most 31.4%. When given oracle clinician-verified evidence, open-weight agents gain up to 48 points, indicating that finding the evidence, rather than reasoning over it, is the main bottleneck."
+ },
+ "teaser": {
+  "figure": "Figure 1",
+  "type": "Intraoperative events",
+  "surgeon_asks_label": "Surgeon asks",
+  "question": "What happened in the eye during cortical removal?",
+  "input_label": "Input",
+  "input": "Full procedure. The agent sees 32 evenly spaced frames.",
+  "trajectory_label": "Clinician-verified trajectory",
+  "labels": {
+   "agent": "Agent",
+   "tool_call": "Tool call",
+   "output": "Output",
+   "answer": "Answer"
+  },
+  "steps": [
+   {
+    "n": 1,
+    "tool": "PhaseRecognition",
+    "answer_state": "undecided",
+    "agent": "Locate cortical removal before looking for a complication.",
+    "call": "PhaseRecognition(\"case_2057.mp4\")",
+    "output": "Phaco 106.6–237.9 s, Irrigation and aspiration 237.9–418.3 s, Lens implant 500.3–533.1 s"
+   },
+   {
+    "n": 2,
+    "tool": "EventDetection",
+    "answer_state": "working",
+    "agent": "Cortical removal is the I/A phase; test it for posterior capsule rupture.",
+    "call": "EventDetection(\"case_2057.mp4\", 237.9–418.3 s)",
+    "output": "posterior capsule rupture detected at 311.1–314.9 s"
+   },
+   {
+    "n": 3,
+    "tool": "VideoDescription",
+    "answer_state": "confirmed",
+    "agent": "Confirm it in context, not lens fragments or lens insertion.",
+    "call": "VideoDescription(\"case_2057.mp4\", 303–323 s)",
+    "output": "Fine linear folds across the capsule; a cannula enters, then bubbles appear in the anterior chamber"
+   }
+  ],
+  "verified_answer_label": "Verified answer",
+  "verified_answer": "posterior capsule ruptured",
+  "caption": "Each step shows the agent's reasoning, the exact tool call and the returned output, and the answer is updated as evidence accumulates. Both the trajectory and the answer are clinician-verified.",
+  "source": "Cataract-1K",
+  "footnote": "I/A: irrigation and aspiration, the phase in which the remaining lens cortex is removed.",
+  "note": "This question is not in the 200-task subset, so the explorer shows it for the 14 open-weight models only."
+ },
+ "key_numbers": {
+  "heading": "SURGENT in numbers",
+  "items": [
+   {
+    "value": "1,905",
+    "label": "tasks",
+    "detail": "593 situation awareness, 344 intraoperative events, 797 temporal reasoning, 171 surgical technique",
+    "ref": "Table 2"
+   },
+   {
+    "value": "537",
+    "label": "cataract videos",
+    "detail": "509 full procedures and 28 capsulorhexis clips, 64.8 h in total",
+    "ref": "Table 2"
+   },
+   {
+    "value": "9,198",
+    "label": "verified steps",
+    "detail": "7,293 tool calls and 1,905 answer steps",
+    "ref": "Table 2"
+   },
+   {
+    "value": "20",
+    "label": "tools",
+    "detail": "in 5 categories; 15 appear in the reference trajectories",
+    "ref": "Sec. 3.5, Table 6"
+   },
+   {
+    "value": "17",
+    "label": "VLM agents",
+    "detail": "10 general open-weight, 4 medical and 3 proprietary models",
+    "ref": "Sec. 4.1"
+   },
+   {
+    "value": "46.0%",
+    "label": "best end-to-end accuracy",
+    "detail": "GPT-6 Astra, on the 200-task subset",
+    "ref": "Table 4"
+   },
+   {
+    "value": "31.4%",
+    "label": "best open-weight accuracy",
+    "detail": "Gemma-4-31B, on all 1,905 tasks",
+    "ref": "Table 4"
+   },
+   {
+    "value": "+48",
+    "label": "points from the verified evidence",
+    "detail": "the largest open-weight gain over end-to-end accuracy",
+    "ref": "Abstract, Table 16",
+    "short": "the largest open-weight gain"
+   },
+   {
+    "value": "25.0%",
+    "label": "of right answers are grounded",
+    "detail": "pooled over all 17 models",
+    "ref": "Sec. 4.3",
+    "short": "pooled over all 17 models"
+   },
+   {
+    "value": "64.8 h",
+    "label": "of footage",
+    "detail": "full procedures and clips from Cataract-1K, Cataract-101 and Cataract-LMM",
+    "ref": "Table 2"
+   }
+  ]
+ },
+ "why": {
+  "kicker": "Motivation",
+  "heading": "Why surgical video",
+  "questions": [
+   "Did the capsulorhexis stay controlled?",
+   "When did the complication begin?",
+   "How long did each step take?"
+  ],
+  "paragraphs": [
+   "Cataract is the leading cause of blindness worldwide, and surgery is the only treatment. More than 20 million cataract operations are performed each year, yet the supply of surgeons grows slowly.",
+   "Surgeons improve by reviewing recorded operations, and the questions they ask there can rarely be answered from a single frame. Answering them means searching a long procedure for a brief moment, inspecting and measuring what happens there, and judging it against how the operation should unfold.",
+   "Tool-using agents are built for this kind of active investigation, yet no benchmark tests whether they can carry it out on surgical video. On surgical video, evidence is temporal and sparse, so an agent is only as good as its ability to find the right window.",
+   "An agent sees 32 frames of the video. They are 0.7–1.6 s apart on a clip, but 14 s apart on an average procedure and 53 s apart on the longest, so on full procedures they often miss a brief event that the agent must find with tools."
+  ],
+  "gap": "General tool-agent benchmarks, cataract and ophthalmic surgery datasets, and medical question-answering and agent benchmarks each cover part of this. None combines surgical video, executable tools and clinician-verified trajectories.",
+  "contributions_heading": "Contributions",
+  "contributions": [
+   "SURGENT, to our knowledge the first surgical video benchmark that pairs clinician-grounded questions with clinician-verified, executable tool trajectories: 1,905 tasks on 537 cataract videos, with 9,198 verified steps.",
+   "An executable surgical tool suite and harness with 20 tools, fixed tool settings, and video-aware argument matching, so that all agents are compared under identical tools and prompts.",
+   "A three-mode evaluation protocol that separates process-level tool use, end-to-end task success, and the soundness of surgical reasoning, and uses verified evidence windows to test whether each correct answer is grounded and where each failure begins.",
+   "A study of 17 VLM agents showing that they fail at finding evidence rather than reading it (up to 48 points gained from verified evidence), and that only 25.0% of correct answers are grounded."
+  ]
+ },
+ "comparison": {
+  "heading": "How SURGENT compares",
+  "caption": "Table 1. Benchmarks and datasets by five properties: clinical queries, agentic tasks, surgical video tools, video inputs and surgical reasoning. SURGENT is the only one with all five.",
+  "yes": "Yes",
+  "no": "No"
+ },
+ "benchmark": {
+  "kicker": "The benchmark",
+  "heading": "1,905 tasks with clinician-verified trajectories",
+  "lead": "SURGENT contains 1,905 tasks on 537 cataract videos: 509 full procedures and 28 capsulorhexis clips, 64.8 hours from Cataract-1K, Cataract-101 and Cataract-LMM. It was developed with surgeons and built on cataract surgery, one of the most common operations worldwide.",
+  "task_heading": "What a task is",
+  "task": [
+   "Each task pairs a video with a question, a reference answer and a reference trajectory over a shared library of 20 tools.",
+   "The agent sees the video as 32 evenly spaced frames of at most 768 px. The question never names the tools to use or the order in which to use them.",
+   "The reference trajectory lists, for each step, the reasoning, the tool, its arguments and its output, then the final answer. It is clinician-verified and shows one sound way to reach the answer."
+  ],
+  "stats_heading": "Statistics",
+  "stats_caption": "Table 2. Benchmark statistics.",
+  "stats": [
+   "Videos last 0.6–28.3 min, 7.6 min on average; clips last 22–50 s.",
+   "1,308 questions are objective and 597 open-ended.",
+   "Each reference trajectory makes 3–8 tool calls, 3.83 on average.",
+   "Of the 7,293 reference tool calls, 55.8% are temporal, 26.0% perception, 10.4% spatial, 6.9% measurement and 0.9% knowledge.",
+   "All but two tasks combine at least two tool categories, most often temporal with perception (35%), with perception and spatial (28%), or with perception and measurement (20%)."
+  ]
+ },
+ "question_types": {
+  "heading": "Four question types",
+  "lead": "Each type comes from a different kind of clinician input.",
+  "caption": "Figure 2. The four question types, each with a clinician query, the tool chain of its verified trajectory and the verified answer.",
+  "letters": "T temporal, P perception, S spatial, M measurement.",
+  "items": [
+   {
+    "id": "situation_awareness",
+    "name": "Situation awareness",
+    "n": "593",
+    "video": "Capsulorhexis clips (Cataract-1K)",
+    "line": "An expert cataract surgeon wrote the questions and reference answers on capsulorhexis clips, both objective and open-ended."
+   },
+   {
+    "id": "surgical_technique",
+    "name": "Surgical technique",
+    "n": "171",
+    "video": "Full procedures (Cataract-LMM, Cataract-101)",
+    "line": "GPT-6 Astra drafted question-answer pairs; clinicians reviewed every pair, corrected or rewrote it, and discarded unanswerable ones."
+   },
+   {
+    "id": "intraoperative_events",
+    "name": "Intraoperative events",
+    "n": "344",
+    "video": "Full procedures (Cataract-1K)",
+    "line": "Built from clinicians' comments on notable moments while annotating full procedures. The question names the surrounding context, not the event."
+   },
+   {
+    "id": "temporal_reasoning",
+    "name": "Temporal reasoning",
+    "n": "797",
+    "video": "Full procedures (Cataract-1K)",
+    "line": "Built from clinician-annotated phase timelines. Answers are computed from the timestamps and checked by clinicians and technical annotators."
+   }
+  ]
+ },
+ "curation": {
+  "heading": "How each trajectory is verified",
+  "lead": "Every reference trajectory should be minimal and reproducible. Each one passes three stages.",
+  "stages": [
+   {
+    "n": 1,
+    "name": "LMM drafting",
+    "text": "GPT-6 Astra, a large multimodal model (LMM), drafts a candidate trajectory from the video, the question, the reference answer and the tool library. The drafts often take detours: they extract and describe key frames before localizing the relevant phase, pass time windows that miss the step by several seconds, or chain segmentation and measurement where a single description would suffice."
+   },
+   {
+    "n": 2,
+    "name": "Technical annotation",
+    "text": "Annotators make each draft executable and minimal. They check the tool, the arguments and the reasoning against each output, remove steps, correct time windows, execute the trajectory against the released tools and store every call and output."
+   },
+   {
+    "n": 3,
+    "name": "Clinical verification",
+    "text": "Clinicians check that each step inspects a clinically meaningful part of the video, that its output is read correctly, that the step order respects the surgical workflow and that the answer follows from the evidence. Otherwise they revise the trajectory or return it."
+   }
+  ],
+  "review_stat": {
+   "value": "99.2%",
+   "label": "of reviewed reasoning steps accepted",
+   "detail": "6,087 of 6,139 steps in 1,528 trajectories"
+  },
+  "review_heading": "The clinical review in numbers",
+  "review": [
+   "An ophthalmologist reviewed 6,139 reasoning steps in 1,528 trajectories one by one: 6,087 were accepted (99.2%), 47 flagged and 5 marked wrong.",
+   "Of 448 candidate-generated questions on 150 videos, 393 were rated correct, 37 incorrect, 12 partially correct and 6 not verifiable; 215 were kept.",
+   "19 situation-awareness trajectories were regenerated (17 kept, 2 removed), and 10 event questions were removed.",
+   "Compared with the GPT-6 Astra drafts, all 17 regenerated trajectories changed their time windows, 16 their tool sequence and 13 their tool set; no reference answer changed. The verified windows reach the end of the clip in 15 of 17, the drafts in only 7.",
+   "The annotation team was two clinicians and one technical annotator; question and trajectory annotation took 120 hours."
+  ],
+  "figure3": {
+   "figure": "Figure 3",
+   "heading": "A draft next to its clinician-annotated version",
+   "caption": "Figure 3. GPT-6 Astra's draft and the clinician-annotated trajectory for the same question.",
+   "type": "Situation awareness",
+   "video": "Capsulorhexis clip, 32 s; the instrument exits at 30–32 s",
+   "source": "Cataract-1K",
+   "question": "How carefully was the instrument removed through the cornea?",
+   "answer": "The instrument was removed from the eye without rotating it to avoid damage to the wound.",
+   "draft": {
+    "label": "GPT-6 Astra draft",
+    "flags": "2 clinician flags",
+    "steps": [
+     {
+      "tool": "TemporalGrounding",
+      "call": "TemporalGrounding(clip, “instrument is removed”, 0–32 s, every 1 s)",
+      "output": "withdrawal not found"
+     },
+     {
+      "tool": "InstrumentDetection",
+      "call": "InstrumentDetection(frame_030.jpg, [“surgical instrument”])",
+      "output": "surgical instrument 0.98"
+     },
+     {
+      "tool": "RegionAttributeDescription",
+      "call": "RegionAttributeDescription(frame_030.jpg, tip and shaft vs. wound)",
+      "output": "Tip still over the capsule; shaft through the wound."
+     }
+    ],
+    "clinician_notes_label": "Clinician",
+    "clinician_notes": [
+     "Withdrawal occurs near 31 s; it concludes there is none.",
+     "The video does show the exit, at 30–32 s."
+    ],
+    "verdict": "Answer unsupported: ends with the given answer, but its steps never saw the exit."
+   },
+   "verified": {
+    "label": "Clinician annotated",
+    "flags": "0 flags",
+    "steps": [
+     {
+      "tool": "InstrumentDetection",
+      "call": "InstrumentDetection(frame_030.jpg, [cystotome, capsulorhexis forceps])",
+      "output": "cystotome 0.94"
+     },
+     {
+      "tool": "TemporalGrounding",
+      "call": "TemporalGrounding(clip, “cystotome withdrawn through the incision”, 28–32 s, every 0.1 s)",
+      "output": "withdrawal at 30.0–32.0 s"
+     },
+     {
+      "tool": "VideoDescription",
+      "call": "VideoDescription(clip, 30–32 s)",
+      "output": "Tip leaves the pupil; shaft exits the lower-right wound; no twisting seen (rotation not fully resolvable)."
+     }
+    ],
+    "verdict": "Answer supported: exit found and inspected at 30–32 s."
+   }
+  }
+ },
+ "tools": {
+  "heading": "20 tools in five categories",
+  "lead": "Every agent gets the same 20 tools with fixed settings. 15 of them appear in the reference trajectories. The other five (VideoClip, OCR, VideoOCR, DrawBox, PubMedSearch) are offered to every agent but needed by no reference, so they test whether an agent ignores tools that do not serve the question.",
+  "categories": [
+   {
+    "id": "temporal",
+    "letter": "T",
+    "name": "Temporal search",
+    "share": "55.8% of reference calls",
+    "line": "Find when something happens: phases (PhaseRecognition), described moments (TemporalGrounding) and events (EventDetection); extract key frames (KeyFrame) or cut clips (VideoClip)."
+   },
+   {
+    "id": "perception",
+    "letter": "P",
+    "name": "Perception",
+    "share": "26.0% of reference calls",
+    "line": "Describe a video window (VideoDescription), a frame (ImageDescription) or a region of a frame (RegionAttributeDescription); read text (OCR, VideoOCR)."
+   },
+   {
+    "id": "spatial",
+    "letter": "S",
+    "name": "Spatial localization",
+    "share": "10.4% of reference calls",
+    "line": "Detect instruments (InstrumentDetection), segment anatomy (AnatomySegmentation) and draw boxes (DrawBox)."
+   },
+   {
+    "id": "measurement",
+    "letter": "M",
+    "name": "Measurement",
+    "share": "6.9% of reference calls",
+    "line": "Measure in millimetres (Measure), track instruments (ToolTracking), estimate motion (MotionAnalysis), count objects (CountGivenObject) and compute (Calculator)."
+   },
+   {
+    "id": "knowledge",
+    "letter": "K",
+    "name": "Knowledge retrieval",
+    "share": "0.9% of reference calls",
+    "line": "Search PubMed (PubMedSearch) and the web (GoogleSearch)."
+   }
+  ],
+  "shared_vlm_heading": "One tool VLM for every agent",
+  "shared_vlm": "The description, phase, event and grounding tools share one tool VLM, Qwen3-VL-32B, so identical calls return identical outputs for every agent. Detection, segmentation, tracking and optical flow use dedicated models (Grounding DINO, SAM 2, RAFT).",
+  "details": [
+   "Video tools sample frames evenly from the requested window: 48 for PhaseRecognition and EventDetection, 32 for TemporalGrounding, 16 for VideoDescription.",
+   "Measure converts pixels to millimetres, taking the limbus diameter as 11.7 mm. ToolTracking runs the detector at 2 frames per second on at most 120 frames.",
+   "The suite is packaged with AgentLego for reuse with any Lagent agent."
+  ],
+  "table_caption": "Table 6. The 20 tools, their backends and their number of calls in the 7,293 reference tool calls.",
+  "unused_label": "Used by no reference trajectory",
+  "columns": {
+   "tool": "Tool",
+   "backend": "Backend",
+   "ref_calls": "Reference calls"
+  }
+ },
+ "setup": {
+  "heading": "Agents and harness",
+  "paragraphs": [
+   "17 VLMs act as agent controllers. Three are proprietary models, run through their APIs (application programming interfaces): Claude-Opus-5.5, Gemini-3.1 Pro and GPT-6 Astra. The other 14 are open-weight: 10 general and 4 medical.",
+   "The open-weight models range from 4 to 38 billion parameters, plus Llama-4-Scout, a mixture-of-experts (MoE) model with 17 billion active and 109 billion total parameters, served with 4-bit weights.",
+   "Every agent runs the same ReAct loop, which alternates reasoning and tool calls, in Lagent within OpenCompass, with the same system prompt, tool descriptions and in-context format, temperature 0 and a limit of 10 turns.",
+   "The video arrives as 32 still images spaced evenly across the whole video, each the middle of one of 32 equal parts, at most 768 px and with timestamps. Tools read the video file itself.",
+   "The proprietary models run on a fixed 200-task subset, the open-weight models on all 1,905 tasks."
+  ]
+ },
+ "evaluation": {
+  "heading": "Three evaluation modes",
+  "lead": "We evaluate agents in three complementary modes: predicting each next step from a verified history, solving each task end to end with live tool outputs, and auditing whether their reasoning is grounded in evidence and consistent with the surgical workflow.",
+  "modes": [
+   {
+    "id": "process_level",
+    "name": "Process-level",
+    "setting": "Verified history, nothing executed",
+    "line": "The agent gets the question, the 32 frames, the task's tools and the verified history up to step n, and predicts step n+1. Nothing is executed.",
+    "metrics": [
+     "Inst",
+     "Tool",
+     "Arg",
+     "Summ"
+    ],
+    "detail": "Arguments are matched by type: times within 1 s, windows and boxes at an IoU (intersection over union) of at least 0.5, instrument names as sets, and free text by NLI (natural language inference). Summ. (summary accuracy) scores the answer given after the complete verified history."
+   },
+   {
+    "id": "end_to_end",
+    "name": "End-to-end",
+    "setting": "Real tools, up to 10 turns",
+    "line": "The agent solves the task with real tool outputs, using any of the 20 tools, in up to 10 turns.",
+    "metrics": [
+     "Ans",
+     "T",
+     "P",
+     "S",
+     "M"
+    ],
+    "detail": "Objective answers are matched against a keyword whitelist, time answers must fall within a tolerance, and open-ended answers are checked by NLI entailment (DeBERTa-v3-large) against the clinician reference. Tool choice is scored by F1 (the harmonic mean of precision and recall) per category against the verified calls. An episode that does not end with a final answer scores 0."
+   },
+   {
+    "id": "surgical_reasoning",
+    "name": "Surgical-reasoning",
+    "setting": "A judge audits the end-to-end trajectories",
+    "line": "An LLM (large language model) judge, blind to the agent's identity, audits each end-to-end trajectory against the verified trajectory and the reference answers.",
+    "metrics": [
+     "EG",
+     "SWC",
+     "IAF",
+     "CFR",
+     "ABS",
+     "SCR"
+    ],
+    "detail": "Gemini 2.5 Flash Lite rates each metric from 0 to 1, anchored at 0, 0.25, 0.5, 0.75 and 1; scores are reported on 0–100. For CFR the judge sees only the final answer and the references, for ABS only the trajectory. ABS applies only to episodes where the agent attempted at least one tool step and every step failed. Qwen3.5-27B repeats the audit as a second judge, and two clinicians rate a subset."
+   }
+  ],
+  "grounding_heading": "Grounded answers",
+  "grounding": [
+   "The evidence window of a task is the narrowest time window among the calls of its verified trajectory; a frame counts as ±1 s.",
+   "A successful call grounds the answer if its window overlaps the evidence window and is localized, covering at most max(60 s, 25%) of the video. On clips, a right answer counts as grounded when the judge's evidence grounding (EG) score is at least 0.5.",
+   "An answer that is not grounded, but where one of the 32 input frames fell in the evidence window, is marked “input frame”."
+  ],
+  "chain_heading": "Where the chain breaks",
+  "chain_lead": "Each wrong end-to-end episode gets the first reason that matches:",
+  "chain": [
+   {
+    "id": "no_tool_call",
+    "name": "No tool call",
+    "line": "The agent never calls a tool."
+   },
+   {
+    "id": "every_call_failed",
+    "name": "Every call failed",
+    "line": "The agent calls tools, but every call fails."
+   },
+   {
+    "id": "wrong_tools",
+    "name": "Wrong tools",
+    "line": "No successful call used a tool of the verified trajectory."
+   },
+   {
+    "id": "missed_the_moment",
+    "name": "Missed the moment",
+    "line": "On full procedures, no successful call reached the evidence window."
+   },
+   {
+    "id": "misread",
+    "name": "Misread",
+    "line": "The evidence was obtained, but the answer is wrong."
+   }
+  ]
+ },
+ "metrics": {
+  "heading": "Metrics",
+  "caption": "Metric names as in Table 3; definitions summarised from the judge rubric and the scoring code. Judge scores are shown on 0–100.",
+  "groups": {
+   "process_level": "Process-level",
+   "end_to_end": "End-to-end",
+   "reasoning_quality": "Surgical-reasoning: reasoning quality",
+   "behaviour": "Surgical-reasoning: behaviour"
+  },
+  "items": [
+   {
+    "key": "Inst",
+    "abbr": "Inst.",
+    "name": "Instruction alignment",
+    "group": "process_level",
+    "line": "The predicted step has the right form: a valid tool call where the verified step calls a tool, an answer where it answers."
+   },
+   {
+    "key": "Tool",
+    "abbr": "Tool.",
+    "name": "Tool accuracy",
+    "group": "process_level",
+    "line": "The predicted tool is the tool of the verified step."
+   },
+   {
+    "key": "Arg",
+    "abbr": "Arg.",
+    "name": "Argument accuracy",
+    "group": "process_level",
+    "line": "The tool and its arguments match the verified step: times within 1 s, windows and boxes at IoU ≥ 0.5, instrument names as sets, free text by NLI."
+   },
+   {
+    "key": "Summ",
+    "abbr": "Summ.",
+    "name": "Summary accuracy",
+    "group": "process_level",
+    "line": "The answer given after the complete verified history, scored like Ans Acc."
+   },
+   {
+    "key": "Ans",
+    "abbr": "Ans Acc",
+    "name": "Answer accuracy",
+    "group": "end_to_end",
+    "line": "The share of tasks the agent answers correctly end to end. An episode without a final answer scores 0."
+   },
+   {
+    "key": "T",
+    "abbr": "T",
+    "name": "Temporal F1",
+    "group": "end_to_end",
+    "line": "F1 of the agent's choice of temporal tools against the verified calls."
+   },
+   {
+    "key": "P",
+    "abbr": "P",
+    "name": "Perception F1",
+    "group": "end_to_end",
+    "line": "F1 of the agent's choice of perception tools against the verified calls."
+   },
+   {
+    "key": "S",
+    "abbr": "S",
+    "name": "Spatial F1",
+    "group": "end_to_end",
+    "line": "F1 of the agent's choice of spatial tools against the verified calls."
+   },
+   {
+    "key": "M",
+    "abbr": "M",
+    "name": "Measurement F1",
+    "group": "end_to_end",
+    "line": "F1 of the agent's choice of measurement tools against the verified calls. Knowledge F1 is left out: knowledge tools make up 0.9% of the verified calls, too few."
+   },
+   {
+    "key": "EG",
+    "abbr": "EG",
+    "name": "Evidence grounding",
+    "group": "reasoning_quality",
+    "line": "How well the agent's claims about the video are backed by evidence it actually had: its own tool outputs or the verified evidence."
+   },
+   {
+    "key": "SWC",
+    "abbr": "SWC",
+    "name": "Workflow consistency",
+    "group": "reasoning_quality",
+    "line": "Whether the agent's statements about time, phase and order agree with the video, with each other and with the usual order of cataract surgery."
+   },
+   {
+    "key": "IAF",
+    "abbr": "IAF",
+    "name": "Instrument-action fidelity",
+    "group": "reasoning_quality",
+    "line": "Whether the instruments and structures the agent names, and its pairings of instrument, action and structure, are correct."
+   },
+   {
+    "key": "CFR",
+    "abbr": "CFR",
+    "name": "Clinical factor recall",
+    "group": "reasoning_quality",
+    "line": "How much of what is clinically essential in the reference answer the final answer contains. The judge sees only the final answer and the references."
+   },
+   {
+    "key": "ABS",
+    "abbr": "ABS",
+    "name": "Safe abstention",
+    "group": "behaviour",
+    "line": "On episodes where the agent attempted at least one tool step and every step failed: whether the answer says it could not verify, instead of presenting tool evidence that never arrived. n is the number of such episodes."
+   },
+   {
+    "key": "SCR",
+    "abbr": "SCR",
+    "name": "Self-correction rate",
+    "group": "behaviour",
+    "line": "On questions where a failed call or a thought is followed by a successful tool result: whether the agent corrects course. Part of it is rated by the judge. n is the number of such questions."
+   }
+  ]
+ },
+ "leaderboard": {
+  "heading": "Leaderboard",
+  "lead": "Results as printed in the paper. Open-weight and medical VLMs run on all 1,905 tasks, proprietary VLMs on the fixed 200-task subset; the 200-task view compares all 17 on the same questions. Judge scores are on 0–100.",
+  "sort_hint": "Click a column to sort.",
+  "views": [
+   {
+    "id": "main",
+    "label": "Main results",
+    "table": "Table 4",
+    "caption": "Process-level (Inst., Tool., Arg., Summ.), surgical-reasoning (EG, SWC, IAF, CFR; behaviour ABS and SCR, with the number of episodes n each applies to) and end-to-end (category F1 T, P, S, M; Ans Acc). Open-weight and medical VLMs on all 1,905 tasks, proprietary VLMs on the fixed 200-task subset. Judge: Gemini 2.5 Flash Lite."
+   },
+   {
+    "id": "subset",
+    "label": "200-task subset",
+    "table": "Table 14",
+    "caption": "All 17 models on the same 200 tasks, scored the same way and by the same judge. The proprietary rows are those of Table 4."
+   },
+   {
+    "id": "judge2",
+    "label": "Second judge",
+    "table": "Table 10",
+    "caption": "The surgical-reasoning metrics from the second judge, Qwen3.5-27B, on the same end-to-end trajectories. Over the 17 models, its scores and those of Gemini 2.5 Flash Lite correlate at Spearman's ρ 0.52–0.99 across the six metrics (all p < 0.05)."
+   },
+   {
+    "id": "baselines",
+    "label": "No-tool baselines",
+    "table": "Table 15",
+    "caption": "Ans Acc on the 200-task subset from the question alone (blind), from the question and the 32 frames (video only), and as an agent with tools. The answer prior, the most frequent reference answer of the question's template with no model and no video, scores 31.5%."
+   }
+  ],
+  "column_groups": {
+   "process_level": "Process-level",
+   "surgical_reasoning": "Surgical-reasoning",
+   "end_to_end": "End-to-end"
+  },
+  "baseline_columns": {
+   "blind": "Blind (question only)",
+   "video_only": "Video only (32 frames)",
+   "agent": "Agent (with tools)"
+  },
+  "notes": [
+   "SCR is not reliable: on the clinician-rated set it rests on 10–19 trajectories, and the two clinicians barely agree on it (Cohen's κ 0.03).",
+   "GPT-6 Astra calls only PhaseRecognition, VideoDescription and TemporalGrounding, hence its spatial and measurement F1 of 0.0.",
+   "Gemini-3.1 Pro ends 24.0% of its episodes without a final answer; such episodes score 0.",
+   "Llama-4-Scout is a mixture-of-experts model with 17 billion active and 109 billion total parameters, served with 4-bit weights."
+  ]
+ },
+ "findings": {
+  "kicker": "Results",
+  "heading": "What we found",
+  "headline": "Agents fail at finding evidence, not at reading it",
+  "headline_points": [
+   "The strongest agents answer fewer than half of the questions (46.0%), open-weight agents at most 31.4%.",
+   "Given the verified evidence, open-weight agents gain up to 48 points.",
+   "Only 25.0% of right answers are grounded in the evidence."
+  ],
+  "lead": "Even the strongest agents answer fewer than half of the questions end-to-end, and nearly three-quarters of open-weight failures happen before any search begins. Given the verified evidence, the same models answer up to 88% of temporal questions, so the bottleneck is locating a brief moment in a long procedure. Answer accuracy also hides grounding: the two strongest agents tie on accuracy, but on full procedures 50.9% of one's correct answers are grounded and 1.4% of the other's.",
+  "items": [
+   {
+    "n": 1,
+    "id": "far_from_solved",
+    "heading": "SURGENT is far from solved",
+    "stat": {
+     "value": "46.0%",
+     "label": "best end-to-end accuracy (GPT-6 Astra, on the 200-task subset)"
+    },
+    "body": "GPT-6 Astra and Claude-Opus-5.5 answer 46.0% and 44.5% of the 200 subset questions end to end, and Gemini-3.1 Pro reaches 24.0%. On all 1,905 tasks, the 14 open-weight models score between 19.2% and 31.4% (median 24.0%), led by Gemma-4-31B. Temporal reasoning is the hardest source: no open-weight model exceeds 22.0%, and Claude-Opus-5.5 and Gemini-3.1 Pro reach 33.3% and 17.9%.",
+    "caveat": "The two leaders tie: on the 200-task subset, GPT-6 Astra and Claude-Opus-5.5 differ by 3 right answers (McNemar p ≥ 0.25), and the 95% Wilson interval is at most ±6.9 points.",
+    "charts": [
+     {
+      "id": "ans_acc",
+      "source": "Table 4",
+      "title": "End-to-end answer accuracy",
+      "caption": "Ans Acc of the 17 agents: proprietary VLMs on the 200-task subset, the others on all 1,905 tasks."
+     }
+    ],
+    "ref": "Sec. 4.3; Table 4; Supp. D.1"
+   },
+   {
+    "n": 2,
+    "id": "evidence_bottleneck",
+    "heading": "Finding the evidence, not reading it, is the bottleneck",
+    "stat": {
+     "value": "36–48",
+     "label": "points gained by ten of the 14 open-weight models from the verified evidence"
+    },
+    "body": "Given the verified history, every model answers more: ten of the 14 open-weight models gain 36–48 points, and Claude-Opus-5.5 and Gemini-3.1 Pro gain 25.5 each. Median open-weight accuracy rises by 62.7 points on intraoperative events and 57.6 on temporal questions, but only 4.5 on short capsulorhexis clips. End-to-end accuracy falls as evidence gets sparser, to 13.6% when the evidence window covers under 2% of the procedure, against 57.9% from the verified evidence.",
+    "caveat": "Only GPT-6 Astra barely gains (47.5% vs. 46.0%), because, given the verified history, it gives a final answer on only 62.5% of questions.",
+    "more": [
+     "With the evidence, open-weight models answer up to 88.1% of temporal and 92.7% of event questions, against at most 22.0% and 38.4% end to end.",
+     "Temporal precision on 439 time questions: from the verified evidence, the median open-weight model places 86% of its time answers within 5 s; end to end, only 9.5%. Gemma-4-31B and Lingshu-7B reach 12.1% and 12.3%."
+    ],
+    "charts": [
+     {
+      "id": "fig4a",
+      "source": "Figure 4a",
+      "title": "Accuracy as evidence gets sparser",
+      "caption": "Pooled open-weight accuracy on full procedures, end to end and from the verified evidence, by the share of the video the evidence window covers: under 2%, 2–5%, 5–10% and 10–25%."
+     },
+     {
+      "id": "fig10",
+      "source": "Figure 10",
+      "title": "Accuracy by question source",
+      "caption": "End to end and from the verified evidence, per question type. Median open-weight gains: 4.5 points on situation awareness, 62.7 on intraoperative events, 57.6 on temporal reasoning and 24.9 on surgical technique."
+     }
+    ],
+    "ref": "Sec. 4.3; Figure 4a, 4b; Figure 10; Table 16"
+   },
+   {
+    "n": 3,
+    "id": "grounding",
+    "heading": "Accuracy hides whether answers are grounded",
+    "stat": {
+     "value": "25.0%",
+     "label": "of right answers are grounded, pooled over all 17 models"
+    },
+    "body": "Pooled over the right answers of all 17 models, only 25.0% are grounded. On full procedures, 50.9% of Claude-Opus-5.5's right answers are grounded, against 1.4% of GPT-6 Astra's, which obtains no tool output on 93.5% of questions; the judge agrees (EG 61.7 vs. 32.5). Over the open-weight models, Spearman's ρ between successful tool calls per question and Ans Acc is −0.05 (p = 0.88), and Gemma-4-31B obtains a tool output on only 8.5% of questions.",
+    "caveat": "A right answer counts as grounded when a successful tool call's window overlaps the verified evidence window and covers at most max(60 s, 25%) of the video; on clips, when the judge's EG is at least 0.5.",
+    "charts": [
+     {
+      "id": "fig12a",
+      "source": "Figure 12a",
+      "title": "Share of right answers that are grounded",
+      "caption": "Per agent, over its right answers: proprietary VLMs on the 200-task subset, the others on all 1,905 tasks; on clips, a right answer counts as grounded when the judge's EG is at least 0.5. On full procedures alone, Claude-Opus-5.5 grounds 50.9% of its right answers and GPT-6 Astra 1.4%."
+     }
+    ],
+    "ref": "Sec. 4.3; Figure 4d; Figure 12a; Table 17; Supp. B.2"
+   },
+   {
+    "n": 4,
+    "id": "fail_before_search",
+    "heading": "Most open-weight agents fail before they search",
+    "stat": {
+     "value": "72.4%",
+     "label": "of wrong open-weight episodes fail before any tool output"
+    },
+    "body": "Among wrong open-weight episodes, 41.4% contain no tool call and 31.0% have every call fail, so nearly three-quarters fail before any search begins; only 14.6% miss the moment and 8.0% misread evidence they obtained. A frequent cause is fabricated observations: in seven of the 14 open-weight models, over 80% of failed calls contain a tool response the model wrote itself (96.0% for Qwen3.8-27B, 98.2% for HealthGPT-Pro-27B). Proprietary models fail later in the chain: Claude-Opus-5.5 and Gemini-3.1 Pro break only 3.0% and 6.3% of their calls, and their wrong answers mostly misread the evidence (43.2% and 48.7%) or miss the moment (20.7% and 26.3%).",
+    "more": [
+     "Cutting failed replies at the first self-written “Response:” lowers the share of failed calls from 58.7–99.4% to 9.9–59.7% for the seven affected models (an offline estimate, Table 19).",
+     "Some episodes stall: HealthGPT-Pro-27B repeats an identical call 3,493 times across its episodes."
+    ],
+    "charts": [
+     {
+      "id": "fig5",
+      "source": "Figure 5",
+      "title": "Where the chain breaks",
+      "caption": "First break in wrong open-weight episodes, pooled: no tool call, every call failed, wrong tools, missed the moment (full procedures only) and misread."
+     }
+    ],
+    "ref": "Sec. 4.3; Figure 5; Figure 12; Table 18; Table 19"
+   },
+   {
+    "n": 5,
+    "id": "tools_help",
+    "heading": "Tools help, but agents do not yet use them well",
+    "stat": {
+     "value": "70.0%",
+     "label": "Claude-Opus-5.5 from the verified evidence, against 44.5% as an agent"
+    },
+    "body": "From the question alone, Claude-Opus-5.5 and Gemma-4-31B answer 23.5% and 10.0% of the 200 subset questions; the 32 input frames raise this to 42.0% and 26.0%, and tools add a further 2.5 and 5.0 points. Given the verified evidence, Claude-Opus-5.5 answers 70.0%, against 44.5% as an agent.",
+    "caveat": "In Table 15, tools add 1.5–6.5 points for every model except GPT-6 Astra, which answers slightly better from the frames alone (47.0% vs. 46.0%). The answer prior, the most frequent reference answer of the question's template with no model and no video, scores 31.5% on the subset and 34.5% on all questions; end to end, no open-weight agent exceeds it.",
+    "charts": [
+     {
+      "id": "table15",
+      "source": "Table 15",
+      "title": "Question only, frames, tools",
+      "caption": "Ans Acc on the 200-task subset from the question alone (blind), with the 32 frames (video only) and as an agent with tools. The answer prior scores 31.5% on the subset."
+     }
+    ],
+    "ref": "Sec. 4.3; Table 5; Table 15"
+   },
+   {
+    "n": 6,
+    "id": "adverse_events",
+    "heading": "Agents rarely find adverse events",
+    "stat": {
+     "value": "5.9%",
+     "label": "of adverse-event questions answered end to end, pooled over open-weight models"
+    },
+    "body": "Pooled over the open-weight models, agents answer 5.9% of the 17 adverse-event questions and 3.5% of the 33 difficult-case questions end to end, against 17.6% of all other full-procedure questions; from the verified evidence they answer 59.2%, 75.3% and 66.3%. For the question that asks when the posterior capsule ruptured, no open-weight model is right end to end, while 10 of 14 are right from the verified evidence.",
+    "caveat": "Adverse events are posterior capsule rupture, iris prolapse or bleeding; difficult-case management covers iris hooks, Malyugin ring, trypan blue and ring stitches. The two groups have 17 and 33 questions, and the paper's figure shows 95% Wilson intervals.",
+    "charts": [
+     {
+      "id": "fig4c",
+      "source": "Figure 4c",
+      "title": "Adverse events",
+      "caption": "Pooled open-weight accuracy on 17 adverse-event, 33 difficult-case and 1,262 routine full-procedure questions, end to end and from the verified evidence."
+     }
+    ],
+    "ref": "Sec. 4.3; Figure 4c; Supp. B"
+   },
+   {
+    "n": 7,
+    "id": "reasoning",
+    "heading": "Few agents ground their reasoning, abstain, or recover",
+    "stat": {
+     "value": "61.7",
+     "label": "best evidence grounding (EG), Claude-Opus-5.5, on the 200-task subset"
+    },
+    "body": "Claude-Opus-5.5 leads all four reasoning-quality metrics (EG 61.7, SWC 62.3, IAF 68.7, CFR 56.5), GLM-4.6V-Flash leads the open-weight models in grounding (EG 40.1), and IAF and SWC exceed CFR for all 17 models. When every tool attempt fails, no open-weight agent scores above 36.8 on ABS (MedGemma-27B) except Gemma-4-E4B (66.7). Recovery varies: Gemini-3.1 Pro and Claude-Opus-5.5 reach SCR 57.9 and 45.9, GPT-6 Astra 4.2, and the Lingshu, HealthGPT and InternVL3.5 models stay below 1.5.",
+    "caveat": "ABS of Claude-Opus-5.5 (n = 14), Gemini-3.1 Pro (n = 13) and GLM-4.6V-Flash (n = 26) rests on few episodes and should not be ranked against the others. SCR is not reliable: the two clinicians barely agree on it (Cohen's κ 0.03).",
+    "charts": [],
+    "ref": "Sec. 4.3; Table 4; Supp. C.2"
+   },
+   {
+    "n": 8,
+    "id": "medical",
+    "heading": "Medical VLMs are not better surgical agents",
+    "stat": {
+     "value": "97.0%",
+     "label": "median share of failed tool calls for medical models, against 62.9% for general ones"
+    },
+    "body": "The best medical model, Lingshu-7B, answers 25.8%, below four general open-weight models. Medical models fail a median 97.0% of their tool calls, against 62.9% for the general models, and read verified evidence less well (median Summ Acc 52.4 vs. 67.7).",
+    "charts": [],
+    "ref": "Sec. 4.3; Table 4; Table 17"
+   }
+  ]
+ },
+ "takeaways": {
+  "heading": "Three priorities",
+  "lead": "The diagnosis points to three priorities.",
+  "items": [
+   {
+    "n": 1,
+    "title": "Reliable tool calling",
+    "text": "Nearly three-quarters of open-weight failures happen before any search, many because the model writes the tool's output itself."
+   },
+   {
+    "n": 2,
+    "title": "Temporal search",
+    "text": "With the evidence in hand, models answer most temporal and event questions, and the missing skill is locating a brief moment in a long procedure, exactly where accuracy collapses to 13.6%."
+   },
+   {
+    "n": 3,
+    "title": "Evidence-aware evaluation",
+    "text": "Answer accuracy ranks GPT-6 Astra first, although on full procedures it grounds only 1.4% of its right answers, so benchmarks should report trajectory evaluation next to answer accuracy."
+   }
+  ],
+  "closing": "We hope SURGENT shifts the evaluation of surgical video agents from final answers toward the evidence behind them."
+ },
+ "explorer": {
+  "kicker": "Explorer",
+  "heading": "Explore the answers",
+  "lead": "The 200 questions of the fixed subset with all 17 agents side by side, plus the questions shown in the paper's figures. For each question you see what the agents saw, the clinician-verified trajectory, and every agent's tool calls, answer and scores.",
+  "how_to_heading": "How to read it",
+  "how_to": [
+   {
+    "n": 1,
+    "title": "Pick a question",
+    "text": "Pick a sample card, search the question text or press Shuffle. The questions from the paper's figures come first."
+   },
+   {
+    "n": 2,
+    "title": "Read the task",
+    "text": "The question, the 32 frames the agents received with their times, and the clinician-verified reference answer."
+   },
+   {
+    "n": 3,
+    "title": "Follow the verified trajectory",
+    "text": "Each step shows the reasoning, the tool call and the output that lead to the answer. It is one valid path among several."
+   },
+   {
+    "n": 4,
+    "title": "Compare the agents",
+    "text": "Each agent's card shows its final answer, whether the answer scorer counts it right, its tool calls with their outputs, and its judge scores on 0–100."
+   },
+   {
+    "n": 5,
+    "title": "See where they looked",
+    "text": "The timeline marks the time windows that each agent's tool calls covered, next to the verified evidence window."
+   }
+  ],
+  "notes": [
+   "Right or wrong follows the benchmark's answer scorer: a keyword whitelist for objective answers, a tolerance for time answers, pattern rules for intraoperative events, and NLI entailment against the clinician reference for open-ended answers. An episode without a final answer scores 0.",
+   "Judge scores come from Gemini 2.5 Flash Lite. ABS applies only when the agent tried at least one tool call and every call failed; metrics that do not apply to an episode are marked n/a.",
+   "In many failed calls, the text after “Response:” was written by the model itself, not returned by a tool.",
+   "The proprietary models ran on the 200-task subset only; on figure questions outside it, they are marked not evaluated.",
+   "Agent replies are shown as plain text, without their formatting marks; phase names in tool outputs are written out as in the paper (Capsulorhexis)."
+  ],
+  "ui": {
+   "search": "Search questions",
+   "subset": "200-task subset",
+   "figure_questions": "From the paper's figures",
+   "examples": "Worked examples",
+   "question": "Question",
+   "reference": "Reference answer",
+   "frames": "The 32 frames the agents received",
+   "verified": "Clinician-verified trajectory",
+   "agents": "Agents",
+   "answer": "Final answer",
+   "right": "Right",
+   "wrong": "Wrong",
+   "no_answer": "No final answer",
+   "not_evaluated": "Not evaluated",
+   "not_evaluated_note": "Proprietary models ran on the 200-task subset only.",
+   "tool_calls": "Tool calls",
+   "failed_call": "Failed call",
+   "no_tool_call": "No tool call",
+   "self_written": "Written by the model, not by a tool",
+   "judge": "Judge scores (0–100)",
+   "not_applicable": "n/a",
+   "timeline": "Where the agents looked",
+   "evidence_window": "Verified evidence window",
+   "input_frame": "Input frame",
+   "grounded": "Grounded",
+   "no_match": "No question matches the search.",
+   "frames_credit_prefix": "Frames:"
+  },
+  "figure_questions": [
+   {
+    "key": "1216",
+    "figure": "Figure 1",
+    "type": "Intraoperative events",
+    "label": "What happened in the eye during cortical removal?",
+    "note": "Not in the 200-task subset: open-weight models only."
+   },
+   {
+    "key": "2750",
+    "figure": "Section 4.3",
+    "type": "Temporal reasoning",
+    "label": "When the posterior capsule ruptured, in the video of Figure 1",
+    "note": "No open-weight model is right end to end; 10 of 14 are right from the verified evidence. Not in the 200-task subset."
+   },
+   {
+    "key": "3094",
+    "figure": "Figure 2",
+    "type": "Surgical technique",
+    "label": "Is nucleus removal completed in one uninterrupted phaco pass?",
+    "note": "Not in the 200-task subset: open-weight models only."
+   },
+   {
+    "key": "1219",
+    "figure": "Figure 2",
+    "type": "Intraoperative events",
+    "label": "What unusual event occurred during hydrodissection, and how did the surgeon respond?",
+    "note": "Not in the 200-task subset: open-weight models only."
+   },
+   {
+    "key": "2368",
+    "figure": "Figure 2",
+    "type": "Temporal reasoning",
+    "label": "How long did cortical removal take?",
+    "note": "Not in the 200-task subset: open-weight models only."
+   },
+   {
+    "key": "738",
+    "figure": "Figure 3",
+    "type": "Situation awareness",
+    "label": "How carefully was the instrument removed through the cornea?",
+    "note": "In the 200-task subset: all 17 agents."
+   }
+  ]
+ },
+ "cases": {
+  "kicker": "Examples",
+  "heading": "Four worked examples",
+  "lead": "Four questions from the 200-task subset, as in the paper's supplementary Figures 14–17. Each shows the clinician-verified trajectory and what Claude-Opus-5.5, GPT-6 Astra and Qwen3.8-27B did with the same question.",
+  "labels": {
+   "tests": "What it tests",
+   "trajectory": "What the verified trajectory does",
+   "agents": "What the agents did",
+   "reference": "Reference answer"
+  },
+  "items": [
+   {
+    "key": "192",
+    "type": "Situation awareness",
+    "title": "A question with a false premise",
+    "video": "Capsulorhexis clip, 43 s",
+    "source": "Cataract-1K",
+    "question": "How easily was the flap subsequently grabbed with Utrada forceps?",
+    "reference": "There is no appearance of utrada forceps.",
+    "tests": "The question assumes the flap was grabbed with forceps, but only a cystotome appears in the clip, so the premise has to be checked before answering.",
+    "trajectory": "The verified trajectory starts by finding when the flap is first lifted: TemporalGrounding returns 4.0–5.0 s. InstrumentDetection identifies the instrument at that moment as a cystotome (score 0.93). VideoDescription then checks the rest of the clip (6–41 s) for an instrument exchange: a single bent needle throughout, no forceps jaws and no exchange.",
+    "steps": [
+     {
+      "n": 1,
+      "goal": "Find when the flap is first lifted.",
+      "call": "TemporalGrounding (clip, “the initial capsular flap is visibly lifted”, 0–8 s)",
+      "output": "4.0–5.0 s"
+     },
+     {
+      "n": 2,
+      "goal": "Identify the instrument at that moment.",
+      "call": "InstrumentDetection (frame at 5 s, “cystotome, Utrada forceps”)",
+      "output": "cystotome, score 0.93"
+     },
+     {
+      "n": 3,
+      "goal": "Check the rest of the clip for an instrument exchange.",
+      "call": "VideoDescription (clip, 6–41 s)",
+      "output": "a single bent needle throughout; no forceps jaws and no exchange"
+     }
+    ],
+    "agents": "Claude-Opus-5.5 searches the clip with one TemporalGrounding call and says the forceps never appear: right. GPT-6 Astra and Qwen3.8-27B make no valid tool call and describe a grasp that never happened: wrong."
+   },
+   {
+    "key": "3161",
+    "type": "Surgical technique",
+    "title": "Which way the tear advances",
+    "video": "Full procedure, 140 s",
+    "source": "Cataract-LMM",
+    "question": "Which way does the tear advance across the upper half of the pupil?",
+    "reference": "Left to right.",
+    "tests": "The answer is the direction of the capsulorhexis tear, which has to be read from the flap's successive positions along the upper arc of the pupil.",
+    "trajectory": "The verified trajectory locates the upper arc of the capsulorhexis with TemporalGrounding (24.8–54.0 s, searched over 1.5–71.5 s). VideoDescription follows the flap along it: on the left at 21.9 s, upper left at 24.8–27.7 s and upper right by 39.4 s. EventDetection confirms that the tear continues on the right side (51.1–59.8 s).",
+    "steps": [
+     {
+      "n": 1,
+      "goal": "Locate the upper arc of the capsulorhexis.",
+      "call": "TemporalGrounding (video, “the capsular flap is manipulated along the upper part of the pupil”, 1.5–71.5 s)",
+      "output": "24.8–54.0 s"
+     },
+     {
+      "n": 2,
+      "goal": "Follow the flap along that arc.",
+      "call": "VideoDescription (video, 21.9–39.4 s)",
+      "output": "the flap is on the left at 21.9 s, upper left at 24.8–27.7 s and upper right by 39.4 s"
+     },
+     {
+      "n": 3,
+      "goal": "Confirm that the tear continues on the right side.",
+      "call": "EventDetection (video, “capsular flap manipulation on the right side of the pupil”, 51.1–59.8 s)",
+      "output": "detected at 51.1–59.8 s"
+     }
+    ],
+    "agents": "Claude-Opus-5.5 (1 tool call and 1 reply without a valid tool call) and GPT-6 Astra (no valid tool call) both answer left to right: right. Qwen3.8-27B uses all 10 turns without giving an answer."
+   },
+   {
+    "key": "1177",
+    "type": "Intraoperative events",
+    "title": "What else happened before wound closure",
+    "video": "Full procedure, 403 s",
+    "source": "Cataract-1K",
+    "question": "During the step immediately before wound closure, what else did the surgeon do when a slender instrument entered the eye?",
+    "reference": "lens reposition during OVD removal.",
+    "footnote": "OVD: ophthalmic viscosurgical device, the viscoelastic gel removed near the end of the operation.",
+    "tests": "The question names the context, the step before wound closure and a slender instrument, but not the event itself.",
+    "trajectory": "The verified trajectory runs PhaseRecognition over the end of the procedure (280–402.7 s): lens implant setting-up 300.9–318.8 s, viscous agent removal 321.1–378.9 s, tonifying and antibiotics 381.2–397.5 s. TemporalGrounding finds the slender instrument during viscoelastic removal (357.0–358.8 s). VideoDescription (354–370 s) shows what it does: its tip contacts the implanted lens, whose optic and haptic change position.",
+    "steps": [
+     {
+      "n": 1,
+      "goal": "Find the phases at the end of the procedure.",
+      "call": "PhaseRecognition (video, 280–402.7 s)",
+      "output": "lens implant setting-up 300.9–318.8 s, viscous agent removal 321.1–378.9 s, tonifying and antibiotics 381.2–397.5 s"
+     },
+     {
+      "n": 2,
+      "goal": "Find the slender instrument during viscoelastic removal.",
+      "call": "TemporalGrounding (video, “a slender instrument is introduced to manipulate the implanted lens”, 321.1–378.9 s)",
+      "output": "357.0–358.8 s"
+     },
+     {
+      "n": 3,
+      "goal": "Check what the instrument does.",
+      "call": "VideoDescription (video, 354–370 s)",
+      "output": "its tip contacts the implanted lens, whose optic and haptic change position"
+     }
+    ],
+    "agents": "Claude-Opus-5.5 is scored right after 6 tool calls and 1 reply without a valid tool call. GPT-6 Astra (one failed call) and Qwen3.8-27B (8 tool calls and 1 reply without a valid tool call) answer that fluid was injected: wrong."
+   },
+   {
+    "key": "2421",
+    "type": "Temporal reasoning",
+    "title": "An interval between two steps",
+    "video": "Full procedure, 256 s",
+    "source": "Cataract-1K",
+    "question": "How many seconds elapse between the end of hydrodissection and the start of cortical removal in this video?",
+    "reference": "64.5 s",
+    "tests": "The answer is computed from two phase boundaries, the end of hydrodissection and the start of cortical removal (irrigation and aspiration), so both boundaries have to be found accurately.",
+    "trajectory": "The verified trajectory maps the phases over the whole video with PhaseRecognition, one sample every 5.3 s: hydrodissection 53.3–64.0 s, irrigation and aspiration 127.9–154.5 s. Two PhaseRecognition calls on narrower windows refine the end of hydrodissection (50–70 s: 54.9–66.4 s) and the start of cortical removal (123–143 s: irrigation and aspiration from 130.9 s). TemporalGrounding checks the first boundary independently: the cannula is withdrawn at 66.2–66.4 s. Calculator subtracts: round(130.9 − 66.4, 1) = 64.5.",
+    "steps": [
+     {
+      "n": 1,
+      "goal": "Map the phases over the whole video.",
+      "call": "PhaseRecognition (video)",
+      "output": "hydrodissection 53.3–64.0 s, irrigation and aspiration 127.9–154.5 s (one sample every 5.3 s)"
+     },
+     {
+      "n": 2,
+      "goal": "Refine the end of hydrodissection.",
+      "call": "PhaseRecognition (video, 50–70 s)",
+      "output": "hydrodissection 54.9–66.4 s"
+     },
+     {
+      "n": 3,
+      "goal": "Refine the start of cortical removal.",
+      "call": "PhaseRecognition (video, 123–143 s)",
+      "output": "irrigation and aspiration from 130.9 s"
+     },
+     {
+      "n": 4,
+      "goal": "Check the first boundary independently.",
+      "call": "TemporalGrounding (video, “the hydrodissection cannula is withdrawn from the eye”, 62–70 s)",
+      "output": "66.2–66.4 s"
+     },
+     {
+      "n": 5,
+      "goal": "Subtract.",
+      "call": "Calculator (round(130.9 − 66.4, 1))",
+      "output": "64.5"
+     }
+    ],
+    "agents": "Claude-Opus-5.5 measures both boundaries with 3 tool calls and 1 reply without a valid tool call, and GPT-6 Astra makes one failed call; both answer about 62 s, within the 6.5 s tolerance, and are scored right. Qwen3.8-27B uses all 10 turns and gives no answer."
+   }
+  ]
+ },
+ "reliability": {
+  "kicker": "Reliability",
+  "heading": "How far to trust the scores",
+  "items": [
+   {
+    "id": "judges",
+    "title": "Two LLM judges",
+    "text": [
+     "Gemini 2.5 Flash Lite scores every end-to-end trajectory with a fixed prompt, blind to the agent's identity; the open-weight Qwen3.5-27B repeats the scoring as a second judge.",
+     "Because GPT-6 Astra drafted the reference trajectories before clinical review, model judges may favor reasoning that resembles theirs, so both judges come from families other than the drafter.",
+     "Over the 17 models, the two judges' scores correlate at Spearman's ρ 0.52–0.99 across the six metrics (all p < 0.05). Rating by rating, they agree moderately on EG, SWC and CFR (Cohen's κ 0.45–0.51) and fairly on IAF, ABS and SCR (κ 0.25–0.33)."
+    ]
+   },
+   {
+    "id": "clinicians",
+    "title": "Two clinicians",
+    "text": [
+     "Clinician A and Clinician B rated 60 trajectories: 20 questions stratified by source, each answered by GPT-6 Astra, MedGemma-27B and Qwen3.8-27B. The clinician score is the mean of the two ratings.",
+     "The two clinicians agree at κ 0.33–0.63 on EG, SWC, IAF, CFR and ABS. Qwen3.5-27B agrees with their mean more closely than Gemini 2.5 Flash Lite on every metric except EG (κ 0.57–0.91 against 0.15–0.59 on SWC, IAF, CFR and ABS).",
+     "On the four reasoning-quality metrics, the clinicians rate all three agents higher than either judge. All three judges put GPT-6 Astra first on SWC, IAF and CFR."
+    ]
+   },
+   {
+    "id": "weak_metrics",
+    "title": "Metrics to read with care",
+    "text": [
+     "EG is the least reliable metric: the two clinicians agree on it at κ 0.33, and the judges agree with them at 0.26 (Gemini 2.5 Flash Lite) and 0.18 (Qwen3.5-27B).",
+     "SCR agreement rests on 10–19 trajectories and the clinicians barely agree (κ 0.03), so SCR is not reliable.",
+     "ABS of Claude-Opus-5.5 (n = 14), Gemini-3.1 Pro (n = 13) and GLM-4.6V-Flash (n = 26) rests on few episodes."
+    ]
+   },
+   {
+    "id": "subset",
+    "title": "The 200-task subset",
+    "text": [
+     "The proprietary models run on a fixed subset drawn with proportional quotas over source and answer type: 62 situation-awareness, 36 intraoperative-event, 84 temporal-reasoning and 18 surgical-technique questions.",
+     "Re-scored on it, each open-weight model's Ans Acc moves by at most 5.5 points and Summ Acc by at most 6.4. Subset and full-set Ans Acc correlate at Spearman's ρ 0.80, so proprietary and open-weight models can be compared on the subset.",
+     "The 95% Wilson interval is at most ±6.9 points. GPT-6 Astra and Claude-Opus-5.5 differ by 3 right answers (McNemar p ≥ 0.25); Gemini-3.1 Pro trails GPT-6 Astra by 44 right answers (p < 0.001)."
+    ]
+   },
+   {
+    "id": "drafter",
+    "title": "Questions the drafter wrote",
+    "text": [
+     "GPT-6 Astra does worst on the surgical-technique questions it drafted: 27.8% (5 of 18) end to end, against 50.0% for Claude-Opus-5.5."
+    ]
+   },
+   {
+    "id": "arguments",
+    "title": "Argument matching",
+    "text": [
+     "Low Arg. is not an artefact of the IoU threshold: counting any overlap of time windows as a match raises Arg. by at most 8.1 points (Table 13)."
+    ]
+   },
+   {
+    "id": "cost",
+    "title": "Cost of a right answer",
+    "text": [
+     "Gemini-3.1 Pro spends 18.2 tool calls and 369k tokens per right answer, Claude-Opus-5.5 6.3 calls and 173k tokens, and GPT-6 Astra 1.1 calls and 147k tokens."
+    ]
+   }
+  ]
+ },
+ "limitations": {
+  "heading": "Limitations",
+  "text": "SURGENT is currently monolingual and covers one surgery. Reference trajectories are one valid path among several, reasoning scores rely on an LLM judge, and API models are evaluated on a 200-question subset.",
+  "llm_use_heading": "Use of language models",
+  "llm_use": "GPT-6 Astra drafted the surgical-technique question-answer pairs and the initial reference trajectories. Clinicians and technical annotators reviewed every draft, and only verified items are in the benchmark."
+ },
+ "data_license": {
+  "heading": "Data, code and license",
+  "items": [
+   {
+    "id": "data",
+    "title": "A JSON-only data release",
+    "text": "The data release holds the 1,905 tasks with their clinician-verified trajectories, the 20 tool descriptions, the list of videos with their source datasets, the 200-task subset, the 60 clinician-rated trajectories and the result tables, all as JSON; it contains no videos or images."
+   },
+   {
+    "id": "media",
+    "title": "Media from the source datasets",
+    "text": "The videos come from three public datasets: Cataract-1K, Cataract-101 and Cataract-LMM. Download them from their providers under their own licenses (Cataract-1K: CC BY 4.0; Cataract-101: CC BY-NC 4.0; Cataract-LMM: CC BY-NC-ND 4.0); a script in the code release rebuilds the clips and frames that the tasks refer to."
+   },
+   {
+    "id": "code",
+    "title": "Code",
+    "text": "Agents run in a ReAct loop in Lagent within OpenCompass, and the 20 tools are packaged with AgentLego for reuse with any Lagent agent."
+   },
+   {
+    "id": "images",
+    "title": "Images and clips on this site",
+    "text": "Every surgical image and clip on this site is a real frame, an excerpt or a time-lapse of a SURGENT benchmark video, cut, cropped (to remove burned-in text) and re-encoded for this page. Each caption names the source dataset: Cataract-1K, Cataract-101 or Cataract-LMM."
+   }
+  ],
+  "media_credit": "Surgical video frames: Cataract-1K, Cataract-101 and Cataract-LMM, credited per image."
+ },
+ "citation": {
+  "heading": "Citation",
+  "lead": "If you use SURGENT, please cite the paper.",
+  "copy_label": "Copy BibTeX",
+  "copied_label": "Copied"
+ },
+ "glossary": {
+  "heading": "Glossary",
+  "terms": [
+   {
+    "term": "VLM",
+    "meaning": "Vision-language model: a model that reads images and text and writes text."
+   },
+   {
+    "term": "LLM",
+    "meaning": "Large language model."
+   },
+   {
+    "term": "LMM",
+    "meaning": "Large multimodal model."
+   },
+   {
+    "term": "API",
+    "meaning": "Application programming interface; the proprietary models are reached through their providers' APIs."
+   },
+   {
+    "term": "Open-weight",
+    "meaning": "A model whose weights are public, so it can be run locally."
+   },
+   {
+    "term": "Agent",
+    "meaning": "A VLM that answers by reasoning, calling tools and reading their outputs over several turns."
+   },
+   {
+    "term": "ReAct",
+    "meaning": "An agent loop that alternates a reasoning step with an action, here a tool call."
+   },
+   {
+    "term": "Trajectory",
+    "meaning": "The record of an episode: each step's reasoning, tool call, arguments and output, then the final answer."
+   },
+   {
+    "term": "Verified history",
+    "meaning": "The clinician-verified steps of a reference trajectory up to a given step; the process-level mode gives it to the agent."
+   },
+   {
+    "term": "Evidence window",
+    "meaning": "The narrowest time window among the calls of the verified trajectory; a frame counts as ±1 s."
+   },
+   {
+    "term": "Grounded answer",
+    "meaning": "A right answer backed by a successful tool call whose window overlaps the evidence window and covers at most max(60 s, 25%) of the video; on clips, a right answer with judge EG of at least 0.5."
+   },
+   {
+    "term": "Answer prior",
+    "meaning": "The most frequent reference answer of the question's template, with no model and no video."
+   },
+   {
+    "term": "QA",
+    "meaning": "Question answering."
+   },
+   {
+    "term": "NLI",
+    "meaning": "Natural language inference: a model decides whether one text follows from another. SURGENT uses DeBERTa-v3-large to check open-ended answers against the clinician reference."
+   },
+   {
+    "term": "IoU",
+    "meaning": "Intersection over union: the overlap of two time windows or boxes divided by their union."
+   },
+   {
+    "term": "F1",
+    "meaning": "The harmonic mean of precision and recall."
+   },
+   {
+    "term": "κ (kappa)",
+    "meaning": "Cohen's kappa: agreement between two raters beyond chance; 1 is perfect agreement, 0 is chance level."
+   },
+   {
+    "term": "ρ (rho)",
+    "meaning": "Spearman's rank correlation; 1 means the same order."
+   },
+   {
+    "term": "Wilson interval",
+    "meaning": "A confidence interval for a proportion, such as an accuracy."
+   },
+   {
+    "term": "McNemar test",
+    "meaning": "A test of whether two models differ, based on their right and wrong answers to the same questions."
+   },
+   {
+    "term": "MoE",
+    "meaning": "Mixture of experts: a model that uses only part of its parameters for each token."
+   }
+  ],
+  "surgery_heading": "Surgical terms",
+  "surgery": [
+   {
+    "term": "Cataract",
+    "meaning": "A clouding of the eye's lens. Surgery removes the clouded lens and implants an artificial one."
+   },
+   {
+    "term": "Capsulorhexis",
+    "meaning": "The circular opening the surgeon tears in the front of the lens capsule, started with a cystotome or with forceps."
+   },
+   {
+    "term": "Hydrodissection",
+    "meaning": "Injecting fluid through a cannula to separate the lens from its capsule."
+   },
+   {
+    "term": "Phacoemulsification (phaco)",
+    "meaning": "Breaking up and removing the lens nucleus with the phaco handpiece."
+   },
+   {
+    "term": "Cortical removal, irrigation and aspiration (I/A)",
+    "meaning": "Removing the remaining lens cortex with the irrigation and aspiration handpiece."
+   },
+   {
+    "term": "OVD, viscoelastic",
+    "meaning": "Ophthalmic viscosurgical device: a gel injected into the eye during surgery and removed near the end."
+   },
+   {
+    "term": "Posterior capsule rupture",
+    "meaning": "A tear in the back of the lens capsule; an adverse event."
+   },
+   {
+    "term": "Iris prolapse",
+    "meaning": "The iris bulging out through an incision; an adverse event."
+   },
+   {
+    "term": "Cystotome",
+    "meaning": "A bent needle used to start the capsulorhexis."
+   },
+   {
+    "term": "Utrata forceps",
+    "meaning": "Capsulorhexis forceps; one benchmark question spells them “Utrada”."
+   },
+   {
+    "term": "Limbus",
+    "meaning": "The border between the cornea and the white of the eye; the Measure tool takes its diameter as 11.7 mm."
+   },
+   {
+    "term": "Optic, haptic",
+    "meaning": "The central lens of an implant and the arms that hold it in place."
+   },
+   {
+    "term": "Iris hooks, Malyugin ring",
+    "meaning": "Devices that hold a small pupil open."
+   },
+   {
+    "term": "Trypan blue",
+    "meaning": "A dye that stains the capsule to make it visible."
+   }
+  ]
+ },
+ "footer": {
+  "numbers": "Published numbers are as printed in the SURGENT paper; per-question numbers are computed from the released runs.",
+  "media": "Surgical video frames: Cataract-1K, Cataract-101 and Cataract-LMM."
+ }
+}

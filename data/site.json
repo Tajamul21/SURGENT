@@ -1,0 +1,50 @@
+{
+  "_about": "Author-editable settings of the SURGENT project site. The page reads this file at load time. A null value renders as an intentional 'coming soon' placeholder; replace null with the real value (a URL, a string or a BibTeX entry) and reload. Everything the author still has to send lives here and only here.",
+  "title": "SURGENT",
+  "short_name": "SURGENT",
+  "subtitle": "A Benchmark for Tool-Using Agents on Cataract Surgical Videos",
+  "full_title": "SURGENT: A Benchmark for Tool-Using Agents on Cataract Surgical Videos",
+  "authors": [
+    {"name": "Tajamul Ashraf", "aff": [1], "url": null},
+    {"name": "Tomas A. Cort", "aff": [1], "url": null},
+    {"name": "Ibrahim Dehshini Ali", "aff": [1], "url": null},
+    {"name": "Shameema Sikder", "aff": [2], "url": null},
+    {"name": "S. Swaroop Vedula", "aff": [1], "url": null},
+    {"name": "Daniel Khashabi", "aff": [1], "url": null},
+    {"name": "Vishal M. Patel", "aff": [1], "url": null}
+  ],
+  "affiliations": [
+    {"id": 1, "name": "Johns Hopkins University"},
+    {"id": 2, "name": "Wilmer Eye Institute, Johns Hopkins University"}
+  ],
+  "links": {
+    "code": "https://github.com/Tajamul21/SURGENT",
+    "paper": null,
+    "arxiv": null,
+    "data": null,
+    "video": null,
+    "site_url": null
+  },
+  "venue": null,
+  "contact": null,
+  "bibtex": null,
+  "bibtex_placeholder": "@article{ashraf2026surgent,\n  title   = {{SURGENT}: A Benchmark for Tool-Using Agents on Cataract Surgical Videos},\n  author  = {Tajamul Ashraf and Tomas A. Cort and Ibrahim Dehshini Ali and\n             Shameema Sikder and S. Swaroop Vedula and Daniel Khashabi and\n             Vishal M. Patel},\n  journal = {arXiv preprint arXiv:TODO},\n  year    = {2026},\n  note    = {TODO: replace with the arXiv BibTeX once the paper is posted}\n}",
+  "license": null,
+  "logos": null,
+  "photos": null,
+  "todo": {
+    "paper": "paper PDF URL (or the arXiv abstract page)",
+    "arxiv": "arXiv abstract URL, e.g. https://arxiv.org/abs/XXXX.XXXXX",
+    "data": "data release URL (masthead \"Data\" and the footer \"Data release\" link; read at load time)",
+    "video": "video URL (optional; adds a \"Video\" link to the masthead; read at load time)",
+    "site_url": "the GitHub Pages URL of this site; also make og:image / twitter:image in index.html absolute and add og:url (README, Social preview)",
+    "venue": "venue, once accepted (the paper is under review: leave null)",
+    "contact": "contact line (not shown while null)",
+    "bibtex": "BibTeX entry from arXiv: set \"bibtex\" (it replaces \"bibtex_placeholder\", which is shown without its TODO lines, marked as a preview and with Copy disabled, until then)",
+    "homepages": "author homepage URLs: data/people.json authors[].url (used first), or authors[].url here",
+    "photos": "author photos: data/people.json authors[].photo / photo_2x (null shows an initials monogram)",
+    "logos": "institution logos: data/people.json logos[] (a null src shows the affiliation as text, read at load time; JHU name-use policy: written approval needed for the logo outside jhu.edu)",
+    "license": "license line for the site, data and code (the footer shows \"License coming soon\" while null; read at load time)"
+  },
+  "updated": "2026-11-30"
+}

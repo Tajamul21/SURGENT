@@ -1,0 +1,1921 @@
+{
+ "about": "Muted video clips cut from the SURGENT benchmark videos for this site (H.264 MP4 + a webp poster = its first frame after any fade-in). Times are seconds: \"source_window\" / \"segments[].source\" / \"marks[].source\" in the source video, \"out\" in the clip; \"timemap\" lists [clip time, source time] knots, linear between knots of the same segment. \"video_id\" is the media id of the source video in data/media.json (\"vid-<stem>\" = videos/<stem>.mp4, \"clip-<stem>\" = clips/<stem>.mp4). The evidence window of a question is the narrowest time window among the calls of its verified trajectory (a frame counts as ±1 s).",
+ "credits": {
+  "line": "Surgical video: clips cut from the SURGENT benchmark videos, which come from the public Cataract-1K and Cataract-LMM datasets, used under their licenses (Cataract-1K: CC BY 4.0; Cataract-LMM: CC BY-NC-ND 4.0).",
+  "datasets": [
+   {
+    "name": "Cataract-1K",
+    "cite": "Ghamsarian et al., Scientific Data 2024",
+    "title": "Cataract-1K Dataset for Deep-Learning-Assisted Analysis of Cataract Surgery Videos",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/"
+   },
+   {
+    "name": "Cataract-LMM",
+    "cite": "Ahmadi et al., Scientific Data 2026",
+    "title": "Cataract-LMM: Large-Scale, Multi-Source, Multi-Task Benchmark for Deep Learning in Surgical Video Analysis",
+    "license": "CC BY-NC-ND 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-nc-nd/4.0/"
+   }
+  ],
+  "processing": "Changes: clips were cut from the benchmark videos at the stated times, cropped, resized and re-encoded without sound; no frame was retouched or generated. Burned-in text (hospital name and recording date on Cataract-LMM recordings) and black frame borders are cropped away. Stated per clip: speed-ups (the time-lapse shows one frame per second of video), the 1-s dissolve that closes the hero loop, the 0.3-s fade through black at the loop point of the other looping clips, the short fade where a clip joins two moments, and the held last frame of the Figure 3 clip."
+ },
+ "format": {
+  "container": "MP4, moov box first (faststart)",
+  "video": "H.264 High profile, level 3.1, yuv420p, keyframe every 2 s",
+  "audio": "none",
+  "metadata": "none (no container tags, no encoder string)"
+ },
+ "playback_note": "All clips are silent. Suggested attributes: muted playsinline preload=\"none\" (or \"metadata\"), poster, loop where \"loop\" is set; autoplay only while on screen and not under prefers-reduced-motion.",
+ "budgets": {
+  "total_bytes": 60000000,
+  "file_bytes": 8000000,
+  "hero_bytes": 3000000,
+  "explorer_bytes": 2000000
+ },
+ "total_bytes": 12612399,
+ "poster_bytes": 212278,
+ "n": 18,
+ "index": {
+  "hero": {
+   "rupture": "hero-rupture",
+   "timelapse": "hero-timelapse"
+  },
+  "examples": {
+   "192": "example-192",
+   "3161": "example-3161",
+   "1177": "example-1177",
+   "2421": "example-2421"
+  },
+  "figure3": "figure3-738",
+  "explorer": {
+   "192": "explorer-192",
+   "738": "explorer-738",
+   "1177": "explorer-1177",
+   "1216": "explorer-1216",
+   "1219": "explorer-1219",
+   "2368": "explorer-2368",
+   "2421": "explorer-2421",
+   "2736": "explorer-2736",
+   "2750": "explorer-2750",
+   "3094": "explorer-3094",
+   "3161": "explorer-3161"
+  }
+ },
+ "clips": [
+  {
+   "id": "hero-rupture",
+   "role": "hero-rupture",
+   "key": "1216",
+   "figure": "Figure 1",
+   "src": "assets/video/hero-rupture.mp4",
+   "poster": "assets/video/hero-rupture.webp",
+   "type": "video/mp4; codecs=\"avc1.64001F\"",
+   "width": 358,
+   "height": 358,
+   "fps": 29.97,
+   "frames": 779,
+   "duration": 25.993,
+   "size_bytes": 1418734,
+   "poster_bytes": 7782,
+   "source_video": "videos/case_2057.mp4",
+   "video_id": "vid-case_2057",
+   "source_dataset": "Cataract-1K",
+   "source_kind": "full procedure",
+   "source_duration": 787.42,
+   "source_window": [
+    300.0,
+    326.0
+   ],
+   "speed": 1,
+   "segments": [
+    {
+     "out": [
+      0.0,
+      25.993
+     ],
+     "source": [
+      300.0,
+      326.0
+     ],
+     "speed": 1
+    }
+   ],
+   "timemap": [
+    [
+     0.0,
+     300.0
+    ],
+    [
+     25.993,
+     325.993
+    ]
+   ],
+   "marks": [
+    {
+     "label": "VideoDescription window",
+     "source": [
+      303.0,
+      323.0
+     ],
+     "out": [
+      3.0,
+      23.0
+     ],
+     "tool": "VideoDescription"
+    },
+    {
+     "label": "no instrument is visible within the eye",
+     "source": [
+      303.0,
+      306.0
+     ],
+     "out": [
+      3.0,
+      6.0
+     ],
+     "tool": "VideoDescription"
+    },
+    {
+     "label": "a fine bent cannula approaches and enters from below",
+     "source": [
+      307.0,
+      311.0
+     ],
+     "out": [
+      7.0,
+      11.0
+     ],
+     "tool": "VideoDescription"
+    },
+    {
+     "label": "posterior capsule rupture detected",
+     "source": [
+      311.1,
+      314.9
+     ],
+     "out": [
+      11.1,
+      14.9
+     ],
+     "tool": "EventDetection"
+    },
+    {
+     "label": "the cannula is absent",
+     "source": [
+      312.0,
+      315.0
+     ],
+     "out": [
+      12.0,
+      15.0
+     ],
+     "tool": "VideoDescription"
+    },
+    {
+     "label": "a cannula enters again and rounded bubbles become visible in the anterior chamber",
+     "source": [
+      316.0,
+      323.0
+     ],
+     "out": [
+      16.0,
+      23.0
+     ],
+     "tool": "VideoDescription"
+    }
+   ],
+   "caption": "The Figure 1 procedure at 300–326 s, in real time, inside irrigation and aspiration (237.9–418.3 s). EventDetection reports posterior capsule rupture at 311.1–314.9 s; VideoDescription of 303–323 s: “Fine linear folds across the capsule; a cannula enters, then bubbles appear in the anterior chamber.”",
+   "alt": "Muted cataract surgery video: the eye under the microscope during irrigation and aspiration, 300 to 326 s of the Figure 1 procedure, the window in which posterior capsule rupture is detected.",
+   "credit": "Video: Cataract-1K (Ghamsarian et al., Scientific Data 2024)",
+   "crop": {
+    "source_px": [
+     221,
+     1,
+     358,
+     358
+    ],
+    "reason": "black frame border trimmed; square crop around the limbus for the round eyepiece"
+   },
+   "loop": {
+    "kind": "dissolve",
+    "seconds": 1.0,
+    "out": [
+     24.992,
+     25.993
+    ],
+    "into_source": [
+     299.0,
+     300.0
+    ],
+    "note": "The last 1 s dissolves into 299–300 s, so the end runs into the first frame without a jump; every other frame is the source frame unaltered."
+   },
+   "resized": "358x358 source pixels (after the crop) -> 358x358 (Lanczos)"
+  },
+  {
+   "id": "hero-timelapse",
+   "role": "hero-timelapse",
+   "key": "1216",
+   "figure": "Figure 1",
+   "src": "assets/video/hero-timelapse.mp4",
+   "poster": "assets/video/hero-timelapse.webp",
+   "type": "video/mp4; codecs=\"avc1.64001F\"",
+   "width": 358,
+   "height": 358,
+   "fps": 24.0,
+   "frames": 788,
+   "duration": 32.833,
+   "size_bytes": 2461778,
+   "poster_bytes": 6776,
+   "source_video": "videos/case_2057.mp4",
+   "video_id": "vid-case_2057",
+   "source_dataset": "Cataract-1K",
+   "source_kind": "full procedure",
+   "source_duration": 787.42,
+   "source_window": [
+    0.0,
+    787.42
+   ],
+   "speed": 24,
+   "segments": [
+    {
+     "out": [
+      0.0,
+      32.833
+     ],
+     "source": [
+      0.0,
+      787.42
+     ],
+     "speed": 24
+    }
+   ],
+   "timemap": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     1.0,
+     24.007
+    ],
+    [
+     2.0,
+     47.998
+    ],
+    [
+     3.0,
+     72.005
+    ],
+    [
+     4.0,
+     95.996
+    ],
+    [
+     5.0,
+     120.003
+    ],
+    [
+     6.0,
+     143.994
+    ],
+    [
+     7.0,
+     168.001
+    ],
+    [
+     8.0,
+     191.992
+    ],
+    [
+     9.0,
+     215.999
+    ],
+    [
+     10.0,
+     240.006
+    ],
+    [
+     11.0,
+     263.997
+    ],
+    [
+     12.0,
+     288.004
+    ],
+    [
+     13.0,
+     311.995
+    ],
+    [
+     14.0,
+     336.002
+    ],
+    [
+     15.0,
+     359.993
+    ],
+    [
+     16.0,
+     384.0
+    ],
+    [
+     17.0,
+     408.008
+    ],
+    [
+     18.0,
+     431.998
+    ],
+    [
+     19.0,
+     456.006
+    ],
+    [
+     20.0,
+     479.996
+    ],
+    [
+     21.0,
+     504.004
+    ],
+    [
+     22.0,
+     527.994
+    ],
+    [
+     23.0,
+     552.001
+    ],
+    [
+     24.0,
+     575.992
+    ],
+    [
+     25.0,
+     599.999
+    ],
+    [
+     26.0,
+     624.007
+    ],
+    [
+     27.0,
+     647.997
+    ],
+    [
+     28.0,
+     672.005
+    ],
+    [
+     29.0,
+     695.995
+    ],
+    [
+     30.0,
+     720.003
+    ],
+    [
+     31.0,
+     743.993
+    ],
+    [
+     32.0,
+     768.001
+    ],
+    [
+     32.792,
+     787.003
+    ]
+   ],
+   "marks": [
+    {
+     "label": "posterior capsule rupture detected",
+     "source": [
+      311.1,
+      314.9
+     ],
+     "out": [
+      12.963,
+      13.121
+     ],
+     "tool": "EventDetection"
+    },
+    {
+     "label": "the real-time hero clip (300–326 s)",
+     "source": [
+      300.0,
+      326.0
+     ],
+     "out": [
+      12.5,
+      13.583
+     ]
+    }
+   ],
+   "caption": "The whole Figure 1 procedure (787.4 s) at 24× speed: one frame per second of video.",
+   "alt": "Muted time-lapse of the whole cataract operation of Figure 1 under the microscope, one frame per second of video, played at 24 times real speed.",
+   "credit": "Video: Cataract-1K (Ghamsarian et al., Scientific Data 2024)",
+   "crop": {
+    "source_px": [
+     171,
+     1,
+     358,
+     358
+    ],
+    "reason": "black frame border trimmed; square crop around the limbus for the round eyepiece"
+   },
+   "timelapse": {
+    "frame_step_s": 1.0,
+    "note": "Output frame k is the source frame nearest to k seconds of the video; source time = 24 × playback time (the last frame shows 787.0 s)."
+   },
+   "resized": "358x358 source pixels (after the crop) -> 358x358 (Lanczos)"
+  },
+  {
+   "id": "example-192",
+   "role": "example",
+   "key": "192",
+   "figure": "Figure 14",
+   "src": "assets/video/example-192.mp4",
+   "poster": "assets/video/example-192.webp",
+   "type": "video/mp4; codecs=\"avc1.64001F\"",
+   "width": 720,
+   "height": 406,
+   "fps": 30.0,
+   "frames": 420,
+   "duration": 14.0,
+   "size_bytes": 496658,
+   "poster_bytes": 13578,
+   "source_video": "clips/case_2014.mp4",
+   "video_id": "clip-case_2014",
+   "source_dataset": "Cataract-1K",
+   "source_kind": "capsulorhexis clip",
+   "source_duration": 42.92,
+   "source_window": [
+    0.0,
+    14.0
+   ],
+   "speed": 1,
+   "segments": [
+    {
+     "out": [
+      0.0,
+      14.0
+     ],
+     "source": [
+      0.0,
+      14.0
+     ],
+     "speed": 1
+    }
+   ],
+   "timemap": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     14.0,
+     14.0
+    ]
+   ],
+   "marks": [
+    {
+     "label": "the initial capsular flap is visibly lifted",
+     "source": [
+      4.0,
+      5.0
+     ],
+     "out": [
+      4.0,
+      5.0
+     ],
+     "tool": "TemporalGrounding"
+    },
+    {
+     "label": "cystotome, score 0.93 (frame at 5 s)",
+     "source": [
+      5.0,
+      5.0
+     ],
+     "out": [
+      5.0,
+      5.0
+     ],
+     "tool": "InstrumentDetection"
+    },
+    {
+     "label": "VideoDescription window (6–41 s)",
+     "source": [
+      6.0,
+      41.0
+     ],
+     "out": [
+      6.0,
+      14.0
+     ],
+     "tool": "VideoDescription"
+    }
+   ],
+   "caption": "The first 14 s of the capsulorhexis clip, in real time. TemporalGrounding finds the capsular flap first lifted at 4.0–5.0 s; InstrumentDetection on the frame at 5 s finds a cystotome (score 0.93), and VideoDescription of 6–41 s sees a single bent needle throughout, with no forceps jaws and no exchange.",
+   "alt": "Muted cataract surgery video: a bent needle works the capsular flap during capsulorhexis, the first 14 s of the clip.",
+   "credit": "Video: Cataract-1K (Ghamsarian et al., Scientific Data 2024)",
+   "crop": {
+    "source_px": [
+     2,
+     1,
+     636,
+     358
+    ],
+    "reason": "black frame border trimmed"
+   },
+   "loop": {
+    "kind": "fade",
+    "seconds": 0.3,
+    "note": "Loops through a 0.3-s fade to and from black at its ends; every other frame is the source frame unaltered."
+   },
+   "resized": "636x358 source pixels (after the crop) -> 720x406 (Lanczos)"
+  },
+  {
+   "id": "example-3161",
+   "role": "example",
+   "key": "3161",
+   "figure": "Figure 15",
+   "src": "assets/video/example-3161.mp4",
+   "poster": "assets/video/example-3161.webp",
+   "type": "video/mp4; codecs=\"avc1.64001F\"",
+   "width": 720,
+   "height": 404,
+   "fps": 29.97,
+   "frames": 481,
+   "duration": 16.049,
+   "size_bytes": 870987,
+   "poster_bytes": 13208,
+   "source_video": "videos/SK_0011_S1_P03.mp4",
+   "video_id": "vid-SK_0011_S1_P03",
+   "source_dataset": "Cataract-LMM",
+   "source_kind": "full procedure",
+   "source_duration": 140.01,
+   "source_window": [
+    21.9,
+    54.0
+   ],
+   "speed": 2,
+   "segments": [
+    {
+     "out": [
+      0.0,
+      16.049
+     ],
+     "source": [
+      21.9,
+      54.0
+     ],
+     "speed": 2
+    }
+   ],
+   "timemap": [
+    [
+     0.0,
+     21.9
+    ],
+    [
+     16.049,
+     53.998
+    ]
+   ],
+   "marks": [
+    {
+     "label": "VideoDescription window",
+     "source": [
+      21.9,
+      39.4
+     ],
+     "out": [
+      0.0,
+      8.75
+     ],
+     "tool": "VideoDescription"
+    },
+    {
+     "label": "the capsular flap is manipulated along the upper part of the pupil",
+     "source": [
+      24.8,
+      54.0
+     ],
+     "out": [
+      1.45,
+      16.049
+     ],
+     "tool": "TemporalGrounding"
+    },
+    {
+     "label": "EventDetection window (51.1–59.8 s): capsular flap manipulation on the right side of the pupil",
+     "source": [
+      51.1,
+      59.8
+     ],
+     "out": [
+      14.6,
+      16.049
+     ],
+     "tool": "EventDetection"
+    }
+   ],
+   "caption": "21.9–54.0 s of the procedure at 2× speed. TemporalGrounding places the capsular flap along the upper part of the pupil at 24.8–54.0 s; VideoDescription of 21.9–39.4 s follows it: the flap is on the left at 21.9 s, upper left at 24.8–27.7 s and upper right by 39.4 s. Reference answer: left to right.",
+   "alt": "Muted cataract surgery video at twice real speed: a bent needle advances the capsulorhexis flap across the upper half of the pupil.",
+   "credit": "Video: Cataract-LMM (Ahmadi et al., Scientific Data 2026)",
+   "crop": {
+    "source_px": [
+     16,
+     0,
+     688,
+     386
+    ],
+    "reason": "burned-in hospital name and recording date (bottom-left) cropped away"
+   },
+   "loop": {
+    "kind": "fade",
+    "seconds": 0.3,
+    "note": "Loops through a 0.3-s fade to and from black at its ends; every other frame is the source frame unaltered."
+   },
+   "resized": "688x386 source pixels (after the crop) -> 720x404 (Lanczos)"
+  },
+  {
+   "id": "example-1177",
+   "role": "example",
+   "key": "1177",
+   "figure": "Figure 16",
+   "src": "assets/video/example-1177.mp4",
+   "poster": "assets/video/example-1177.webp",
+   "type": "video/mp4; codecs=\"avc1.64001F\"",
+   "width": 720,
+   "height": 406,
+   "fps": 29.97,
+   "frames": 480,
+   "duration": 16.016,
+   "size_bytes": 726078,
+   "poster_bytes": 11600,
+   "source_video": "videos/case_2487.mp4",
+   "video_id": "vid-case_2487",
+   "source_dataset": "Cataract-1K",
+   "source_kind": "full procedure",
+   "source_duration": 402.74,
+   "source_window": [
+    354.0,
+    370.0
+   ],
+   "speed": 1,
+   "segments": [
+    {
+     "out": [
+      0.0,
+      16.016
+     ],
+     "source": [
+      354.0,
+      370.0
+     ],
+     "speed": 1
+    }
+   ],
+   "timemap": [
+    [
+     0.0,
+     354.0
+    ],
+    [
+     16.016,
+     370.016
+    ]
+   ],
+   "marks": [
+    {
+     "label": "a slender instrument is introduced to manipulate the implanted lens",
+     "source": [
+      357.0,
+      358.8
+     ],
+     "out": [
+      3.0,
+      4.8
+     ],
+     "tool": "TemporalGrounding"
+    },
+    {
+     "label": "its tip contacts the implanted lens",
+     "source": [
+      359.0,
+      368.0
+     ],
+     "out": [
+      5.0,
+      14.0
+     ],
+     "tool": "VideoDescription"
+    },
+    {
+     "label": "the instrument is withdrawn by 370.0 s",
+     "source": [
+      370.0,
+      370.0
+     ],
+     "out": [
+      16.0,
+      16.0
+     ],
+     "tool": "VideoDescription"
+    }
+   ],
+   "caption": "354–370 s of the procedure, in real time, during viscous agent removal (321.1–378.9 s). TemporalGrounding finds a slender instrument introduced to manipulate the implanted lens at 357.0–358.8 s; VideoDescription of 354–370 s: its tip contacts the implanted lens, whose optic and haptic change position.",
+   "alt": "Muted cataract surgery video: a slender instrument enters the eye and moves the implanted lens.",
+   "credit": "Video: Cataract-1K (Ghamsarian et al., Scientific Data 2024)",
+   "crop": {
+    "source_px": [
+     2,
+     1,
+     636,
+     358
+    ],
+    "reason": "black frame border trimmed"
+   },
+   "loop": {
+    "kind": "fade",
+    "seconds": 0.3,
+    "note": "Loops through a 0.3-s fade to and from black at its ends; every other frame is the source frame unaltered."
+   },
+   "resized": "636x358 source pixels (after the crop) -> 720x406 (Lanczos)"
+  },
+  {
+   "id": "example-2421",
+   "role": "example",
+   "key": "2421",
+   "figure": "Figure 17",
+   "src": "assets/video/example-2421.mp4",
+   "poster": "assets/video/example-2421.webp",
+   "type": "video/mp4; codecs=\"avc1.64001F\"",
+   "width": 720,
+   "height": 406,
+   "fps": 29.97,
+   "frames": 720,
+   "duration": 24.024,
+   "size_bytes": 1559445,
+   "poster_bytes": 14570,
+   "source_video": "videos/case_2296.mp4",
+   "video_id": "vid-case_2296",
+   "source_dataset": "Cataract-1K",
+   "source_kind": "full procedure",
+   "source_duration": 255.82,
+   "source_window": [
+    56.0,
+    137.0
+   ],
+   "speed": 1,
+   "segments": [
+    {
+     "out": [
+      0.0,
+      12.012
+     ],
+     "source": [
+      56.0,
+      68.0
+     ],
+     "speed": 1
+    },
+    {
+     "out": [
+      12.012,
+      24.024
+     ],
+     "source": [
+      125.0,
+      137.0
+     ],
+     "speed": 1
+    }
+   ],
+   "timemap": [
+    [
+     0.0,
+     56.0
+    ],
+    [
+     12.012,
+     68.012
+    ],
+    [
+     12.012,
+     125.0
+    ],
+    [
+     24.024,
+     137.012
+    ]
+   ],
+   "marks": [
+    {
+     "label": "hydrodissection",
+     "source": [
+      54.9,
+      66.4
+     ],
+     "out": [
+      0.0,
+      10.4
+     ],
+     "tool": "PhaseRecognition"
+    },
+    {
+     "label": "the hydrodissection cannula is withdrawn from the eye",
+     "source": [
+      66.2,
+      66.4
+     ],
+     "out": [
+      10.2,
+      10.4
+     ],
+     "tool": "TemporalGrounding"
+    },
+    {
+     "label": "irrigation and aspiration (cortical removal) from 130.9 s",
+     "source": [
+      130.9,
+      143.0
+     ],
+     "out": [
+      17.912,
+      24.024
+     ],
+     "tool": "PhaseRecognition"
+    }
+   ],
+   "caption": "Two moments of the procedure, in real time, joined by a short fade: 56–68 s, the end of hydrodissection (PhaseRecognition: 54.9–66.4 s; TemporalGrounding: the cannula is withdrawn at 66.2–66.4 s), and 125–137 s, the start of cortical removal (irrigation and aspiration from 130.9 s). Calculator: round(130.9 − 66.4, 1) = 64.5 s.",
+   "alt": "Muted cataract surgery video in two parts: the hydrodissection cannula leaves the eye, then the irrigation and aspiration instruments enter.",
+   "credit": "Video: Cataract-1K (Ghamsarian et al., Scientific Data 2024)",
+   "crop": {
+    "source_px": [
+     2,
+     1,
+     636,
+     358
+    ],
+    "reason": "black frame border trimmed"
+   },
+   "loop": {
+    "kind": "fade",
+    "seconds": 0.3,
+    "note": "Loops through a 0.3-s fade to and from black at its ends; every other frame is the source frame unaltered."
+   },
+   "transition": {
+    "kind": "fade through black",
+    "seconds": 0.25,
+    "at_out": [
+     12.012
+    ]
+   },
+   "resized": "636x358 source pixels (after the crop) -> 720x406 (Lanczos)"
+  },
+  {
+   "id": "figure3-738",
+   "role": "figure3",
+   "key": "738",
+   "figure": "Figure 3",
+   "src": "assets/video/figure3-738.mp4",
+   "poster": "assets/video/figure3-738.webp",
+   "type": "video/mp4; codecs=\"avc1.64001F\"",
+   "width": 720,
+   "height": 406,
+   "fps": 29.97,
+   "frames": 196,
+   "duration": 6.54,
+   "size_bytes": 307962,
+   "poster_bytes": 14042,
+   "source_video": "clips/case_2082_clip.mp4",
+   "video_id": "clip-case_2082_clip",
+   "source_dataset": "Cataract-1K",
+   "source_kind": "capsulorhexis clip",
+   "source_duration": 31.97,
+   "source_window": [
+    26.0,
+    31.94
+   ],
+   "speed": 1,
+   "segments": [
+    {
+     "out": [
+      0.0,
+      5.939
+     ],
+     "source": [
+      26.0,
+      31.94
+     ],
+     "speed": 1
+    },
+    {
+     "out": [
+      5.939,
+      6.54
+     ],
+     "source": [
+      31.915,
+      31.915
+     ],
+     "speed": 0,
+     "hold": true
+    }
+   ],
+   "timemap": [
+    [
+     0.0,
+     26.0
+    ],
+    [
+     5.939,
+     31.939
+    ],
+    [
+     5.939,
+     31.915
+    ],
+    [
+     6.54,
+     31.915
+    ]
+   ],
+   "marks": [
+    {
+     "label": "withdrawal (TemporalGrounding, clinician-annotated trajectory)",
+     "source": [
+      30.0,
+      32.0
+     ],
+     "out": [
+      4.0,
+      5.939
+     ],
+     "tool": "TemporalGrounding"
+    }
+   ],
+   "caption": "The last 6 s of the capsulorhexis clip, in real time: the instrument leaves the eye. The clinician-annotated trajectory finds the withdrawal at 30.0–32.0 s and inspects it with VideoDescription (“Tip leaves the pupil; shaft exits the lower-right wound; no twisting seen (rotation not fully resolvable).”); the GPT-6 Astra draft’s TemporalGrounding search over 0–32 s reports the withdrawal not found.",
+   "alt": "Muted cataract surgery video: the cystotome is withdrawn from the eye through the incision.",
+   "credit": "Video: Cataract-1K (Ghamsarian et al., Scientific Data 2024)",
+   "crop": {
+    "source_px": [
+     2,
+     1,
+     636,
+     358
+    ],
+    "reason": "black frame border trimmed"
+   },
+   "loop": {
+    "kind": "fade",
+    "seconds": 0.3,
+    "note": "Loops through a 0.3-s fade to and from black at its ends, after its last frame is held for 0.6 s; every other frame is the source frame unaltered."
+   },
+   "hold_end": {
+    "seconds": 0.601,
+    "source_time": 31.915
+   },
+   "resized": "636x358 source pixels (after the crop) -> 720x406 (Lanczos)"
+  },
+  {
+   "id": "explorer-192",
+   "role": "explorer",
+   "key": "192",
+   "figure": "Figures 14–17",
+   "src": "assets/video/explorer-192.mp4",
+   "poster": "assets/video/explorer-192.webp",
+   "type": "video/mp4; codecs=\"avc1.64001F\"",
+   "width": 640,
+   "height": 360,
+   "fps": 30.0,
+   "frames": 180,
+   "duration": 6.0,
+   "size_bytes": 162639,
+   "poster_bytes": 9604,
+   "source_video": "clips/case_2014.mp4",
+   "video_id": "clip-case_2014",
+   "source_dataset": "Cataract-1K",
+   "source_kind": "capsulorhexis clip",
+   "source_duration": 42.92,
+   "source_window": [
+    2.0,
+    8.0
+   ],
+   "speed": 1,
+   "segments": [
+    {
+     "out": [
+      0.0,
+      6.0
+     ],
+     "source": [
+      2.0,
+      8.0
+     ],
+     "speed": 1
+    }
+   ],
+   "timemap": [
+    [
+     0.0,
+     2.0
+    ],
+    [
+     6.0,
+     8.0
+    ]
+   ],
+   "marks": [
+    {
+     "label": "evidence window",
+     "source": [
+      4.0,
+      6.0
+     ],
+     "out": [
+      2.0,
+      4.0
+     ]
+    }
+   ],
+   "caption": "The evidence window 4.0–6.0 s with the seconds around it (2.0–8.0 s), in real time.",
+   "alt": "Muted cataract surgery video: the evidence window of the question “How easily was the flap subsequently grabbed with Utrada forceps?”",
+   "credit": "Video: Cataract-1K (Ghamsarian et al., Scientific Data 2024)",
+   "crop": {
+    "source_px": [
+     2,
+     1,
+     636,
+     358
+    ],
+    "reason": "black frame border trimmed"
+   },
+   "loop": {
+    "kind": "fade",
+    "seconds": 0.3,
+    "note": "Loops through a 0.3-s fade to and from black at its ends; every other frame is the source frame unaltered."
+   },
+   "evidence_window": [
+    4.0,
+    6.0
+   ],
+   "window_rule": "shorter than 6 s: padded to 6 s",
+   "resized": "636x358 source pixels (after the crop) -> 640x360 (Lanczos)"
+  },
+  {
+   "id": "explorer-738",
+   "role": "explorer",
+   "key": "738",
+   "figure": "Figure 3",
+   "src": "assets/video/explorer-738.mp4",
+   "poster": "assets/video/explorer-738.webp",
+   "type": "video/mp4; codecs=\"avc1.64001F\"",
+   "width": 640,
+   "height": 360,
+   "fps": 29.97,
+   "frames": 180,
+   "duration": 6.006,
+   "size_bytes": 242948,
+   "poster_bytes": 12200,
+   "source_video": "clips/case_2082_clip.mp4",
+   "video_id": "clip-case_2082_clip",
+   "source_dataset": "Cataract-1K",
+   "source_kind": "capsulorhexis clip",
+   "source_duration": 31.97,
+   "source_window": [
+    25.94,
+    31.94
+   ],
+   "speed": 1,
+   "segments": [
+    {
+     "out": [
+      0.0,
+      6.006
+     ],
+     "source": [
+      25.94,
+      31.94
+     ],
+     "speed": 1
+    }
+   ],
+   "timemap": [
+    [
+     0.0,
+     25.94
+    ],
+    [
+     6.006,
+     31.946
+    ]
+   ],
+   "marks": [
+    {
+     "label": "evidence window",
+     "source": [
+      29.0,
+      31.0
+     ],
+     "out": [
+      3.06,
+      5.06
+     ]
+    }
+   ],
+   "caption": "The evidence window 29.0–31.0 s with the seconds around it (25.9–31.9 s), in real time.",
+   "alt": "Muted cataract surgery video: the evidence window of the question “How carefully was the instrument removed through the cornea?”",
+   "credit": "Video: Cataract-1K (Ghamsarian et al., Scientific Data 2024)",
+   "crop": {
+    "source_px": [
+     2,
+     1,
+     636,
+     358
+    ],
+    "reason": "black frame border trimmed"
+   },
+   "loop": {
+    "kind": "fade",
+    "seconds": 0.3,
+    "note": "Loops through a 0.3-s fade to and from black at its ends; every other frame is the source frame unaltered."
+   },
+   "evidence_window": [
+    29.0,
+    31.0
+   ],
+   "window_rule": "shorter than 6 s: padded to 6 s",
+   "resized": "636x358 source pixels (after the crop) -> 640x360 (Lanczos)"
+  },
+  {
+   "id": "explorer-1177",
+   "role": "explorer",
+   "key": "1177",
+   "figure": "Figures 14–17",
+   "src": "assets/video/explorer-1177.mp4",
+   "poster": "assets/video/explorer-1177.webp",
+   "type": "video/mp4; codecs=\"avc1.64001F\"",
+   "width": 640,
+   "height": 360,
+   "fps": 29.97,
+   "frames": 480,
+   "duration": 16.016,
+   "size_bytes": 591584,
+   "poster_bytes": 9964,
+   "source_video": "videos/case_2487.mp4",
+   "video_id": "vid-case_2487",
+   "source_dataset": "Cataract-1K",
+   "source_kind": "full procedure",
+   "source_duration": 402.74,
+   "source_window": [
+    354.0,
+    370.0
+   ],
+   "speed": 1,
+   "segments": [
+    {
+     "out": [
+      0.0,
+      16.016
+     ],
+     "source": [
+      354.0,
+      370.0
+     ],
+     "speed": 1
+    }
+   ],
+   "timemap": [
+    [
+     0.0,
+     354.0
+    ],
+    [
+     16.016,
+     370.016
+    ]
+   ],
+   "marks": [
+    {
+     "label": "evidence window",
+     "source": [
+      354.0,
+      370.0
+     ],
+     "out": [
+      0.0,
+      16.0
+     ]
+    }
+   ],
+   "caption": "The evidence window 354.0–370.0 s, in real time.",
+   "alt": "Muted cataract surgery video: the evidence window of the question “During the step immediately before wound closure, what else did the surgeon do when a slender instrument entered the eye?”",
+   "credit": "Video: Cataract-1K (Ghamsarian et al., Scientific Data 2024)",
+   "crop": {
+    "source_px": [
+     2,
+     1,
+     636,
+     358
+    ],
+    "reason": "black frame border trimmed"
+   },
+   "loop": {
+    "kind": "fade",
+    "seconds": 0.3,
+    "note": "Loops through a 0.3-s fade to and from black at its ends; every other frame is the source frame unaltered."
+   },
+   "evidence_window": [
+    354.0,
+    370.0
+   ],
+   "window_rule": "6-20 s: shown as is",
+   "resized": "636x358 source pixels (after the crop) -> 640x360 (Lanczos)"
+  },
+  {
+   "id": "explorer-1216",
+   "role": "explorer",
+   "key": "1216",
+   "figure": "Figure 1",
+   "src": "assets/video/explorer-1216.mp4",
+   "poster": "assets/video/explorer-1216.webp",
+   "type": "video/mp4; codecs=\"avc1.64001F\"",
+   "width": 640,
+   "height": 360,
+   "fps": 29.97,
+   "frames": 599,
+   "duration": 19.987,
+   "size_bytes": 493654,
+   "poster_bytes": 9398,
+   "source_video": "videos/case_2057.mp4",
+   "video_id": "vid-case_2057",
+   "source_dataset": "Cataract-1K",
+   "source_kind": "full procedure",
+   "source_duration": 787.42,
+   "source_window": [
+    303.0,
+    323.0
+   ],
+   "speed": 1,
+   "segments": [
+    {
+     "out": [
+      0.0,
+      19.987
+     ],
+     "source": [
+      303.0,
+      323.0
+     ],
+     "speed": 1
+    }
+   ],
+   "timemap": [
+    [
+     0.0,
+     303.0
+    ],
+    [
+     19.987,
+     322.987
+    ]
+   ],
+   "marks": [
+    {
+     "label": "evidence window",
+     "source": [
+      303.0,
+      323.0
+     ],
+     "out": [
+      0.0,
+      19.987
+     ]
+    }
+   ],
+   "caption": "The evidence window 303.0–323.0 s, in real time.",
+   "alt": "Muted cataract surgery video: the evidence window of the question “What happened in the eye during cortical removal?”",
+   "credit": "Video: Cataract-1K (Ghamsarian et al., Scientific Data 2024)",
+   "crop": {
+    "source_px": [
+     2,
+     1,
+     636,
+     358
+    ],
+    "reason": "black frame border trimmed"
+   },
+   "loop": {
+    "kind": "fade",
+    "seconds": 0.3,
+    "note": "Loops through a 0.3-s fade to and from black at its ends; every other frame is the source frame unaltered."
+   },
+   "evidence_window": [
+    303.0,
+    323.0
+   ],
+   "window_rule": "6-20 s: shown as is",
+   "resized": "636x358 source pixels (after the crop) -> 640x360 (Lanczos)"
+  },
+  {
+   "id": "explorer-1219",
+   "role": "explorer",
+   "key": "1219",
+   "figure": "Figure 2",
+   "src": "assets/video/explorer-1219.mp4",
+   "poster": "assets/video/explorer-1219.webp",
+   "type": "video/mp4; codecs=\"avc1.64001F\"",
+   "width": 640,
+   "height": 360,
+   "fps": 29.97,
+   "frames": 210,
+   "duration": 7.007,
+   "size_bytes": 341440,
+   "poster_bytes": 9840,
+   "source_video": "videos/case_2290.mp4",
+   "video_id": "vid-case_2290",
+   "source_dataset": "Cataract-1K",
+   "source_kind": "full procedure",
+   "source_duration": 590.87,
+   "source_window": [
+    120.0,
+    127.0
+   ],
+   "speed": 1,
+   "segments": [
+    {
+     "out": [
+      0.0,
+      7.007
+     ],
+     "source": [
+      120.0,
+      127.0
+     ],
+     "speed": 1
+    }
+   ],
+   "timemap": [
+    [
+     0.0,
+     120.0
+    ],
+    [
+     7.007,
+     127.007
+    ]
+   ],
+   "marks": [
+    {
+     "label": "evidence window",
+     "source": [
+      120.0,
+      127.0
+     ],
+     "out": [
+      0.0,
+      7.0
+     ]
+    }
+   ],
+   "caption": "The evidence window 120.0–127.0 s, in real time.",
+   "alt": "Muted cataract surgery video: the evidence window of the question “What unusual event occurred during hydrodissection, and how did the surgeon respond?”",
+   "credit": "Video: Cataract-1K (Ghamsarian et al., Scientific Data 2024)",
+   "crop": {
+    "source_px": [
+     2,
+     1,
+     636,
+     358
+    ],
+    "reason": "black frame border trimmed"
+   },
+   "loop": {
+    "kind": "fade",
+    "seconds": 0.3,
+    "note": "Loops through a 0.3-s fade to and from black at its ends; every other frame is the source frame unaltered."
+   },
+   "evidence_window": [
+    120.0,
+    127.0
+   ],
+   "window_rule": "6-20 s: shown as is",
+   "resized": "636x358 source pixels (after the crop) -> 640x360 (Lanczos)"
+  },
+  {
+   "id": "explorer-2368",
+   "role": "explorer",
+   "key": "2368",
+   "figure": "Figure 2",
+   "src": "assets/video/explorer-2368.mp4",
+   "poster": "assets/video/explorer-2368.webp",
+   "type": "video/mp4; codecs=\"avc1.64001F\"",
+   "width": 640,
+   "height": 360,
+   "fps": 30.0,
+   "frames": 600,
+   "duration": 20.0,
+   "size_bytes": 1099070,
+   "poster_bytes": 16226,
+   "source_video": "videos/case_2674.mp4",
+   "video_id": "vid-case_2674",
+   "source_dataset": "Cataract-1K",
+   "source_kind": "full procedure",
+   "source_duration": 273.43,
+   "source_window": [
+    148.0,
+    168.0
+   ],
+   "speed": 1,
+   "segments": [
+    {
+     "out": [
+      0.0,
+      20.0
+     ],
+     "source": [
+      148.0,
+      168.0
+     ],
+     "speed": 1
+    }
+   ],
+   "timemap": [
+    [
+     0.0,
+     148.0
+    ],
+    [
+     20.0,
+     168.0
+    ]
+   ],
+   "marks": [
+    {
+     "label": "evidence window",
+     "source": [
+      145.0,
+      171.0
+     ],
+     "out": [
+      0.0,
+      20.0
+     ]
+    }
+   ],
+   "caption": "The middle 20 s (148.0–168.0 s) of the evidence window 145.0–171.0 s, in real time.",
+   "alt": "Muted cataract surgery video: the evidence window of the question “How long does cortical removal take in this video, in seconds?”",
+   "credit": "Video: Cataract-1K (Ghamsarian et al., Scientific Data 2024)",
+   "crop": {
+    "source_px": [
+     2,
+     1,
+     636,
+     358
+    ],
+    "reason": "black frame border trimmed"
+   },
+   "loop": {
+    "kind": "fade",
+    "seconds": 0.3,
+    "note": "Loops through a 0.3-s fade to and from black at its ends; every other frame is the source frame unaltered."
+   },
+   "evidence_window": [
+    145.0,
+    171.0
+   ],
+   "window_rule": "longer than 20 s: its middle 20 s",
+   "resized": "636x358 source pixels (after the crop) -> 640x360 (Lanczos)"
+  },
+  {
+   "id": "explorer-2421",
+   "role": "explorer",
+   "key": "2421",
+   "figure": "Figures 14–17",
+   "src": "assets/video/explorer-2421.mp4",
+   "poster": "assets/video/explorer-2421.webp",
+   "type": "video/mp4; codecs=\"avc1.64001F\"",
+   "width": 640,
+   "height": 360,
+   "fps": 29.97,
+   "frames": 240,
+   "duration": 8.008,
+   "size_bytes": 410360,
+   "poster_bytes": 13088,
+   "source_video": "videos/case_2296.mp4",
+   "video_id": "vid-case_2296",
+   "source_dataset": "Cataract-1K",
+   "source_kind": "full procedure",
+   "source_duration": 255.82,
+   "source_window": [
+    62.0,
+    70.0
+   ],
+   "speed": 1,
+   "segments": [
+    {
+     "out": [
+      0.0,
+      8.008
+     ],
+     "source": [
+      62.0,
+      70.0
+     ],
+     "speed": 1
+    }
+   ],
+   "timemap": [
+    [
+     0.0,
+     62.0
+    ],
+    [
+     8.008,
+     70.008
+    ]
+   ],
+   "marks": [
+    {
+     "label": "evidence window",
+     "source": [
+      62.0,
+      70.0
+     ],
+     "out": [
+      0.0,
+      8.0
+     ]
+    }
+   ],
+   "caption": "The evidence window 62.0–70.0 s, in real time.",
+   "alt": "Muted cataract surgery video: the evidence window of the question “How many seconds elapse between the end of hydrodissection and the start of cortical removal in this video?”",
+   "credit": "Video: Cataract-1K (Ghamsarian et al., Scientific Data 2024)",
+   "crop": {
+    "source_px": [
+     2,
+     1,
+     636,
+     358
+    ],
+    "reason": "black frame border trimmed"
+   },
+   "loop": {
+    "kind": "fade",
+    "seconds": 0.3,
+    "note": "Loops through a 0.3-s fade to and from black at its ends; every other frame is the source frame unaltered."
+   },
+   "evidence_window": [
+    62.0,
+    70.0
+   ],
+   "window_rule": "6-20 s: shown as is",
+   "resized": "636x358 source pixels (after the crop) -> 640x360 (Lanczos)"
+  },
+  {
+   "id": "explorer-2736",
+   "role": "explorer",
+   "key": "2736",
+   "figure": null,
+   "src": "assets/video/explorer-2736.mp4",
+   "poster": "assets/video/explorer-2736.webp",
+   "type": "video/mp4; codecs=\"avc1.64001F\"",
+   "width": 640,
+   "height": 360,
+   "fps": 29.97,
+   "frames": 180,
+   "duration": 6.006,
+   "size_bytes": 250735,
+   "poster_bytes": 9384,
+   "source_video": "videos/case_2193.mp4",
+   "video_id": "vid-case_2193",
+   "source_dataset": "Cataract-1K",
+   "source_kind": "full procedure",
+   "source_duration": 490.26,
+   "source_window": [
+    423.0,
+    429.0
+   ],
+   "speed": 1,
+   "segments": [
+    {
+     "out": [
+      0.0,
+      6.006
+     ],
+     "source": [
+      423.0,
+      429.0
+     ],
+     "speed": 1
+    }
+   ],
+   "timemap": [
+    [
+     0.0,
+     423.0
+    ],
+    [
+     6.006,
+     429.006
+    ]
+   ],
+   "marks": [
+    {
+     "label": "evidence window",
+     "source": [
+      424.0,
+      428.0
+     ],
+     "out": [
+      1.0,
+      5.0
+     ]
+    }
+   ],
+   "caption": "The evidence window 424.0–428.0 s with the seconds around it (423.0–429.0 s), in real time.",
+   "alt": "Muted cataract surgery video: the evidence window of the question “At what time, in seconds, does intraocular lens repositioning occur in this video?”",
+   "credit": "Video: Cataract-1K (Ghamsarian et al., Scientific Data 2024)",
+   "crop": {
+    "source_px": [
+     2,
+     1,
+     636,
+     358
+    ],
+    "reason": "black frame border trimmed"
+   },
+   "loop": {
+    "kind": "fade",
+    "seconds": 0.3,
+    "note": "Loops through a 0.3-s fade to and from black at its ends; every other frame is the source frame unaltered."
+   },
+   "evidence_window": [
+    424.0,
+    428.0
+   ],
+   "window_rule": "shorter than 6 s: padded to 6 s",
+   "resized": "636x358 source pixels (after the crop) -> 640x360 (Lanczos)"
+  },
+  {
+   "id": "explorer-2750",
+   "role": "explorer",
+   "key": "2750",
+   "figure": "Section 4.3",
+   "src": "assets/video/explorer-2750.mp4",
+   "poster": "assets/video/explorer-2750.webp",
+   "type": "video/mp4; codecs=\"avc1.64001F\"",
+   "width": 640,
+   "height": 360,
+   "fps": 29.97,
+   "frames": 599,
+   "duration": 19.987,
+   "size_bytes": 496873,
+   "poster_bytes": 9926,
+   "source_video": "videos/case_2057.mp4",
+   "video_id": "vid-case_2057",
+   "source_dataset": "Cataract-1K",
+   "source_kind": "full procedure",
+   "source_duration": 787.42,
+   "source_window": [
+    302.5,
+    322.5
+   ],
+   "speed": 1,
+   "segments": [
+    {
+     "out": [
+      0.0,
+      19.987
+     ],
+     "source": [
+      302.5,
+      322.5
+     ],
+     "speed": 1
+    }
+   ],
+   "timemap": [
+    [
+     0.0,
+     302.5
+    ],
+    [
+     19.987,
+     322.487
+    ]
+   ],
+   "marks": [
+    {
+     "label": "evidence window",
+     "source": [
+      300.0,
+      325.0
+     ],
+     "out": [
+      0.0,
+      19.987
+     ]
+    }
+   ],
+   "caption": "The middle 20 s (302.5–322.5 s) of the evidence window 300.0–325.0 s, in real time.",
+   "alt": "Muted cataract surgery video: the evidence window of the question “At what time, in seconds, does rupture of the posterior capsule occur in this video?”",
+   "credit": "Video: Cataract-1K (Ghamsarian et al., Scientific Data 2024)",
+   "crop": {
+    "source_px": [
+     2,
+     1,
+     636,
+     358
+    ],
+    "reason": "black frame border trimmed"
+   },
+   "loop": {
+    "kind": "fade",
+    "seconds": 0.3,
+    "note": "Loops through a 0.3-s fade to and from black at its ends; every other frame is the source frame unaltered."
+   },
+   "evidence_window": [
+    300.0,
+    325.0
+   ],
+   "window_rule": "longer than 20 s: its middle 20 s",
+   "resized": "636x358 source pixels (after the crop) -> 640x360 (Lanczos)"
+  },
+  {
+   "id": "explorer-3094",
+   "role": "explorer",
+   "key": "3094",
+   "figure": "Figure 2",
+   "src": "assets/video/explorer-3094.mp4",
+   "poster": "assets/video/explorer-3094.webp",
+   "type": "video/mp4; codecs=\"avc1.64001F\"",
+   "width": 640,
+   "height": 360,
+   "fps": 29.97,
+   "frames": 180,
+   "duration": 6.006,
+   "size_bytes": 381855,
+   "poster_bytes": 17864,
+   "source_video": "videos/RV_0074_S1.mp4",
+   "video_id": "vid-RV_0074_S1",
+   "source_dataset": "Cataract-LMM",
+   "source_kind": "full procedure",
+   "source_duration": 1036.47,
+   "source_window": [
+    569.2,
+    575.2
+   ],
+   "speed": 1,
+   "segments": [
+    {
+     "out": [
+      0.0,
+      6.006
+     ],
+     "source": [
+      569.2,
+      575.2
+     ],
+     "speed": 1
+    }
+   ],
+   "timemap": [
+    [
+     0.0,
+     569.2
+    ],
+    [
+     6.006,
+     575.206
+    ]
+   ],
+   "marks": [
+    {
+     "label": "evidence window",
+     "source": [
+      571.2,
+      573.2
+     ],
+     "out": [
+      2.0,
+      4.0
+     ]
+    }
+   ],
+   "caption": "The evidence window 571.2–573.2 s with the seconds around it (569.2–575.2 s), in real time.",
+   "alt": "Muted cataract surgery video: the evidence window of the question “Is nucleus removal completed in one uninterrupted phaco pass?”",
+   "credit": "Video: Cataract-LMM (Ahmadi et al., Scientific Data 2026)",
+   "crop": {
+    "source_px": [
+     0,
+     0,
+     720,
+     404
+    ],
+    "reason": "burned-in hospital name and recording date (bottom-left) cropped away"
+   },
+   "loop": {
+    "kind": "fade",
+    "seconds": 0.3,
+    "note": "Loops through a 0.3-s fade to and from black at its ends; every other frame is the source frame unaltered."
+   },
+   "evidence_window": [
+    571.2,
+    573.2
+   ],
+   "window_rule": "shorter than 6 s: padded to 6 s",
+   "resized": "720x404 source pixels (after the crop) -> 640x360 (Lanczos)"
+  },
+  {
+   "id": "explorer-3161",
+   "role": "explorer",
+   "key": "3161",
+   "figure": "Figures 14–17",
+   "src": "assets/video/explorer-3161.mp4",
+   "poster": "assets/video/explorer-3161.webp",
+   "type": "video/mp4; codecs=\"avc1.64001F\"",
+   "width": 640,
+   "height": 360,
+   "fps": 29.97,
+   "frames": 261,
+   "duration": 8.709,
+   "size_bytes": 299599,
+   "poster_bytes": 13228,
+   "source_video": "videos/SK_0011_S1_P03.mp4",
+   "video_id": "vid-SK_0011_S1_P03",
+   "source_dataset": "Cataract-LMM",
+   "source_kind": "full procedure",
+   "source_duration": 140.01,
+   "source_window": [
+    51.1,
+    59.8
+   ],
+   "speed": 1,
+   "segments": [
+    {
+     "out": [
+      0.0,
+      8.709
+     ],
+     "source": [
+      51.1,
+      59.8
+     ],
+     "speed": 1
+    }
+   ],
+   "timemap": [
+    [
+     0.0,
+     51.1
+    ],
+    [
+     8.709,
+     59.809
+    ]
+   ],
+   "marks": [
+    {
+     "label": "evidence window",
+     "source": [
+      51.1,
+      59.8
+     ],
+     "out": [
+      0.0,
+      8.7
+     ]
+    }
+   ],
+   "caption": "The evidence window 51.1–59.8 s, in real time.",
+   "alt": "Muted cataract surgery video: the evidence window of the question “Which way does the tear advance across the upper half of the pupil?”",
+   "credit": "Video: Cataract-LMM (Ahmadi et al., Scientific Data 2026)",
+   "crop": {
+    "source_px": [
+     16,
+     0,
+     688,
+     386
+    ],
+    "reason": "burned-in hospital name and recording date (bottom-left) cropped away"
+   },
+   "loop": {
+    "kind": "fade",
+    "seconds": 0.3,
+    "note": "Loops through a 0.3-s fade to and from black at its ends; every other frame is the source frame unaltered."
+   },
+   "evidence_window": [
+    51.1,
+    59.8
+   ],
+   "window_rule": "6-20 s: shown as is",
+   "resized": "688x386 source pixels (after the crop) -> 640x360 (Lanczos)"
+  }
+ ]
+}

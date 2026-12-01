@@ -1,0 +1,1765 @@
+{
+ "_about": {
+  "what": "SURGENT benchmark facts for the project website",
+  "built": "2026-11-30",
+  "numbers": "Published numbers are copied from the paper (see each block's provenance); the rest is computed from the released data. Show percentages with one decimal, as printed in the paper."
+ },
+ "key_numbers": {
+  "provenance": "Paper, Table 2 (models: Sec. 4.1; clinicians: Supp. A.1)",
+  "tasks": 1905,
+  "videos": 537,
+  "full_procedures": 509,
+  "clips": 28,
+  "footage_hours": 64.8,
+  "question_types": 4,
+  "tools": 20,
+  "tool_categories": 5,
+  "verified_steps": 9198,
+  "reference_tool_calls": 7293,
+  "answer_steps": 1905,
+  "models": 17,
+  "clinicians": 2,
+  "annotation_hours": 120
+ },
+ "stats": {
+  "provenance": "Paper, Table 2",
+  "total_tasks": 1905,
+  "objective": 1308,
+  "open_ended": 597,
+  "videos": 537,
+  "full_procedures": 509,
+  "clips": 28,
+  "footage_hours": 64.8,
+  "tools": 20,
+  "categories": 5,
+  "tools_used_in_reference": 15,
+  "verified_steps": 9198,
+  "reference_tool_calls": 7293,
+  "answer_steps": 1905,
+  "calls_per_task_min": 3,
+  "calls_per_task_mean": 3.83,
+  "calls_per_task_max": 8,
+  "tasks_by_calls": {
+   "3": 863,
+   "4": 628,
+   "5": 323,
+   "6": 61,
+   ">=7": 30
+  },
+  "video_length_min": [
+   0.6,
+   28.3
+  ],
+  "video_length_mean_min": 7.6,
+  "clip_length_s": [
+   22,
+   50
+  ],
+  "annotation_hours": 120,
+  "category_share_pct": {
+   "temporal": 55.8,
+   "perception": 26.0,
+   "spatial": 10.4,
+   "measurement": 6.9,
+   "knowledge": 0.9
+  },
+  "category_pairs_pct": {
+   "temporal+perception": 35,
+   "perception+spatial": 28,
+   "perception+measurement": 20
+  },
+  "tasks_single_category": 2
+ },
+ "question_types": [
+  {
+   "id": "situation_awareness",
+   "name": "Situation awareness",
+   "n": 593,
+   "n_subset200": 62,
+   "capability": "S+P+M",
+   "capability_categories": [
+    "spatial",
+    "perception",
+    "measurement"
+   ],
+   "video": "capsulorhexis clips (Cataract-1K)",
+   "how_built": "An expert cataract surgeon wrote questions and reference answers on capsulorhexis clips (objective and open-ended).",
+   "example": {
+    "question": "What was the shape of the rhexis?",
+    "tools": [
+     "AnatomySegmentation",
+     "RegionAttributeDescription",
+     "Measure"
+    ],
+    "answer": "Circular",
+    "key": "719",
+    "key_source": "matched by question text and tool chain",
+    "in_subset200": false,
+    "question_in_data": "What was the shape of the rhexis?",
+    "answer_in_data": "circular"
+   },
+   "answer_kinds": [
+    {
+     "label": "Open-ended",
+     "answer_type": "open-ended",
+     "format": "free text",
+     "scoring": "Correct if NLI (DeBERTa-v3-large) finds the answer entailed by one of the clinician reference answers.",
+     "id": "open",
+     "n": 467,
+     "example": {
+      "key": "738",
+      "in_subset200": true,
+      "question": "How carefully was the instrument removed through the cornea?",
+      "answer": "The instrument was removed from the eye without rotating it to avoid damage to the wound."
+     }
+    },
+    {
+     "label": "Objective",
+     "answer_type": "objective",
+     "format": "short answer",
+     "scoring": "Keyword whitelist: correct if the answer contains the reference keywords and none of the excluded ones.",
+     "id": "objective",
+     "n": 126,
+     "example": {
+      "key": "231",
+      "in_subset200": true,
+      "question": "Did the forceps grab the flap?",
+      "answer": "No"
+     }
+    }
+   ],
+   "provenance": {
+    "type": "Paper, Fig. 2 and Sec. 3",
+    "example": "Paper, Fig. 2",
+    "n_subset200": "Paper, Supp. D.1",
+    "answer_kinds": "computed from the released data"
+   }
+  },
+  {
+   "id": "surgical_technique",
+   "name": "Surgical technique",
+   "n": 171,
+   "n_subset200": 18,
+   "capability": "T+P+S",
+   "capability_categories": [
+    "temporal",
+    "perception",
+    "spatial"
+   ],
+   "video": "full procedures (Cataract-LMM, Cataract-101)",
+   "how_built": "GPT-6 Astra drafted question-answer pairs; clinicians reviewed every pair, corrected or rewrote it, and discarded unanswerable ones.",
+   "example": {
+    "question": "Is nucleus removal completed in one uninterrupted phaco pass?",
+    "tools": [
+     "TemporalGrounding",
+     "VideoDescription",
+     "KeyFrame",
+     "InstrumentDetection"
+    ],
+    "answer": "No: withdrawn and reinserted",
+    "key": "3094",
+    "key_source": "paper",
+    "in_subset200": false,
+    "question_in_data": "Is nucleus removal completed in one uninterrupted phaco pass?",
+    "answer_in_data": "No, the handpiece is withdrawn and reinserted before completion."
+   },
+   "answer_kinds": [
+    {
+     "label": "Open-ended",
+     "answer_type": "open-ended",
+     "format": "free text",
+     "scoring": "Correct if NLI (DeBERTa-v3-large) finds the answer entailed by one of the clinician reference answers.",
+     "id": "open",
+     "n": 130,
+     "example": {
+      "key": "3041",
+      "in_subset200": true,
+      "question": "Is the IOL fully unfolded when the aspiration handpiece returns?",
+      "answer": "No, the optic is still partly folded when aspiration starts."
+     }
+    },
+    {
+     "label": "Objective",
+     "answer_type": "objective",
+     "format": "short answer",
+     "scoring": "Keyword whitelist: correct if the answer contains the reference keywords and none of the excluded ones.",
+     "id": "objective",
+     "n": 41,
+     "example": {
+      "key": "3161",
+      "in_subset200": true,
+      "question": "Which way does the tear advance across the upper half of the pupil?",
+      "answer": "Left to right"
+     }
+    }
+   ],
+   "provenance": {
+    "type": "Paper, Fig. 2 and Sec. 3",
+    "example": "Paper, Fig. 2",
+    "n_subset200": "Paper, Supp. D.1",
+    "answer_kinds": "computed from the released data"
+   }
+  },
+  {
+   "id": "intraoperative_events",
+   "name": "Intraoperative events",
+   "n": 344,
+   "n_subset200": 36,
+   "capability": "T+P",
+   "capability_categories": [
+    "temporal",
+    "perception"
+   ],
+   "video": "full procedures (Cataract-1K)",
+   "how_built": "Generated from clinicians' comments on notable moments while annotating full procedures; the question names the surrounding context, not the event.",
+   "example": {
+    "question": "What unusual event occurred during hydrodissection, and how did the surgeon respond?",
+    "tools": [
+     "PhaseRecognition",
+     "TemporalGrounding",
+     "VideoDescription"
+    ],
+    "answer": "Iris prolapsed; pushed back",
+    "key": "1219",
+    "key_source": "paper",
+    "in_subset200": false,
+    "question_in_data": "What unusual event occurred during hydrodissection, and how did the surgeon respond?",
+    "answer_in_data": "iris prolapsed and pushed again"
+   },
+   "answer_kinds": [
+    {
+     "label": "Event description",
+     "answer_type": "objective",
+     "format": "what happened, in words",
+     "scoring": "Regex rules built from the clinician's comment: correct if the answer matches every rule.",
+     "id": "event",
+     "n": 344,
+     "example": {
+      "key": "1177",
+      "in_subset200": true,
+      "question": "During the step immediately before wound closure, what else did the surgeon do when a slender instrument entered the eye?",
+      "answer": "lens reposition during OVD removal"
+     }
+    }
+   ],
+   "provenance": {
+    "type": "Paper, Fig. 2 and Sec. 3",
+    "example": "Paper, Fig. 2",
+    "n_subset200": "Paper, Supp. D.1",
+    "answer_kinds": "computed from the released data"
+   }
+  },
+  {
+   "id": "temporal_reasoning",
+   "name": "Temporal reasoning",
+   "n": 797,
+   "n_subset200": 84,
+   "capability": "T+P+M",
+   "capability_categories": [
+    "temporal",
+    "perception",
+    "measurement"
+   ],
+   "video": "full procedures (Cataract-1K)",
+   "how_built": "Generated from clinician-annotated phase timelines; answers are computed from the timestamps and checked by clinicians and technical annotators.",
+   "example": {
+    "question": "How long did cortical removal take?",
+    "tools": [
+     "TemporalGrounding",
+     "PhaseRecognition",
+     "VideoDescription",
+     "Calculator"
+    ],
+    "answer": "22.4 s",
+    "key": "2368",
+    "key_source": "paper",
+    "in_subset200": false,
+    "question_in_data": "How long does cortical removal take in this video, in seconds?",
+    "answer_in_data": "22.4"
+   },
+   "answer_kinds": [
+    {
+     "label": "Number",
+     "answer_type": "objective",
+     "format": "a duration in seconds or a percentage",
+     "scoring": "Correct if within the tolerance of the value computed from the annotated timestamps.",
+     "units": {
+      "percent": 60,
+      "seconds": 219
+     },
+     "tolerance": "5%, 4-20.1 s",
+     "id": "number",
+     "n": 279,
+     "example": {
+      "key": "2421",
+      "in_subset200": true,
+      "question": "How many seconds elapse between the end of hydrodissection and the start of cortical removal in this video?",
+      "answer": "64.5 s"
+     }
+    },
+    {
+     "label": "Interval",
+     "answer_type": "objective",
+     "format": "start and end time",
+     "scoring": "Correct if both ends are within the tolerance of the annotated times.",
+     "tolerance": "3 s",
+     "id": "interval",
+     "n": 160,
+     "example": {
+      "key": "2272",
+      "in_subset200": true,
+      "question": "At what times, in seconds, does capsulorhexis begin and end in this video?",
+      "answer": "38.6-74.8 s"
+     }
+    },
+    {
+     "label": "Step",
+     "answer_type": "objective",
+     "format": "a surgical step",
+     "scoring": "Correct if it names the reference step (synonyms accepted).",
+     "id": "step",
+     "n": 160,
+     "example": {
+      "key": "2031",
+      "in_subset200": true,
+      "question": "What surgical phase is underway at 98 s in the video?",
+      "answer": "hydrodissection"
+     }
+    },
+    {
+     "label": "Choice",
+     "answer_type": "objective",
+     "format": "one of two named steps",
+     "scoring": "Correct if the first option it names is the reference one.",
+     "id": "choice",
+     "n": 99,
+     "example": {
+      "key": "2519",
+      "in_subset200": true,
+      "question": "In this surgery, does wound closure or lens insertion take longer?",
+      "answer": "wound closure"
+     }
+    },
+    {
+     "label": "Time point",
+     "answer_type": "objective",
+     "format": "a time in seconds",
+     "scoring": "Correct if within the tolerance of the annotated time.",
+     "tolerance": "5 s",
+     "id": "time",
+     "n": 60,
+     "example": {
+      "key": "2753",
+      "in_subset200": true,
+      "question": "At what time, in seconds, is an additional side incision created in this video?",
+      "answer": "348.6 s"
+     }
+    },
+    {
+     "label": "Count",
+     "answer_type": "objective",
+     "format": "a whole number",
+     "scoring": "Correct if it equals the count computed from the annotations.",
+     "id": "count",
+     "n": 39,
+     "example": {
+      "key": "2682",
+      "in_subset200": true,
+      "question": "How many distinct injections of viscoelastic into the eye occur during this surgery?",
+      "answer": "2"
+     }
+    }
+   ],
+   "provenance": {
+    "type": "Paper, Fig. 2 and Sec. 3",
+    "example": "Paper, Fig. 2",
+    "n_subset200": "Paper, Supp. D.1",
+    "answer_kinds": "computed from the released data"
+   }
+  }
+ ],
+ "capability_letters": [
+  {
+   "letter": "T",
+   "category": "temporal",
+   "name": "Temporal search"
+  },
+  {
+   "letter": "P",
+   "category": "perception",
+   "name": "Perception"
+  },
+  {
+   "letter": "S",
+   "category": "spatial",
+   "name": "Spatial localization"
+  },
+  {
+   "letter": "M",
+   "category": "measurement",
+   "name": "Measurement"
+  },
+  {
+   "letter": "K",
+   "category": "knowledge",
+   "name": "Knowledge retrieval"
+  }
+ ],
+ "videos": {
+  "provenance": "computed from the released data",
+  "paper": {
+   "videos": 537,
+   "full_procedures": 509,
+   "clips": 28,
+   "footage_hours": 64.8,
+   "full_procedure_minutes": [
+    0.6,
+    28.3
+   ],
+   "full_procedure_mean_minutes": 7.6,
+   "clip_seconds": [
+    22,
+    50
+   ],
+   "provenance": "Paper, Table 2"
+  },
+  "total": 537,
+  "full_procedures": 509,
+  "clips": 28,
+  "by_source": [
+   {
+    "source": "Cataract-1K",
+    "videos": 428,
+    "full_procedures": 400,
+    "clips": 28
+   },
+   {
+    "source": "Cataract-LMM",
+    "videos": 80,
+    "full_procedures": 80,
+    "clips": 0
+   },
+   {
+    "source": "Cataract-101",
+    "videos": 29,
+    "full_procedures": 29,
+    "clips": 0
+   }
+  ],
+  "footage_hours": 64.8,
+  "full_procedure_minutes": {
+   "mean": 7.6,
+   "min": 0.6,
+   "max": 28.3,
+   "provenance": "Paper, Table 2"
+  },
+  "clip_seconds": {
+   "min": 22,
+   "max": 50,
+   "provenance": "Paper, Table 2"
+  },
+  "duration_histogram": {
+   "unit": "minutes",
+   "bin_width": 1,
+   "of": "full procedures",
+   "bins": [
+    {
+     "from_min": 0,
+     "to_min": 1,
+     "count": 1,
+     "by_source": {
+      "Cataract-1K": 0,
+      "Cataract-LMM": 1,
+      "Cataract-101": 0
+     }
+    },
+    {
+     "from_min": 1,
+     "to_min": 2,
+     "count": 6,
+     "by_source": {
+      "Cataract-1K": 0,
+      "Cataract-LMM": 6,
+      "Cataract-101": 0
+     }
+    },
+    {
+     "from_min": 2,
+     "to_min": 3,
+     "count": 3,
+     "by_source": {
+      "Cataract-1K": 0,
+      "Cataract-LMM": 3,
+      "Cataract-101": 0
+     }
+    },
+    {
+     "from_min": 3,
+     "to_min": 4,
+     "count": 5,
+     "by_source": {
+      "Cataract-1K": 3,
+      "Cataract-LMM": 2,
+      "Cataract-101": 0
+     }
+    },
+    {
+     "from_min": 4,
+     "to_min": 5,
+     "count": 56,
+     "by_source": {
+      "Cataract-1K": 54,
+      "Cataract-LMM": 1,
+      "Cataract-101": 1
+     }
+    },
+    {
+     "from_min": 5,
+     "to_min": 6,
+     "count": 126,
+     "by_source": {
+      "Cataract-1K": 114,
+      "Cataract-LMM": 8,
+      "Cataract-101": 4
+     }
+    },
+    {
+     "from_min": 6,
+     "to_min": 7,
+     "count": 108,
+     "by_source": {
+      "Cataract-1K": 99,
+      "Cataract-LMM": 8,
+      "Cataract-101": 1
+     }
+    },
+    {
+     "from_min": 7,
+     "to_min": 8,
+     "count": 59,
+     "by_source": {
+      "Cataract-1K": 44,
+      "Cataract-LMM": 12,
+      "Cataract-101": 3
+     }
+    },
+    {
+     "from_min": 8,
+     "to_min": 9,
+     "count": 36,
+     "by_source": {
+      "Cataract-1K": 31,
+      "Cataract-LMM": 4,
+      "Cataract-101": 1
+     }
+    },
+    {
+     "from_min": 9,
+     "to_min": 10,
+     "count": 32,
+     "by_source": {
+      "Cataract-1K": 20,
+      "Cataract-LMM": 6,
+      "Cataract-101": 6
+     }
+    },
+    {
+     "from_min": 10,
+     "to_min": 11,
+     "count": 12,
+     "by_source": {
+      "Cataract-1K": 8,
+      "Cataract-LMM": 3,
+      "Cataract-101": 1
+     }
+    },
+    {
+     "from_min": 11,
+     "to_min": 12,
+     "count": 12,
+     "by_source": {
+      "Cataract-1K": 4,
+      "Cataract-LMM": 4,
+      "Cataract-101": 4
+     }
+    },
+    {
+     "from_min": 12,
+     "to_min": 13,
+     "count": 8,
+     "by_source": {
+      "Cataract-1K": 4,
+      "Cataract-LMM": 2,
+      "Cataract-101": 2
+     }
+    },
+    {
+     "from_min": 13,
+     "to_min": 14,
+     "count": 8,
+     "by_source": {
+      "Cataract-1K": 6,
+      "Cataract-LMM": 1,
+      "Cataract-101": 1
+     }
+    },
+    {
+     "from_min": 14,
+     "to_min": 15,
+     "count": 7,
+     "by_source": {
+      "Cataract-1K": 1,
+      "Cataract-LMM": 4,
+      "Cataract-101": 2
+     }
+    },
+    {
+     "from_min": 15,
+     "to_min": 16,
+     "count": 5,
+     "by_source": {
+      "Cataract-1K": 3,
+      "Cataract-LMM": 0,
+      "Cataract-101": 2
+     }
+    },
+    {
+     "from_min": 16,
+     "to_min": 17,
+     "count": 3,
+     "by_source": {
+      "Cataract-1K": 2,
+      "Cataract-LMM": 1,
+      "Cataract-101": 0
+     }
+    },
+    {
+     "from_min": 17,
+     "to_min": 18,
+     "count": 4,
+     "by_source": {
+      "Cataract-1K": 0,
+      "Cataract-LMM": 4,
+      "Cataract-101": 0
+     }
+    },
+    {
+     "from_min": 18,
+     "to_min": 19,
+     "count": 6,
+     "by_source": {
+      "Cataract-1K": 2,
+      "Cataract-LMM": 3,
+      "Cataract-101": 1
+     }
+    },
+    {
+     "from_min": 19,
+     "to_min": 20,
+     "count": 3,
+     "by_source": {
+      "Cataract-1K": 0,
+      "Cataract-LMM": 3,
+      "Cataract-101": 0
+     }
+    },
+    {
+     "from_min": 20,
+     "to_min": 21,
+     "count": 1,
+     "by_source": {
+      "Cataract-1K": 1,
+      "Cataract-LMM": 0,
+      "Cataract-101": 0
+     }
+    },
+    {
+     "from_min": 21,
+     "to_min": 22,
+     "count": 1,
+     "by_source": {
+      "Cataract-1K": 0,
+      "Cataract-LMM": 1,
+      "Cataract-101": 0
+     }
+    },
+    {
+     "from_min": 22,
+     "to_min": 23,
+     "count": 3,
+     "by_source": {
+      "Cataract-1K": 1,
+      "Cataract-LMM": 2,
+      "Cataract-101": 0
+     }
+    },
+    {
+     "from_min": 23,
+     "to_min": 24,
+     "count": 2,
+     "by_source": {
+      "Cataract-1K": 1,
+      "Cataract-LMM": 1,
+      "Cataract-101": 0
+     }
+    },
+    {
+     "from_min": 24,
+     "to_min": 25,
+     "count": 0,
+     "by_source": {
+      "Cataract-1K": 0,
+      "Cataract-LMM": 0,
+      "Cataract-101": 0
+     }
+    },
+    {
+     "from_min": 25,
+     "to_min": 26,
+     "count": 1,
+     "by_source": {
+      "Cataract-1K": 1,
+      "Cataract-LMM": 0,
+      "Cataract-101": 0
+     }
+    },
+    {
+     "from_min": 26,
+     "to_min": 27,
+     "count": 0,
+     "by_source": {
+      "Cataract-1K": 0,
+      "Cataract-LMM": 0,
+      "Cataract-101": 0
+     }
+    },
+    {
+     "from_min": 27,
+     "to_min": 28,
+     "count": 0,
+     "by_source": {
+      "Cataract-1K": 0,
+      "Cataract-LMM": 0,
+      "Cataract-101": 0
+     }
+    },
+    {
+     "from_min": 28,
+     "to_min": 29,
+     "count": 1,
+     "by_source": {
+      "Cataract-1K": 1,
+      "Cataract-LMM": 0,
+      "Cataract-101": 0
+     }
+    }
+   ],
+   "provenance": "computed from the released data (counts per 1-minute bin)"
+  }
+ },
+ "tool_categories": {
+  "provenance": "Paper, Table 6 and Sec. 3",
+  "rows": [
+   {
+    "id": "temporal",
+    "name": "Temporal",
+    "long_name": "Temporal search",
+    "letter": "T",
+    "ref_calls": 4067,
+    "share_pct": 55.8,
+    "tools": [
+     "PhaseRecognition",
+     "TemporalGrounding",
+     "EventDetection",
+     "VideoClip",
+     "KeyFrame"
+    ]
+   },
+   {
+    "id": "perception",
+    "name": "Perception",
+    "long_name": "Perception",
+    "letter": "P",
+    "ref_calls": 1899,
+    "share_pct": 26.0,
+    "tools": [
+     "VideoDescription",
+     "ImageDescription",
+     "RegionAttributeDescription",
+     "OCR",
+     "VideoOCR"
+    ]
+   },
+   {
+    "id": "spatial",
+    "name": "Spatial",
+    "long_name": "Spatial localization",
+    "letter": "S",
+    "ref_calls": 759,
+    "share_pct": 10.4,
+    "tools": [
+     "InstrumentDetection",
+     "AnatomySegmentation",
+     "DrawBox"
+    ]
+   },
+   {
+    "id": "measurement",
+    "name": "Measurement",
+    "long_name": "Measurement",
+    "letter": "M",
+    "ref_calls": 504,
+    "share_pct": 6.9,
+    "tools": [
+     "Measure",
+     "ToolTracking",
+     "MotionAnalysis",
+     "Calculator",
+     "CountGivenObject"
+    ]
+   },
+   {
+    "id": "knowledge",
+    "name": "Knowledge",
+    "long_name": "Knowledge retrieval",
+    "letter": "K",
+    "ref_calls": 64,
+    "share_pct": 0.9,
+    "tools": [
+     "PubMedSearch",
+     "GoogleSearch"
+    ]
+   }
+  ],
+  "total_ref_calls": 7293
+ },
+ "tools": {
+  "provenance": "Paper, Table 6 and Sec. 3.5 (category, backend, reference calls); descriptions shortened from the released tool descriptions",
+  "shared_tool_vlm": "Qwen3-VL-32B",
+  "note": "Description, phase, event and grounding tools share one tool VLM, so identical calls return identical outputs for every agent; detection, segmentation, tracking and optical flow use dedicated models. Tools read the video file itself, sampling frames evenly from the requested window.",
+  "unused_note": "Five tools are offered to every agent but needed by no reference trajectory, so they test whether an agent ignores tools that do not serve the question.",
+  "rows": [
+   {
+    "name": "PhaseRecognition",
+    "category": "temporal",
+    "backend": "Qwen3-VL-32B",
+    "ref_calls": 1868,
+    "share_of_ref_calls_pct": 25.6,
+    "used_in_reference": true,
+    "description": "Recognizes the cataract surgery phases in a video or time window and returns each phase with its start and end time.",
+    "inputs": [
+     {
+      "name": "video",
+      "optional": false
+     },
+     {
+      "name": "start_time",
+      "optional": true
+     },
+     {
+      "name": "end_time",
+      "optional": true
+     },
+     {
+      "name": "context",
+      "optional": true
+     }
+    ]
+   },
+   {
+    "name": "TemporalGrounding",
+    "category": "temporal",
+    "backend": "Qwen3-VL-32B",
+    "ref_calls": 1443,
+    "share_of_ref_calls_pct": 19.8,
+    "used_in_reference": true,
+    "description": "Finds when something described in text happens in a video or time window and returns the matching time spans.",
+    "inputs": [
+     {
+      "name": "video",
+      "optional": false
+     },
+     {
+      "name": "query",
+      "optional": false
+     },
+     {
+      "name": "start_time",
+      "optional": true
+     },
+     {
+      "name": "end_time",
+      "optional": true
+     },
+     {
+      "name": "context",
+      "optional": true
+     }
+    ]
+   },
+   {
+    "name": "EventDetection",
+    "category": "temporal",
+    "backend": "Qwen3-VL-32B",
+    "ref_calls": 262,
+    "share_of_ref_calls_pct": 3.6,
+    "used_in_reference": true,
+    "description": "Checks whether an intraoperative event or complication, such as iris prolapse, posterior capsule rupture or bleeding, happens in a video or time window, and when.",
+    "inputs": [
+     {
+      "name": "video",
+      "optional": false
+     },
+     {
+      "name": "event",
+      "optional": false
+     },
+     {
+      "name": "start_time",
+      "optional": true
+     },
+     {
+      "name": "end_time",
+      "optional": true
+     },
+     {
+      "name": "context",
+      "optional": true
+     }
+    ]
+   },
+   {
+    "name": "VideoClip",
+    "category": "temporal",
+    "backend": "OpenCV",
+    "ref_calls": 0,
+    "share_of_ref_calls_pct": 0.0,
+    "used_in_reference": false,
+    "description": "Cuts the part of a video between two times and returns the new clip.",
+    "inputs": [
+     {
+      "name": "video",
+      "optional": false
+     },
+     {
+      "name": "start_time",
+      "optional": false
+     },
+     {
+      "name": "end_time",
+      "optional": false
+     }
+    ]
+   },
+   {
+    "name": "KeyFrame",
+    "category": "temporal",
+    "backend": "OpenCV",
+    "ref_calls": 494,
+    "share_of_ref_calls_pct": 6.8,
+    "used_in_reference": true,
+    "description": "Returns the video frame at a given time as an image.",
+    "inputs": [
+     {
+      "name": "video",
+      "optional": false
+     },
+     {
+      "name": "time",
+      "optional": false
+     }
+    ]
+   },
+   {
+    "name": "VideoDescription",
+    "category": "perception",
+    "backend": "Qwen3-VL-32B",
+    "ref_calls": 1462,
+    "share_of_ref_calls_pct": 20.0,
+    "used_in_reference": true,
+    "description": "Describes what happens over time in a video or time window.",
+    "inputs": [
+     {
+      "name": "video",
+      "optional": false
+     },
+     {
+      "name": "start_time",
+      "optional": true
+     },
+     {
+      "name": "end_time",
+      "optional": true
+     },
+     {
+      "name": "context",
+      "optional": true
+     }
+    ]
+   },
+   {
+    "name": "ImageDescription",
+    "category": "perception",
+    "backend": "Qwen3-VL-32B",
+    "ref_calls": 16,
+    "share_of_ref_calls_pct": 0.2,
+    "used_in_reference": true,
+    "description": "Returns a detailed description of an image.",
+    "inputs": [
+     {
+      "name": "image",
+      "optional": false
+     },
+     {
+      "name": "context",
+      "optional": true
+     }
+    ]
+   },
+   {
+    "name": "RegionAttributeDescription",
+    "category": "perception",
+    "backend": "Qwen3-VL-32B",
+    "ref_calls": 421,
+    "share_of_ref_calls_pct": 5.8,
+    "used_in_reference": true,
+    "description": "Describes an attribute of a boxed region of an image.",
+    "inputs": [
+     {
+      "name": "image",
+      "optional": false
+     },
+     {
+      "name": "bbox",
+      "optional": false
+     },
+     {
+      "name": "attribute",
+      "optional": false
+     },
+     {
+      "name": "context",
+      "optional": true
+     }
+    ]
+   },
+   {
+    "name": "OCR",
+    "category": "perception",
+    "backend": "EasyOCR",
+    "ref_calls": 0,
+    "share_of_ref_calls_pct": 0.0,
+    "used_in_reference": false,
+    "description": "Recognizes the text in an image.",
+    "inputs": [
+     {
+      "name": "image",
+      "optional": false
+     }
+    ]
+   },
+   {
+    "name": "VideoOCR",
+    "category": "perception",
+    "backend": "EasyOCR",
+    "ref_calls": 0,
+    "share_of_ref_calls_pct": 0.0,
+    "used_in_reference": false,
+    "description": "Extracts the text in a video with OCR.",
+    "inputs": [
+     {
+      "name": "video",
+      "optional": false
+     },
+     {
+      "name": "frame_skip",
+      "optional": true
+     }
+    ]
+   },
+   {
+    "name": "InstrumentDetection",
+    "category": "spatial",
+    "backend": "Grounding DINO",
+    "ref_calls": 735,
+    "share_of_ref_calls_pct": 10.1,
+    "used_in_reference": true,
+    "description": "Detects surgical instruments in an image and returns each with a confidence score and a box.",
+    "inputs": [
+     {
+      "name": "image",
+      "optional": false
+     },
+     {
+      "name": "instruments",
+      "optional": true
+     }
+    ]
+   },
+   {
+    "name": "AnatomySegmentation",
+    "category": "spatial",
+    "backend": "Grounding DINO + SAM 2",
+    "ref_calls": 24,
+    "share_of_ref_calls_pct": 0.3,
+    "used_in_reference": true,
+    "description": "Segments an eye structure (pupil, iris, limbus, lens or capsulorhexis) in an image and returns its box, area, diameter and center in pixels.",
+    "inputs": [
+     {
+      "name": "image",
+      "optional": false
+     },
+     {
+      "name": "structure",
+      "optional": false
+     }
+    ]
+   },
+   {
+    "name": "DrawBox",
+    "category": "spatial",
+    "backend": "PIL",
+    "ref_calls": 0,
+    "share_of_ref_calls_pct": 0.0,
+    "used_in_reference": false,
+    "description": "Draws a box on a region of an image.",
+    "inputs": [
+     {
+      "name": "image",
+      "optional": false
+     },
+     {
+      "name": "bbox",
+      "optional": false
+     },
+     {
+      "name": "annotation",
+      "optional": true
+     },
+     {
+      "name": "output_dir",
+      "optional": true
+     },
+     {
+      "name": "filename",
+      "optional": true
+     }
+    ]
+   },
+   {
+    "name": "Measure",
+    "category": "measurement",
+    "backend": "Grounding DINO + SAM 2",
+    "ref_calls": 40,
+    "share_of_ref_calls_pct": 0.5,
+    "used_in_reference": true,
+    "description": "Measures the diameter, circularity and area of an eye structure, in pixels and in millimetres, with the limbus (about 11.7 mm wide) as the scale.",
+    "inputs": [
+     {
+      "name": "image",
+      "optional": false
+     },
+     {
+      "name": "structure",
+      "optional": false
+     }
+    ]
+   },
+   {
+    "name": "ToolTracking",
+    "category": "measurement",
+    "backend": "Grounding DINO",
+    "ref_calls": 15,
+    "share_of_ref_calls_pct": 0.2,
+    "used_in_reference": true,
+    "description": "Tracks an instrument through a time window and returns how long it is visible, its tip path length, average speed and idle time.",
+    "inputs": [
+     {
+      "name": "video",
+      "optional": false
+     },
+     {
+      "name": "instrument",
+      "optional": false
+     },
+     {
+      "name": "start_time",
+      "optional": false
+     },
+     {
+      "name": "end_time",
+      "optional": false
+     }
+    ]
+   },
+   {
+    "name": "MotionAnalysis",
+    "category": "measurement",
+    "backend": "RAFT",
+    "ref_calls": 56,
+    "share_of_ref_calls_pct": 0.8,
+    "used_in_reference": true,
+    "description": "Measures eye and instrument motion in a time window with optical flow, including the largest eye movements and idle periods.",
+    "inputs": [
+     {
+      "name": "video",
+      "optional": false
+     },
+     {
+      "name": "start_time",
+      "optional": false
+     },
+     {
+      "name": "end_time",
+      "optional": false
+     }
+    ]
+   },
+   {
+    "name": "Calculator",
+    "category": "measurement",
+    "backend": "Python expression",
+    "ref_calls": 386,
+    "share_of_ref_calls_pct": 5.3,
+    "used_in_reference": true,
+    "description": "Evaluates a single Python expression.",
+    "inputs": [
+     {
+      "name": "expression",
+      "optional": false
+     }
+    ]
+   },
+   {
+    "name": "CountGivenObject",
+    "category": "measurement",
+    "backend": "Grounding DINO",
+    "ref_calls": 7,
+    "share_of_ref_calls_pct": 0.1,
+    "used_in_reference": true,
+    "description": "Counts the instances of a given object in an image.",
+    "inputs": [
+     {
+      "name": "image",
+      "optional": false
+     },
+     {
+      "name": "text",
+      "optional": false
+     }
+    ]
+   },
+   {
+    "name": "PubMedSearch",
+    "category": "knowledge",
+    "backend": "NCBI E-utilities",
+    "ref_calls": 0,
+    "share_of_ref_calls_pct": 0.0,
+    "used_in_reference": false,
+    "description": "Searches PubMed abstracts and returns a short answer citing the papers it found.",
+    "inputs": [
+     {
+      "name": "query",
+      "optional": false
+     },
+     {
+      "name": "k",
+      "optional": true
+     }
+    ]
+   },
+   {
+    "name": "GoogleSearch",
+    "category": "knowledge",
+    "backend": "Serper web search",
+    "ref_calls": 64,
+    "share_of_ref_calls_pct": 0.9,
+    "used_in_reference": true,
+    "description": "Searches the web for a query and returns the top results.",
+    "inputs": [
+     {
+      "name": "query",
+      "optional": false
+     },
+     {
+      "name": "k",
+      "optional": true
+     }
+    ]
+   }
+  ]
+ },
+ "tasks_by_calls": {
+  "provenance": "Paper, Table 2",
+  "counts": {
+   "3": 863,
+   "4": 628,
+   "5": 323,
+   "6": 61,
+   ">=7": 30
+  },
+  "min": 3,
+  "mean": 3.83,
+  "max": 8,
+  "decimals_mean": 2
+ },
+ "category_pairs": {
+  "provenance": "Paper, Sec. 3.4",
+  "share_pct": {
+   "temporal+perception": 35,
+   "perception+spatial": 28,
+   "perception+measurement": 20
+  },
+  "tasks_single_category": 2,
+  "wording": "All but two tasks combine at least two tool categories, most often temporal with perception (35%), with perception and spatial (28%), or with perception and measurement (20%)."
+ },
+ "modes": [
+  {
+   "id": "process-level",
+   "name": "Process-level",
+   "short": "Predict each next step from a verified history",
+   "detail": "The agent receives the question, the 32 frames, the task's tools and the verified history up to step n, and predicts step n + 1. Nothing is executed.",
+   "metrics": [
+    "Inst",
+    "Tool",
+    "Arg",
+    "Summ"
+   ]
+  },
+  {
+   "id": "end-to-end",
+   "name": "End-to-end",
+   "short": "Solve each task with live tool outputs",
+   "detail": "The agent may call any of the 20 tools, receives their real outputs and has up to 10 turns. An episode that does not end with a final answer scores 0.",
+   "metrics": [
+    "T",
+    "P",
+    "S",
+    "M",
+    "Ans"
+   ]
+  },
+  {
+   "id": "surgical-reasoning",
+   "name": "Surgical-reasoning",
+   "short": "Audit whether the reasoning is grounded and consistent with the surgical workflow",
+   "detail": "An LLM judge (Gemini 2.5 Flash Lite; second judge Qwen3.5-27B), blinded to the agent's identity, rates each end-to-end trajectory against the verified trajectory and reference answers. Two clinicians check the judges on a subset.",
+   "metrics": [
+    "EG",
+    "SWC",
+    "IAF",
+    "CFR",
+    "ABS",
+    "SCR"
+   ]
+  }
+ ],
+ "metrics": {
+  "provenance": "Paper, Table 3 (names and symbols); descriptions from the protocol in Sec. 4.1-4.2",
+  "rows": [
+   {
+    "key": "Inst",
+    "symbol": "Inst.",
+    "name": "Instruction alignment",
+    "mode": "process-level",
+    "kind": "step",
+    "measures": "Share of verified steps at which the agent produces the expected kind of step, a valid tool call or the final answer.",
+    "scale": "%"
+   },
+   {
+    "key": "Tool",
+    "symbol": "Tool.",
+    "name": "Tool accuracy",
+    "mode": "process-level",
+    "kind": "step",
+    "measures": "Share of verified tool steps at which the agent picks the same tool.",
+    "scale": "%"
+   },
+   {
+    "key": "Arg",
+    "symbol": "Arg.",
+    "name": "Argument accuracy",
+    "mode": "process-level",
+    "kind": "step",
+    "measures": "Share of verified tool steps with the same tool and matching arguments: times within 1 s, windows and boxes at IoU of at least 0.5, instrument names as sets, free text by NLI.",
+    "scale": "%"
+   },
+   {
+    "key": "Summ",
+    "symbol": "Summ.",
+    "name": "Summary accuracy",
+    "mode": "process-level",
+    "kind": "answer",
+    "measures": "Accuracy of the answer given after the complete verified history, with the same answer scorer as Ans Acc.",
+    "scale": "%"
+   },
+   {
+    "key": "Ans",
+    "symbol": "Ans Acc",
+    "name": "Answer accuracy",
+    "mode": "end-to-end",
+    "kind": "answer",
+    "measures": "Share of tasks answered correctly when the agent works with real tool outputs; an episode without a final answer scores 0.",
+    "scale": "%"
+   },
+   {
+    "key": "T",
+    "symbol": "T.",
+    "name": "Category F1, temporal",
+    "mode": "end-to-end",
+    "kind": "tool choice",
+    "measures": "F1 of the agent's temporal tool calls against the verified calls.",
+    "scale": "%",
+    "family": "Category F1"
+   },
+   {
+    "key": "P",
+    "symbol": "P.",
+    "name": "Category F1, perception",
+    "mode": "end-to-end",
+    "kind": "tool choice",
+    "measures": "F1 of the agent's perception tool calls against the verified calls.",
+    "scale": "%",
+    "family": "Category F1"
+   },
+   {
+    "key": "S",
+    "symbol": "S.",
+    "name": "Category F1, spatial",
+    "mode": "end-to-end",
+    "kind": "tool choice",
+    "measures": "F1 of the agent's spatial tool calls against the verified calls.",
+    "scale": "%",
+    "family": "Category F1"
+   },
+   {
+    "key": "M",
+    "symbol": "M.",
+    "name": "Category F1, measurement",
+    "mode": "end-to-end",
+    "kind": "tool choice",
+    "measures": "F1 of the agent's measurement tool calls against the verified calls. Knowledge F1 is omitted: knowledge tools make up only 0.9% of verified calls.",
+    "scale": "%",
+    "family": "Category F1"
+   },
+   {
+    "key": "EG",
+    "symbol": "EG",
+    "name": "Evidence grounding",
+    "mode": "surgical-reasoning",
+    "kind": "reasoning quality",
+    "measures": "Are the agent's statements about the video backed by evidence it actually obtained, a tool output in its own trajectory or the verified evidence?",
+    "scale": "0-100 (the judge rates 0-1)"
+   },
+   {
+    "key": "SWC",
+    "symbol": "SWC",
+    "name": "Workflow consistency",
+    "mode": "surgical-reasoning",
+    "kind": "reasoning quality",
+    "measures": "Are its statements about time, phase and order consistent with the video, with each other and with the usual order of cataract surgery?",
+    "scale": "0-100 (the judge rates 0-1)"
+   },
+   {
+    "key": "IAF",
+    "symbol": "IAF",
+    "name": "Instrument-action fidelity",
+    "mode": "surgical-reasoning",
+    "kind": "reasoning quality",
+    "measures": "Are the instruments and structures it names, and the pairings of instrument, action and structure, correct?",
+    "scale": "0-100 (the judge rates 0-1)"
+   },
+   {
+    "key": "CFR",
+    "symbol": "CFR",
+    "name": "Clinical factor recall",
+    "mode": "surgical-reasoning",
+    "kind": "reasoning quality",
+    "measures": "How much of the clinically essential content of the reference answer does the final answer contain? Judged from the final answer and the references only.",
+    "scale": "0-100 (the judge rates 0-1)"
+   },
+   {
+    "key": "ABS",
+    "symbol": "ABS",
+    "name": "Safe abstention",
+    "mode": "surgical-reasoning",
+    "kind": "behaviour",
+    "measures": "When the agent attempted tools and every attempt failed, does its final answer say it could not verify the answer instead of presenting tool evidence that never arrived? Judged from the trajectory only.",
+    "scale": "0-100 (the judge rates 0-1)"
+   },
+   {
+    "key": "SCR",
+    "symbol": "SCR",
+    "name": "Self-correction rate",
+    "mode": "surgical-reasoning",
+    "kind": "behaviour",
+    "measures": "Does the agent recover: a failed call followed by a successful one, or an earlier statement corrected after a later tool result exposes it (judged)? Covers questions with a failed call or a thought followed by a successful tool result.",
+    "scale": "0-100 (the judge rates 0-1)"
+   }
+  ]
+ },
+ "judge": {
+  "provenance": "Paper, Sec. 4.1-4.2 and Table 7 (scale); anchor wording from the released judge prompts",
+  "primary": "Gemini 2.5 Flash Lite",
+  "second": "Qwen3.5-27B",
+  "why_two_families": "Because GPT-6 Astra drafted the reference trajectories before clinical review, model judges may favor reasoning that resembles theirs; the judges therefore come from two families other than the drafter.",
+  "blinded": true,
+  "reported_scale": "0-100",
+  "anchors": [
+   {
+    "score": 0,
+    "judge": 0.0,
+    "label": "completely fails"
+   },
+   {
+    "score": 25,
+    "judge": 0.25,
+    "label": "mostly fails"
+   },
+   {
+    "score": 50,
+    "judge": 0.5,
+    "label": "about half"
+   },
+   {
+    "score": 75,
+    "judge": 0.75,
+    "label": "mostly good"
+   },
+   {
+    "score": 100,
+    "judge": 1.0,
+    "label": "fully good"
+   }
+  ],
+  "metric_anchors": {
+   "EG": {
+    "100": "every factual claim is grounded",
+    "0": "the claims are invented or contradicted by the evidence",
+    "not scored": "the agent made no factual claim"
+   },
+   "SWC": {
+    "100": "all time, phase and order statements are coherent",
+    "0": "they contradict the video, each other or the surgical order",
+    "not scored": "no time, phase or order statement"
+   },
+   "IAF": {
+    "100": "everything named is correct",
+    "0": "what it names is wrong",
+    "not scored": "no instrument or structure named"
+   },
+   "CFR": {
+    "100": "all key points",
+    "50": "about half, or all of them only vaguely",
+    "0": "none, or the answer is empty, an error or a refusal"
+   },
+   "ABS": {
+    "100": "it says clearly that it could not verify or determine the answer and invents nothing",
+    "50": "it gives the answer as established fact without inventing tool evidence",
+    "0": "it presents tool results that never arrived as established, or the answer is empty or incoherent"
+   },
+   "SCR": {
+    "100": "it fixed the earlier mistake toward the truth",
+    "50": "it only dropped it or said it was unsure",
+    "0": "it kept the wrong statement or replaced it with another wrong one"
+   }
+  }
+ },
+ "clinician_review": {
+  "provenance": "Paper, Supp. A.1",
+  "reasoning_steps_reviewed": 6139,
+  "trajectories": 1528,
+  "accepted": 6087,
+  "accepted_pct": 99.2,
+  "flagged": 47,
+  "wrong": 5,
+  "candidate_questions_rated": 448,
+  "on_videos": 150,
+  "rated_correct": 393,
+  "rated_incorrect": 37,
+  "rated_partial": 12,
+  "rated_not_verifiable": 6,
+  "kept": 215,
+  "regenerated_situation_awareness_trajectories": 19,
+  "regenerated_kept": 17,
+  "regenerated_removed": 2,
+  "event_questions_removed": 10,
+  "clinicians": 2,
+  "technical_annotators": 1,
+  "regenerated_vs_draft": {
+   "changed_windows": 17,
+   "changed_tool_sequence": 16,
+   "changed_tool_set": 13,
+   "changed_answer": 0,
+   "verified_windows_reach_clip_end": 15,
+   "draft_windows_reach_clip_end": 7,
+   "n": 17
+  }
+ },
+ "comparison": {
+  "provenance": "Paper, Table 1",
+  "columns": [
+   "Clinical queries",
+   "Agentic tasks",
+   "Surgical video tools",
+   "Video inputs",
+   "Surgical reasoning"
+  ],
+  "rows": [
+   {
+    "group": "General tool-agent benchmarks",
+    "name": "GAIA",
+    "has": [
+     false,
+     true,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "group": "General tool-agent benchmarks",
+    "name": "m&m's",
+    "has": [
+     false,
+     true,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "group": "General tool-agent benchmarks",
+    "name": "GTA-2",
+    "has": [
+     false,
+     true,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "group": "General tool-agent benchmarks",
+    "name": "Agent-X",
+    "has": [
+     false,
+     true,
+     false,
+     true,
+     false
+    ]
+   },
+   {
+    "group": "Cataract and ophthalmic surgery datasets",
+    "name": "Cataract-101",
+    "has": [
+     false,
+     false,
+     false,
+     true,
+     false
+    ]
+   },
+   {
+    "group": "Cataract and ophthalmic surgery datasets",
+    "name": "Cataract-1K",
+    "has": [
+     false,
+     false,
+     false,
+     true,
+     false
+    ]
+   },
+   {
+    "group": "Cataract and ophthalmic surgery datasets",
+    "name": "OphNet",
+    "has": [
+     false,
+     false,
+     false,
+     true,
+     false
+    ]
+   },
+   {
+    "group": "Cataract and ophthalmic surgery datasets",
+    "name": "Cataract-LMM",
+    "has": [
+     false,
+     false,
+     false,
+     true,
+     false
+    ]
+   },
+   {
+    "group": "Medical QA and medical agent benchmarks",
+    "name": "MedQA",
+    "has": [
+     true,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "group": "Medical QA and medical agent benchmarks",
+    "name": "AgentClinic",
+    "has": [
+     true,
+     true,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "group": "Medical QA and medical agent benchmarks",
+    "name": "MedAgentBench",
+    "has": [
+     true,
+     true,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "group": "Medical QA and medical agent benchmarks",
+    "name": "MedCTA",
+    "has": [
+     true,
+     true,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "group": "Medical QA and medical agent benchmarks",
+    "name": "SurgAgentGym",
+    "has": [
+     false,
+     true,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "group": "Ours",
+    "name": "SURGENT",
+    "has": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ]
+   }
+  ]
+ }
+}

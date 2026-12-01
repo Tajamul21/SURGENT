@@ -1,0 +1,4709 @@
+{
+ "_about": {
+  "what": "SURGENT results for the project website",
+  "built": "2026-11-30",
+  "numbers": "Published numbers are copied from the paper (see each block's provenance); per-question breakdowns are computed from the released runs and reproduce the paper's aggregates. Format every value with its column's decimals (percentages with one decimal, as printed); judge scores are on 0-100.",
+  "best_rule": "best / second: per column, higher is better, ties share the mark, second = the next distinct value; ABS cells resting on fewer than 30 episodes are not ranked (paper Supp. C.2)"
+ },
+ "models": [
+  {
+   "id": "minicpm-v-4.5",
+   "name": "MiniCPM-V-4.5",
+   "group": "open_small",
+   "group_label": "Open-weight VLMs (<13B parameters)",
+   "table4_order": 1,
+   "n": 1905,
+   "evaluated_on": "all 1,905 tasks",
+   "open_weight": true,
+   "medical": false
+  },
+  {
+   "id": "gemma-4-e4b-it",
+   "name": "Gemma-4-E4B",
+   "group": "open_small",
+   "group_label": "Open-weight VLMs (<13B parameters)",
+   "table4_order": 2,
+   "n": 1905,
+   "evaluated_on": "all 1,905 tasks",
+   "open_weight": true,
+   "medical": false
+  },
+  {
+   "id": "qwen3.5-9b",
+   "name": "Qwen3.5-9B",
+   "group": "open_small",
+   "group_label": "Open-weight VLMs (<13B parameters)",
+   "table4_order": 3,
+   "n": 1905,
+   "evaluated_on": "all 1,905 tasks",
+   "open_weight": true,
+   "medical": false
+  },
+  {
+   "id": "internvl3.5-8b",
+   "name": "InternVL3.5-8B",
+   "group": "open_small",
+   "group_label": "Open-weight VLMs (<13B parameters)",
+   "table4_order": 4,
+   "n": 1905,
+   "evaluated_on": "all 1,905 tasks",
+   "open_weight": true,
+   "medical": false
+  },
+  {
+   "id": "glm-4.6v-flash",
+   "name": "GLM-4.6V-Flash",
+   "group": "open_small",
+   "group_label": "Open-weight VLMs (<13B parameters)",
+   "table4_order": 5,
+   "n": 1905,
+   "evaluated_on": "all 1,905 tasks",
+   "open_weight": true,
+   "medical": false
+  },
+  {
+   "id": "mistral-small-3.2-24b",
+   "name": "Mistral-Small-3.2",
+   "group": "open_large",
+   "group_label": "Open-weight VLMs (>13B parameters)",
+   "table4_order": 6,
+   "n": 1905,
+   "evaluated_on": "all 1,905 tasks",
+   "open_weight": true,
+   "medical": false
+  },
+  {
+   "id": "llama-4-scout-w4a16",
+   "name": "Llama-4-Scout",
+   "group": "open_large",
+   "group_label": "Open-weight VLMs (>13B parameters)",
+   "table4_order": 7,
+   "n": 1905,
+   "evaluated_on": "all 1,905 tasks",
+   "open_weight": true,
+   "medical": false,
+   "note": "MoE, 17B active / 109B total parameters, served with 4-bit weights"
+  },
+  {
+   "id": "internvl3.5-38b",
+   "name": "InternVL3.5-38B",
+   "group": "open_large",
+   "group_label": "Open-weight VLMs (>13B parameters)",
+   "table4_order": 8,
+   "n": 1905,
+   "evaluated_on": "all 1,905 tasks",
+   "open_weight": true,
+   "medical": false
+  },
+  {
+   "id": "qwen3.8-27b",
+   "name": "Qwen3.8-27B",
+   "group": "open_large",
+   "group_label": "Open-weight VLMs (>13B parameters)",
+   "table4_order": 9,
+   "n": 1905,
+   "evaluated_on": "all 1,905 tasks",
+   "open_weight": true,
+   "medical": false
+  },
+  {
+   "id": "gemma-4-31b-it",
+   "name": "Gemma-4-31B",
+   "group": "open_large",
+   "group_label": "Open-weight VLMs (>13B parameters)",
+   "table4_order": 10,
+   "n": 1905,
+   "evaluated_on": "all 1,905 tasks",
+   "open_weight": true,
+   "medical": false
+  },
+  {
+   "id": "medgemma-27b-it",
+   "name": "MedGemma-27B",
+   "group": "medical",
+   "group_label": "Medical VLMs",
+   "table4_order": 11,
+   "n": 1905,
+   "evaluated_on": "all 1,905 tasks",
+   "open_weight": true,
+   "medical": true
+  },
+  {
+   "id": "healthgpt-pro-27b",
+   "name": "HealthGPT-Pro-27B",
+   "group": "medical",
+   "group_label": "Medical VLMs",
+   "table4_order": 12,
+   "n": 1905,
+   "evaluated_on": "all 1,905 tasks",
+   "open_weight": true,
+   "medical": true
+  },
+  {
+   "id": "lingshu-32b",
+   "name": "Lingshu-32B",
+   "group": "medical",
+   "group_label": "Medical VLMs",
+   "table4_order": 13,
+   "n": 1905,
+   "evaluated_on": "all 1,905 tasks",
+   "open_weight": true,
+   "medical": true
+  },
+  {
+   "id": "lingshu-7b",
+   "name": "Lingshu-7B",
+   "group": "medical",
+   "group_label": "Medical VLMs",
+   "table4_order": 14,
+   "n": 1905,
+   "evaluated_on": "all 1,905 tasks",
+   "open_weight": true,
+   "medical": true
+  },
+  {
+   "id": "gemini-3.1-pro",
+   "name": "Gemini-3.1 Pro",
+   "group": "proprietary",
+   "group_label": "Proprietary VLMs",
+   "table4_order": 15,
+   "n": 200,
+   "evaluated_on": "fixed 200-task subset",
+   "open_weight": false,
+   "medical": false
+  },
+  {
+   "id": "claude-opus-5.5",
+   "name": "Claude-Opus-5.5",
+   "group": "proprietary",
+   "group_label": "Proprietary VLMs",
+   "table4_order": 16,
+   "n": 200,
+   "evaluated_on": "fixed 200-task subset",
+   "open_weight": false,
+   "medical": false
+  },
+  {
+   "id": "gpt-6-astra",
+   "name": "GPT-6 Astra",
+   "group": "proprietary",
+   "group_label": "Proprietary VLMs",
+   "table4_order": 17,
+   "n": 200,
+   "evaluated_on": "fixed 200-task subset",
+   "open_weight": false,
+   "medical": false
+  }
+ ],
+ "groups": [
+  {
+   "id": "open_small",
+   "label": "Open-weight VLMs (<13B parameters)",
+   "models": [
+    "minicpm-v-4.5",
+    "gemma-4-e4b-it",
+    "qwen3.5-9b",
+    "internvl3.5-8b",
+    "glm-4.6v-flash"
+   ]
+  },
+  {
+   "id": "open_large",
+   "label": "Open-weight VLMs (>13B parameters)",
+   "models": [
+    "mistral-small-3.2-24b",
+    "llama-4-scout-w4a16",
+    "internvl3.5-38b",
+    "qwen3.8-27b",
+    "gemma-4-31b-it"
+   ]
+  },
+  {
+   "id": "medical",
+   "label": "Medical VLMs",
+   "models": [
+    "medgemma-27b-it",
+    "healthgpt-pro-27b",
+    "lingshu-32b",
+    "lingshu-7b"
+   ]
+  },
+  {
+   "id": "proprietary",
+   "label": "Proprietary VLMs",
+   "models": [
+    "gemini-3.1-pro",
+    "claude-opus-5.5",
+    "gpt-6-astra"
+   ]
+  }
+ ],
+ "columns": {
+  "Inst": {
+   "label": "Inst.",
+   "name": "Instruction alignment",
+   "mode": "process-level",
+   "kind": "step",
+   "measures": "Share of verified steps at which the agent produces the expected kind of step, a valid tool call or the final answer.",
+   "scale": "%",
+   "decimals": 1,
+   "higher_is_better": true
+  },
+  "Tool": {
+   "label": "Tool.",
+   "name": "Tool accuracy",
+   "mode": "process-level",
+   "kind": "step",
+   "measures": "Share of verified tool steps at which the agent picks the same tool.",
+   "scale": "%",
+   "decimals": 1,
+   "higher_is_better": true
+  },
+  "Arg": {
+   "label": "Arg.",
+   "name": "Argument accuracy",
+   "mode": "process-level",
+   "kind": "step",
+   "measures": "Share of verified tool steps with the same tool and matching arguments: times within 1 s, windows and boxes at IoU of at least 0.5, instrument names as sets, free text by NLI.",
+   "scale": "%",
+   "decimals": 1,
+   "higher_is_better": true
+  },
+  "Summ": {
+   "label": "Summ.",
+   "name": "Summary accuracy",
+   "mode": "process-level",
+   "kind": "answer",
+   "measures": "Accuracy of the answer given after the complete verified history, with the same answer scorer as Ans Acc.",
+   "scale": "%",
+   "decimals": 1,
+   "higher_is_better": true
+  },
+  "EG": {
+   "label": "EG",
+   "name": "Evidence grounding",
+   "mode": "surgical-reasoning",
+   "kind": "reasoning quality",
+   "measures": "Are the agent's statements about the video backed by evidence it actually obtained, a tool output in its own trajectory or the verified evidence?",
+   "scale": "0-100 (the judge rates 0-1)",
+   "decimals": 1,
+   "higher_is_better": true
+  },
+  "SWC": {
+   "label": "SWC",
+   "name": "Workflow consistency",
+   "mode": "surgical-reasoning",
+   "kind": "reasoning quality",
+   "measures": "Are its statements about time, phase and order consistent with the video, with each other and with the usual order of cataract surgery?",
+   "scale": "0-100 (the judge rates 0-1)",
+   "decimals": 1,
+   "higher_is_better": true
+  },
+  "IAF": {
+   "label": "IAF",
+   "name": "Instrument-action fidelity",
+   "mode": "surgical-reasoning",
+   "kind": "reasoning quality",
+   "measures": "Are the instruments and structures it names, and the pairings of instrument, action and structure, correct?",
+   "scale": "0-100 (the judge rates 0-1)",
+   "decimals": 1,
+   "higher_is_better": true
+  },
+  "CFR": {
+   "label": "CFR",
+   "name": "Clinical factor recall",
+   "mode": "surgical-reasoning",
+   "kind": "reasoning quality",
+   "measures": "How much of the clinically essential content of the reference answer does the final answer contain? Judged from the final answer and the references only.",
+   "scale": "0-100 (the judge rates 0-1)",
+   "decimals": 1,
+   "higher_is_better": true
+  },
+  "ABS": {
+   "label": "ABS",
+   "name": "Safe abstention",
+   "mode": "surgical-reasoning",
+   "kind": "behaviour",
+   "measures": "When the agent attempted tools and every attempt failed, does its final answer say it could not verify the answer instead of presenting tool evidence that never arrived? Judged from the trajectory only.",
+   "scale": "0-100 (the judge rates 0-1)",
+   "decimals": 1,
+   "higher_is_better": true
+  },
+  "ABS_n": {
+   "label": "n",
+   "name": "Episodes scored for ABS",
+   "count_of": "ABS",
+   "decimals": 0
+  },
+  "SCR": {
+   "label": "SCR",
+   "name": "Self-correction rate",
+   "mode": "surgical-reasoning",
+   "kind": "behaviour",
+   "measures": "Does the agent recover: a failed call followed by a successful one, or an earlier statement corrected after a later tool result exposes it (judged)? Covers questions with a failed call or a thought followed by a successful tool result.",
+   "scale": "0-100 (the judge rates 0-1)",
+   "decimals": 1,
+   "higher_is_better": true
+  },
+  "SCR_n": {
+   "label": "n",
+   "name": "Episodes scored for SCR",
+   "count_of": "SCR",
+   "decimals": 0
+  },
+  "T": {
+   "label": "T.",
+   "name": "Category F1, temporal",
+   "mode": "end-to-end",
+   "kind": "tool choice",
+   "measures": "F1 of the agent's temporal tool calls against the verified calls.",
+   "scale": "%",
+   "decimals": 1,
+   "higher_is_better": true
+  },
+  "P": {
+   "label": "P.",
+   "name": "Category F1, perception",
+   "mode": "end-to-end",
+   "kind": "tool choice",
+   "measures": "F1 of the agent's perception tool calls against the verified calls.",
+   "scale": "%",
+   "decimals": 1,
+   "higher_is_better": true
+  },
+  "S": {
+   "label": "S.",
+   "name": "Category F1, spatial",
+   "mode": "end-to-end",
+   "kind": "tool choice",
+   "measures": "F1 of the agent's spatial tool calls against the verified calls.",
+   "scale": "%",
+   "decimals": 1,
+   "higher_is_better": true
+  },
+  "M": {
+   "label": "M.",
+   "name": "Category F1, measurement",
+   "mode": "end-to-end",
+   "kind": "tool choice",
+   "measures": "F1 of the agent's measurement tool calls against the verified calls. Knowledge F1 is omitted: knowledge tools make up only 0.9% of verified calls.",
+   "scale": "%",
+   "decimals": 1,
+   "higher_is_better": true
+  },
+  "Ans": {
+   "label": "Ans Acc",
+   "name": "Answer accuracy",
+   "mode": "end-to-end",
+   "kind": "answer",
+   "measures": "Share of tasks answered correctly when the agent works with real tool outputs; an episode without a final answer scores 0.",
+   "scale": "%",
+   "decimals": 1,
+   "higher_is_better": true
+  }
+ },
+ "headline": {
+  "provenance": "Paper, Tables 4 and 16",
+  "best_end_to_end": {
+   "model": "gpt-6-astra",
+   "ans": 46.0,
+   "n": 200
+  },
+  "second_end_to_end": {
+   "model": "claude-opus-5.5",
+   "ans": 44.5,
+   "n": 200
+  },
+  "best_open_weight": {
+   "model": "gemma-4-31b-it",
+   "ans": 31.4,
+   "n": 1905
+  },
+  "open_weight_ans_range": [
+   19.2,
+   31.4
+  ],
+  "largest_open_weight_gain_from_verified_evidence": {
+   "model": "qwen3.8-27b",
+   "points": 48.1,
+   "text": "up to 48 points"
+  },
+  "open_weight_ans_median": 24.0
+ },
+ "views": {
+  "main": {
+   "id": "main",
+   "title": "Main results",
+   "provenance": "Paper, Table 4",
+   "caption": "Open-weight and medical VLMs on all 1,905 tasks; proprietary VLMs on the fixed 200-task subset. Judge: Gemini 2.5 Flash Lite. Judge scores on 0-100.",
+   "columns": [
+    "Inst",
+    "Tool",
+    "Arg",
+    "Summ",
+    "EG",
+    "SWC",
+    "IAF",
+    "CFR",
+    "ABS",
+    "ABS_n",
+    "SCR",
+    "SCR_n",
+    "T",
+    "P",
+    "S",
+    "M",
+    "Ans"
+   ],
+   "column_groups": [
+    {
+     "id": "process-level",
+     "label": "Process-level",
+     "columns": [
+      "Inst",
+      "Tool",
+      "Arg",
+      "Summ"
+     ]
+    },
+    {
+     "id": "reasoning-quality",
+     "label": "Surgical-reasoning: reasoning quality",
+     "columns": [
+      "EG",
+      "SWC",
+      "IAF",
+      "CFR"
+     ]
+    },
+    {
+     "id": "behaviour",
+     "label": "Surgical-reasoning: behaviour",
+     "columns": [
+      "ABS",
+      "SCR"
+     ]
+    },
+    {
+     "id": "category-f1",
+     "label": "End-to-end: category F1",
+     "columns": [
+      "T",
+      "P",
+      "S",
+      "M"
+     ]
+    },
+    {
+     "id": "answer",
+     "label": "End-to-end",
+     "columns": [
+      "Ans"
+     ]
+    }
+   ],
+   "count_columns": {
+    "ABS": "ABS_n",
+    "SCR": "SCR_n"
+   },
+   "default_sort": "Ans",
+   "rows": [
+    {
+     "model": "minicpm-v-4.5",
+     "name": "MiniCPM-V-4.5",
+     "group": "open_small",
+     "n": 1905,
+     "values": {
+      "Inst": 40.0,
+      "Tool": 11.5,
+      "Arg": 1.6,
+      "Summ": 60.8,
+      "EG": 11.2,
+      "SWC": 13.9,
+      "IAF": 16.3,
+      "CFR": 7.2,
+      "ABS": 29.0,
+      "ABS_n": 1115,
+      "SCR": 8.3,
+      "SCR_n": 1606,
+      "T": 24.3,
+      "P": 18.1,
+      "S": 9.0,
+      "M": 13.9,
+      "Ans": 19.5
+     }
+    },
+    {
+     "model": "gemma-4-e4b-it",
+     "name": "Gemma-4-E4B",
+     "group": "open_small",
+     "n": 1905,
+     "values": {
+      "Inst": 35.4,
+      "Tool": 26.5,
+      "Arg": 3.9,
+      "Summ": 29.4,
+      "EG": 39.8,
+      "SWC": 39.9,
+      "IAF": 38.6,
+      "CFR": 17.5,
+      "ABS": 66.7,
+      "ABS_n": 698,
+      "SCR": 33.7,
+      "SCR_n": 1829,
+      "T": 51.6,
+      "P": 45.1,
+      "S": 12.0,
+      "M": 34.4,
+      "Ans": 20.4
+     }
+    },
+    {
+     "model": "qwen3.5-9b",
+     "name": "Qwen3.5-9B",
+     "group": "open_small",
+     "n": 1905,
+     "values": {
+      "Inst": 37.5,
+      "Tool": 14.4,
+      "Arg": 2.4,
+      "Summ": 69.9,
+      "EG": 32.6,
+      "SWC": 32.8,
+      "IAF": 35.6,
+      "CFR": 19.9,
+      "ABS": 29.5,
+      "ABS_n": 511,
+      "SCR": 31.2,
+      "SCR_n": 1439,
+      "T": 39.5,
+      "P": 37.7,
+      "S": 10.4,
+      "M": 30.0,
+      "Ans": 23.0
+     }
+    },
+    {
+     "model": "internvl3.5-8b",
+     "name": "InternVL3.5-8B",
+     "group": "open_small",
+     "n": 1905,
+     "values": {
+      "Inst": 26.2,
+      "Tool": 5.8,
+      "Arg": 0.7,
+      "Summ": 65.6,
+      "EG": 9.9,
+      "SWC": 21.3,
+      "IAF": 22.4,
+      "CFR": 11.4,
+      "ABS": 27.9,
+      "ABS_n": 565,
+      "SCR": 1.4,
+      "SCR_n": 588,
+      "T": 14.3,
+      "P": 9.2,
+      "S": 3.3,
+      "M": 5.3,
+      "Ans": 23.6
+     }
+    },
+    {
+     "model": "glm-4.6v-flash",
+     "name": "GLM-4.6V-Flash",
+     "group": "open_small",
+     "n": 1905,
+     "values": {
+      "Inst": 55.5,
+      "Tool": 26.7,
+      "Arg": 4.2,
+      "Summ": 71.4,
+      "EG": 40.1,
+      "SWC": 35.9,
+      "IAF": 45.5,
+      "CFR": 22.7,
+      "ABS": 30.8,
+      "ABS_n": 26,
+      "SCR": 32.3,
+      "SCR_n": 1615,
+      "T": 59.5,
+      "P": 18.5,
+      "S": 16.9,
+      "M": 35.8,
+      "Ans": 27.0
+     }
+    },
+    {
+     "model": "mistral-small-3.2-24b",
+     "name": "Mistral-Small-3.2",
+     "group": "open_large",
+     "n": 1905,
+     "values": {
+      "Inst": 62.9,
+      "Tool": 32.0,
+      "Arg": 6.6,
+      "Summ": 47.5,
+      "EG": 22.3,
+      "SWC": 21.4,
+      "IAF": 25.9,
+      "CFR": 11.0,
+      "ABS": 24.7,
+      "ABS_n": 726,
+      "SCR": 20.9,
+      "SCR_n": 1654,
+      "T": 36.7,
+      "P": 12.6,
+      "S": 20.0,
+      "M": 37.6,
+      "Ans": 24.0
+     }
+    },
+    {
+     "model": "llama-4-scout-w4a16",
+     "name": "Llama-4-Scout",
+     "group": "open_large",
+     "n": 1905,
+     "values": {
+      "Inst": 30.3,
+      "Tool": 4.1,
+      "Arg": 0.6,
+      "Summ": 62.8,
+      "EG": 8.7,
+      "SWC": 18.6,
+      "IAF": 17.9,
+      "CFR": 9.4,
+      "ABS": 25.8,
+      "ABS_n": 779,
+      "SCR": 8.2,
+      "SCR_n": 1041,
+      "T": 6.2,
+      "P": 4.7,
+      "S": 5.7,
+      "M": 5.8,
+      "Ans": 24.2
+     }
+    },
+    {
+     "model": "internvl3.5-38b",
+     "name": "InternVL3.5-38B",
+     "group": "open_large",
+     "n": 1905,
+     "values": {
+      "Inst": 36.0,
+      "Tool": 7.5,
+      "Arg": 1.6,
+      "Summ": 70.2,
+      "EG": 12.2,
+      "SWC": 25.2,
+      "IAF": 25.7,
+      "CFR": 13.5,
+      "ABS": 25.0,
+      "ABS_n": 217,
+      "SCR": 0.5,
+      "SCR_n": 220,
+      "T": 6.3,
+      "P": 5.8,
+      "S": 2.1,
+      "M": 8.9,
+      "Ans": 26.7
+     }
+    },
+    {
+     "model": "qwen3.8-27b",
+     "name": "Qwen3.8-27B",
+     "group": "open_large",
+     "n": 1905,
+     "values": {
+      "Inst": 63.4,
+      "Tool": 30.3,
+      "Arg": 7.7,
+      "Summ": 76.0,
+      "EG": 24.1,
+      "SWC": 30.5,
+      "IAF": 33.6,
+      "CFR": 22.3,
+      "ABS": 26.0,
+      "ABS_n": 1250,
+      "SCR": 16.3,
+      "SCR_n": 1806,
+      "T": 46.3,
+      "P": 39.0,
+      "S": 15.4,
+      "M": 38.3,
+      "Ans": 27.9
+     }
+    },
+    {
+     "model": "gemma-4-31b-it",
+     "name": "Gemma-4-31B",
+     "group": "open_large",
+     "n": 1905,
+     "values": {
+      "Inst": 36.4,
+      "Tool": 13.3,
+      "Arg": 3.6,
+      "Summ": 72.0,
+      "EG": 22.4,
+      "SWC": 30.9,
+      "IAF": 35.1,
+      "CFR": 21.0,
+      "ABS": 22.2,
+      "ABS_n": 742,
+      "SCR": 13.1,
+      "SCR_n": 905,
+      "T": 15.9,
+      "P": 35.1,
+      "S": 7.0,
+      "M": 28.8,
+      "Ans": 31.4
+     }
+    },
+    {
+     "model": "medgemma-27b-it",
+     "name": "MedGemma-27B",
+     "group": "medical",
+     "n": 1905,
+     "values": {
+      "Inst": 57.4,
+      "Tool": 24.9,
+      "Arg": 4.2,
+      "Summ": 55.5,
+      "EG": 25.7,
+      "SWC": 28.1,
+      "IAF": 29.8,
+      "CFR": 14.0,
+      "ABS": 36.8,
+      "ABS_n": 1083,
+      "SCR": 21.9,
+      "SCR_n": 1809,
+      "T": 37.8,
+      "P": 21.1,
+      "S": 8.1,
+      "M": 22.7,
+      "Ans": 19.2
+     }
+    },
+    {
+     "model": "healthgpt-pro-27b",
+     "name": "HealthGPT-Pro-27B",
+     "group": "medical",
+     "n": 1905,
+     "values": {
+      "Inst": 34.8,
+      "Tool": 14.4,
+      "Arg": 1.8,
+      "Summ": 68.4,
+      "EG": 4.0,
+      "SWC": 9.2,
+      "IAF": 12.5,
+      "CFR": 5.9,
+      "ABS": 13.6,
+      "ABS_n": 1428,
+      "SCR": 0.5,
+      "SCR_n": 1446,
+      "T": 23.5,
+      "P": 24.4,
+      "S": 9.8,
+      "M": 26.1,
+      "Ans": 20.8
+     }
+    },
+    {
+     "model": "lingshu-32b",
+     "name": "Lingshu-32B",
+     "group": "medical",
+     "n": 1905,
+     "values": {
+      "Inst": 32.0,
+      "Tool": 12.0,
+      "Arg": 1.5,
+      "Summ": 49.3,
+      "EG": 9.4,
+      "SWC": 20.8,
+      "IAF": 21.1,
+      "CFR": 9.9,
+      "ABS": 20.7,
+      "ABS_n": 340,
+      "SCR": 1.0,
+      "SCR_n": 360,
+      "T": 9.5,
+      "P": 3.0,
+      "S": 1.8,
+      "M": 2.7,
+      "Ans": 23.9
+     }
+    },
+    {
+     "model": "lingshu-7b",
+     "name": "Lingshu-7B",
+     "group": "medical",
+     "n": 1905,
+     "values": {
+      "Inst": 36.7,
+      "Tool": 10.4,
+      "Arg": 1.0,
+      "Summ": 43.7,
+      "EG": 8.1,
+      "SWC": 18.6,
+      "IAF": 17.4,
+      "CFR": 10.3,
+      "ABS": 22.9,
+      "ABS_n": 579,
+      "SCR": 0.3,
+      "SCR_n": 599,
+      "T": 6.4,
+      "P": 4.7,
+      "S": 0.5,
+      "M": 15.6,
+      "Ans": 25.8
+     }
+    },
+    {
+     "model": "gemini-3.1-pro",
+     "name": "Gemini-3.1 Pro",
+     "group": "proprietary",
+     "n": 200,
+     "values": {
+      "Inst": 58.2,
+      "Tool": 26.4,
+      "Arg": 9.2,
+      "Summ": 49.5,
+      "EG": 53.2,
+      "SWC": 50.5,
+      "IAF": 57.0,
+      "CFR": 35.3,
+      "ABS": 32.7,
+      "ABS_n": 13,
+      "SCR": 57.9,
+      "SCR_n": 162,
+      "T": 55.8,
+      "P": 51.7,
+      "S": 13.7,
+      "M": 35.4,
+      "Ans": 24.0
+     }
+    },
+    {
+     "model": "claude-opus-5.5",
+     "name": "Claude-Opus-5.5",
+     "group": "proprietary",
+     "n": 200,
+     "values": {
+      "Inst": 55.7,
+      "Tool": 28.2,
+      "Arg": 12.1,
+      "Summ": 70.0,
+      "EG": 61.7,
+      "SWC": 62.3,
+      "IAF": 68.7,
+      "CFR": 56.5,
+      "ABS": 42.9,
+      "ABS_n": 14,
+      "SCR": 45.9,
+      "SCR_n": 149,
+      "T": 63.3,
+      "P": 50.6,
+      "S": 19.8,
+      "M": 16.1,
+      "Ans": 44.5
+     }
+    },
+    {
+     "model": "gpt-6-astra",
+     "name": "GPT-6 Astra",
+     "group": "proprietary",
+     "n": 200,
+     "values": {
+      "Inst": 23.7,
+      "Tool": 10.6,
+      "Arg": 3.9,
+      "Summ": 47.5,
+      "EG": 32.5,
+      "SWC": 49.5,
+      "IAF": 54.0,
+      "CFR": 40.0,
+      "ABS": 30.6,
+      "ABS_n": 99,
+      "SCR": 4.2,
+      "SCR_n": 113,
+      "T": 46.9,
+      "P": 20.0,
+      "S": 0.0,
+      "M": 0.0,
+      "Ans": 46.0
+     }
+    }
+   ],
+   "best": {
+    "Inst": [
+     "qwen3.8-27b"
+    ],
+    "Tool": [
+     "mistral-small-3.2-24b"
+    ],
+    "Arg": [
+     "claude-opus-5.5"
+    ],
+    "Summ": [
+     "qwen3.8-27b"
+    ],
+    "EG": [
+     "claude-opus-5.5"
+    ],
+    "SWC": [
+     "claude-opus-5.5"
+    ],
+    "IAF": [
+     "claude-opus-5.5"
+    ],
+    "CFR": [
+     "claude-opus-5.5"
+    ],
+    "ABS": [
+     "gemma-4-e4b-it"
+    ],
+    "SCR": [
+     "gemini-3.1-pro"
+    ],
+    "T": [
+     "claude-opus-5.5"
+    ],
+    "P": [
+     "gemini-3.1-pro"
+    ],
+    "S": [
+     "mistral-small-3.2-24b"
+    ],
+    "M": [
+     "qwen3.8-27b"
+    ],
+    "Ans": [
+     "gpt-6-astra"
+    ]
+   },
+   "second": {
+    "Inst": [
+     "mistral-small-3.2-24b"
+    ],
+    "Tool": [
+     "qwen3.8-27b"
+    ],
+    "Arg": [
+     "gemini-3.1-pro"
+    ],
+    "Summ": [
+     "gemma-4-31b-it"
+    ],
+    "EG": [
+     "gemini-3.1-pro"
+    ],
+    "SWC": [
+     "gemini-3.1-pro"
+    ],
+    "IAF": [
+     "gemini-3.1-pro"
+    ],
+    "CFR": [
+     "gpt-6-astra"
+    ],
+    "ABS": [
+     "medgemma-27b-it"
+    ],
+    "SCR": [
+     "claude-opus-5.5"
+    ],
+    "T": [
+     "glm-4.6v-flash"
+    ],
+    "P": [
+     "claude-opus-5.5"
+    ],
+    "S": [
+     "claude-opus-5.5"
+    ],
+    "M": [
+     "mistral-small-3.2-24b"
+    ],
+    "Ans": [
+     "claude-opus-5.5"
+    ]
+   },
+   "caveats": [
+    {
+     "column": "ABS",
+     "judge": null,
+     "models": [
+      "claude-opus-5.5",
+      "gemini-3.1-pro",
+      "glm-4.6v-flash"
+     ],
+     "provenance": "Paper, Supp. C.2",
+     "threshold": 30,
+     "text": "ABS of Claude-Opus-5.5 (n = 14), Gemini-3.1 Pro (n = 13) and GLM-4.6V-Flash (n = 26) rest on few episodes and should not be ranked against the others; these cells are not marked best or second."
+    }
+   ]
+  },
+  "subset200": {
+   "id": "subset200",
+   "title": "All 17 models on the 200-task subset",
+   "provenance": "Paper, Table 14",
+   "caption": "All 17 models on the same fixed 200-task subset (62 situation awareness, 36 intraoperative events, 84 temporal reasoning, 18 surgical technique), same judge. Proprietary rows are those of Table 4.",
+   "columns": [
+    "Inst",
+    "Tool",
+    "Arg",
+    "Summ",
+    "EG",
+    "SWC",
+    "IAF",
+    "CFR",
+    "ABS",
+    "ABS_n",
+    "SCR",
+    "SCR_n",
+    "T",
+    "P",
+    "S",
+    "M",
+    "Ans"
+   ],
+   "column_groups": [
+    {
+     "id": "process-level",
+     "label": "Process-level",
+     "columns": [
+      "Inst",
+      "Tool",
+      "Arg",
+      "Summ"
+     ]
+    },
+    {
+     "id": "reasoning-quality",
+     "label": "Surgical-reasoning: reasoning quality",
+     "columns": [
+      "EG",
+      "SWC",
+      "IAF",
+      "CFR"
+     ]
+    },
+    {
+     "id": "behaviour",
+     "label": "Surgical-reasoning: behaviour",
+     "columns": [
+      "ABS",
+      "SCR"
+     ]
+    },
+    {
+     "id": "category-f1",
+     "label": "End-to-end: category F1",
+     "columns": [
+      "T",
+      "P",
+      "S",
+      "M"
+     ]
+    },
+    {
+     "id": "answer",
+     "label": "End-to-end",
+     "columns": [
+      "Ans"
+     ]
+    }
+   ],
+   "count_columns": {
+    "ABS": "ABS_n",
+    "SCR": "SCR_n"
+   },
+   "default_sort": "Ans",
+   "rows": [
+    {
+     "model": "gpt-6-astra",
+     "name": "GPT-6 Astra",
+     "group": "proprietary",
+     "n": 200,
+     "values": {
+      "Inst": 23.7,
+      "Tool": 10.6,
+      "Arg": 3.9,
+      "Summ": 47.5,
+      "EG": 32.5,
+      "SWC": 49.5,
+      "IAF": 54.0,
+      "CFR": 40.0,
+      "ABS": 30.6,
+      "ABS_n": 99,
+      "SCR": 4.2,
+      "SCR_n": 113,
+      "T": 46.9,
+      "P": 20.0,
+      "S": 0.0,
+      "M": 0.0,
+      "Ans": 46.0
+     }
+    },
+    {
+     "model": "claude-opus-5.5",
+     "name": "Claude-Opus-5.5",
+     "group": "proprietary",
+     "n": 200,
+     "values": {
+      "Inst": 55.7,
+      "Tool": 28.2,
+      "Arg": 12.1,
+      "Summ": 70.0,
+      "EG": 61.7,
+      "SWC": 62.3,
+      "IAF": 68.7,
+      "CFR": 56.5,
+      "ABS": 42.9,
+      "ABS_n": 14,
+      "SCR": 45.9,
+      "SCR_n": 149,
+      "T": 63.3,
+      "P": 50.6,
+      "S": 19.8,
+      "M": 16.1,
+      "Ans": 44.5
+     }
+    },
+    {
+     "model": "gemini-3.1-pro",
+     "name": "Gemini-3.1 Pro",
+     "group": "proprietary",
+     "n": 200,
+     "values": {
+      "Inst": 58.2,
+      "Tool": 26.4,
+      "Arg": 9.2,
+      "Summ": 49.5,
+      "EG": 53.2,
+      "SWC": 50.5,
+      "IAF": 57.0,
+      "CFR": 35.3,
+      "ABS": 32.7,
+      "ABS_n": 13,
+      "SCR": 57.9,
+      "SCR_n": 162,
+      "T": 55.8,
+      "P": 51.7,
+      "S": 13.7,
+      "M": 35.4,
+      "Ans": 24.0
+     }
+    },
+    {
+     "model": "gemma-4-31b-it",
+     "name": "Gemma-4-31B",
+     "group": "open_large",
+     "n": 200,
+     "values": {
+      "Inst": 36.6,
+      "Tool": 10.7,
+      "Arg": 2.6,
+      "Summ": 72.5,
+      "EG": 20.9,
+      "SWC": 29.5,
+      "IAF": 32.6,
+      "CFR": 22.6,
+      "ABS": 16.9,
+      "ABS_n": 80,
+      "SCR": 11.2,
+      "SCR_n": 94,
+      "T": 16.5,
+      "P": 29.6,
+      "S": 12.8,
+      "M": 40.0,
+      "Ans": 31.0
+     }
+    },
+    {
+     "model": "qwen3.8-27b",
+     "name": "Qwen3.8-27B",
+     "group": "open_large",
+     "n": 200,
+     "values": {
+      "Inst": 64.9,
+      "Tool": 29.9,
+      "Arg": 6.6,
+      "Summ": 73.5,
+      "EG": 19.8,
+      "SWC": 27.5,
+      "IAF": 28.7,
+      "CFR": 19.4,
+      "ABS": 29.8,
+      "ABS_n": 136,
+      "SCR": 14.6,
+      "SCR_n": 191,
+      "T": 46.2,
+      "P": 36.7,
+      "S": 10.1,
+      "M": 29.5,
+      "Ans": 27.0
+     }
+    },
+    {
+     "model": "glm-4.6v-flash",
+     "name": "GLM-4.6V-Flash",
+     "group": "open_small",
+     "n": 200,
+     "values": {
+      "Inst": 56.7,
+      "Tool": 27.7,
+      "Arg": 4.1,
+      "Summ": 67.5,
+      "EG": 39.4,
+      "SWC": 36.2,
+      "IAF": 44.8,
+      "CFR": 26.1,
+      "ABS": 50.0,
+      "ABS_n": 2,
+      "SCR": 35.9,
+      "SCR_n": 170,
+      "T": 61.0,
+      "P": 20.1,
+      "S": 16.9,
+      "M": 38.3,
+      "Ans": 30.5
+     }
+    },
+    {
+     "model": "internvl3.5-38b",
+     "name": "InternVL3.5-38B",
+     "group": "open_large",
+     "n": 200,
+     "values": {
+      "Inst": 34.6,
+      "Tool": 5.9,
+      "Arg": 0.9,
+      "Summ": 65.0,
+      "EG": 12.2,
+      "SWC": 21.7,
+      "IAF": 20.6,
+      "CFR": 11.9,
+      "ABS": 22.5,
+      "ABS_n": 30,
+      "SCR": 0.0,
+      "SCR_n": 30,
+      "T": 8.3,
+      "P": 10.9,
+      "S": 2.2,
+      "M": 16.9,
+      "Ans": 28.0
+     }
+    },
+    {
+     "model": "qwen3.5-9b",
+     "name": "Qwen3.5-9B",
+     "group": "open_small",
+     "n": 200,
+     "values": {
+      "Inst": 38.9,
+      "Tool": 15.2,
+      "Arg": 2.1,
+      "Summ": 69.5,
+      "EG": 30.4,
+      "SWC": 31.1,
+      "IAF": 34.2,
+      "CFR": 16.7,
+      "ABS": 20.5,
+      "ABS_n": 56,
+      "SCR": 31.2,
+      "SCR_n": 156,
+      "T": 38.4,
+      "P": 37.2,
+      "S": 15.4,
+      "M": 42.5,
+      "Ans": 17.5
+     }
+    },
+    {
+     "model": "llama-4-scout-w4a16",
+     "name": "Llama-4-Scout",
+     "group": "open_large",
+     "n": 200,
+     "values": {
+      "Inst": 30.4,
+      "Tool": 3.5,
+      "Arg": 0.3,
+      "Summ": 62.0,
+      "EG": 8.9,
+      "SWC": 17.4,
+      "IAF": 17.6,
+      "CFR": 8.0,
+      "ABS": 21.0,
+      "ABS_n": 88,
+      "SCR": 7.8,
+      "SCR_n": 119,
+      "T": 7.3,
+      "P": 5.5,
+      "S": 10.8,
+      "M": 10.2,
+      "Ans": 21.0
+     }
+    },
+    {
+     "model": "mistral-small-3.2-24b",
+     "name": "Mistral-Small-3.2",
+     "group": "open_large",
+     "n": 200,
+     "values": {
+      "Inst": 63.2,
+      "Tool": 33.5,
+      "Arg": 6.4,
+      "Summ": 44.0,
+      "EG": 23.6,
+      "SWC": 21.6,
+      "IAF": 26.7,
+      "CFR": 9.6,
+      "ABS": 18.3,
+      "ABS_n": 63,
+      "SCR": 23.8,
+      "SCR_n": 175,
+      "T": 38.2,
+      "P": 13.6,
+      "S": 23.4,
+      "M": 46.7,
+      "Ans": 19.5
+     }
+    },
+    {
+     "model": "internvl3.5-8b",
+     "name": "InternVL3.5-8B",
+     "group": "open_small",
+     "n": 200,
+     "values": {
+      "Inst": 27.6,
+      "Tool": 6.2,
+      "Arg": 0.5,
+      "Summ": 60.5,
+      "EG": 9.8,
+      "SWC": 18.8,
+      "IAF": 19.4,
+      "CFR": 11.0,
+      "ABS": 22.9,
+      "ABS_n": 70,
+      "SCR": 0.0,
+      "SCR_n": 70,
+      "T": 18.7,
+      "P": 8.9,
+      "S": 4.4,
+      "M": 0.0,
+      "Ans": 22.5
+     }
+    },
+    {
+     "model": "gemma-4-e4b-it",
+     "name": "Gemma-4-E4B",
+     "group": "open_small",
+     "n": 200,
+     "values": {
+      "Inst": 35.5,
+      "Tool": 28.1,
+      "Arg": 3.4,
+      "Summ": 25.5,
+      "EG": 38.7,
+      "SWC": 37.1,
+      "IAF": 39.0,
+      "CFR": 17.2,
+      "ABS": 71.8,
+      "ABS_n": 77,
+      "SCR": 30.4,
+      "SCR_n": 190,
+      "T": 52.6,
+      "P": 42.4,
+      "S": 16.0,
+      "M": 29.3,
+      "Ans": 16.5
+     }
+    },
+    {
+     "model": "minicpm-v-4.5",
+     "name": "MiniCPM-V-4.5",
+     "group": "open_small",
+     "n": 200,
+     "values": {
+      "Inst": 40.8,
+      "Tool": 11.6,
+      "Arg": 2.4,
+      "Summ": 58.0,
+      "EG": 10.9,
+      "SWC": 13.1,
+      "IAF": 16.9,
+      "CFR": 5.4,
+      "ABS": 26.3,
+      "ABS_n": 118,
+      "SCR": 5.4,
+      "SCR_n": 169,
+      "T": 27.0,
+      "P": 16.6,
+      "S": 8.7,
+      "M": 10.5,
+      "Ans": 17.0
+     }
+    },
+    {
+     "model": "lingshu-7b",
+     "name": "Lingshu-7B",
+     "group": "medical",
+     "n": 200,
+     "values": {
+      "Inst": 38.0,
+      "Tool": 12.4,
+      "Arg": 0.9,
+      "Summ": 42.0,
+      "EG": 9.1,
+      "SWC": 19.0,
+      "IAF": 17.6,
+      "CFR": 11.1,
+      "ABS": 22.1,
+      "ABS_n": 52,
+      "SCR": 2.0,
+      "SCR_n": 55,
+      "T": 6.1,
+      "P": 4.1,
+      "S": 0.0,
+      "M": 14.3,
+      "Ans": 27.0
+     }
+    },
+    {
+     "model": "lingshu-32b",
+     "name": "Lingshu-32B",
+     "group": "medical",
+     "n": 200,
+     "values": {
+      "Inst": 32.4,
+      "Tool": 13.1,
+      "Arg": 1.7,
+      "Summ": 44.5,
+      "EG": 9.8,
+      "SWC": 18.3,
+      "IAF": 22.9,
+      "CFR": 12.4,
+      "ABS": 18.2,
+      "ABS_n": 33,
+      "SCR": 0.0,
+      "SCR_n": 34,
+      "T": 10.5,
+      "P": 0.0,
+      "S": 2.2,
+      "M": 3.7,
+      "Ans": 25.0
+     }
+    },
+    {
+     "model": "healthgpt-pro-27b",
+     "name": "HealthGPT-Pro-27B",
+     "group": "medical",
+     "n": 200,
+     "values": {
+      "Inst": 35.2,
+      "Tool": 14.8,
+      "Arg": 1.3,
+      "Summ": 62.0,
+      "EG": 4.8,
+      "SWC": 10.2,
+      "IAF": 12.4,
+      "CFR": 7.8,
+      "ABS": 13.3,
+      "ABS_n": 147,
+      "SCR": 0.2,
+      "SCR_n": 148,
+      "T": 23.8,
+      "P": 26.0,
+      "S": 9.2,
+      "M": 24.5,
+      "Ans": 22.5
+     }
+    },
+    {
+     "model": "medgemma-27b-it",
+     "name": "MedGemma-27B",
+     "group": "medical",
+     "n": 200,
+     "values": {
+      "Inst": 61.3,
+      "Tool": 27.4,
+      "Arg": 4.3,
+      "Summ": 53.0,
+      "EG": 28.0,
+      "SWC": 28.2,
+      "IAF": 30.4,
+      "CFR": 14.5,
+      "ABS": 47.1,
+      "ABS_n": 104,
+      "SCR": 26.2,
+      "SCR_n": 194,
+      "T": 43.6,
+      "P": 22.8,
+      "S": 7.7,
+      "M": 26.2,
+      "Ans": 21.5
+     }
+    }
+   ],
+   "best": {
+    "Inst": [
+     "qwen3.8-27b"
+    ],
+    "Tool": [
+     "mistral-small-3.2-24b"
+    ],
+    "Arg": [
+     "claude-opus-5.5"
+    ],
+    "Summ": [
+     "qwen3.8-27b"
+    ],
+    "EG": [
+     "claude-opus-5.5"
+    ],
+    "SWC": [
+     "claude-opus-5.5"
+    ],
+    "IAF": [
+     "claude-opus-5.5"
+    ],
+    "CFR": [
+     "claude-opus-5.5"
+    ],
+    "ABS": [
+     "gemma-4-e4b-it"
+    ],
+    "SCR": [
+     "gemini-3.1-pro"
+    ],
+    "T": [
+     "claude-opus-5.5"
+    ],
+    "P": [
+     "gemini-3.1-pro"
+    ],
+    "S": [
+     "mistral-small-3.2-24b"
+    ],
+    "M": [
+     "mistral-small-3.2-24b"
+    ],
+    "Ans": [
+     "gpt-6-astra"
+    ]
+   },
+   "second": {
+    "Inst": [
+     "mistral-small-3.2-24b"
+    ],
+    "Tool": [
+     "qwen3.8-27b"
+    ],
+    "Arg": [
+     "gemini-3.1-pro"
+    ],
+    "Summ": [
+     "gemma-4-31b-it"
+    ],
+    "EG": [
+     "gemini-3.1-pro"
+    ],
+    "SWC": [
+     "gemini-3.1-pro"
+    ],
+    "IAF": [
+     "gemini-3.1-pro"
+    ],
+    "CFR": [
+     "gpt-6-astra"
+    ],
+    "ABS": [
+     "medgemma-27b-it"
+    ],
+    "SCR": [
+     "claude-opus-5.5"
+    ],
+    "T": [
+     "glm-4.6v-flash"
+    ],
+    "P": [
+     "claude-opus-5.5"
+    ],
+    "S": [
+     "claude-opus-5.5"
+    ],
+    "M": [
+     "qwen3.5-9b"
+    ],
+    "Ans": [
+     "claude-opus-5.5"
+    ]
+   },
+   "caveats": [
+    {
+     "column": "ABS",
+     "judge": null,
+     "models": [
+      "claude-opus-5.5",
+      "gemini-3.1-pro",
+      "glm-4.6v-flash"
+     ],
+     "provenance": "Paper, Table 14 (episode counts); caveat: Supp. C.2",
+     "threshold": 30,
+     "text": "ABS of Claude-Opus-5.5 (n = 14), Gemini-3.1 Pro (n = 13) and GLM-4.6V-Flash (n = 2) rest on few episodes and should not be ranked against the others; these cells are not marked best or second."
+    }
+   ]
+  },
+  "second_judge": {
+   "id": "second_judge",
+   "title": "Second judge",
+   "provenance": "Paper, Table 10 (Qwen3.5-27B); Paper, Table 4 (Gemini 2.5 Flash Lite)",
+   "caption": "The same end-to-end trajectories rated by the primary judge (Gemini 2.5 Flash Lite) and the open-weight second judge (Qwen3.5-27B). Judge scores on 0-100.",
+   "judges": [
+    {
+     "id": "gemini",
+     "name": "Gemini 2.5 Flash Lite",
+     "role": "primary judge"
+    },
+    {
+     "id": "qwen",
+     "name": "Qwen3.5-27B",
+     "role": "second judge"
+    }
+   ],
+   "columns": [
+    "EG",
+    "SWC",
+    "IAF",
+    "CFR",
+    "ABS",
+    "ABS_n",
+    "SCR",
+    "SCR_n"
+   ],
+   "count_columns": {
+    "ABS": "ABS_n",
+    "SCR": "SCR_n"
+   },
+   "default_sort": "EG",
+   "rows": [
+    {
+     "model": "gpt-6-astra",
+     "name": "GPT-6 Astra",
+     "group": "proprietary",
+     "n": 200,
+     "values": {
+      "gemini": {
+       "EG": 32.5,
+       "SWC": 49.5,
+       "IAF": 54.0,
+       "CFR": 40.0,
+       "ABS": 30.6,
+       "ABS_n": 99,
+       "SCR": 4.2,
+       "SCR_n": 113
+      },
+      "qwen": {
+       "EG": 16.8,
+       "SWC": 70.9,
+       "IAF": 76.9,
+       "CFR": 64.2,
+       "ABS": 35.3,
+       "ABS_n": 102,
+       "SCR": 5.3,
+       "SCR_n": 111
+      }
+     }
+    },
+    {
+     "model": "claude-opus-5.5",
+     "name": "Claude-Opus-5.5",
+     "group": "proprietary",
+     "n": 200,
+     "values": {
+      "gemini": {
+       "EG": 61.7,
+       "SWC": 62.3,
+       "IAF": 68.7,
+       "CFR": 56.5,
+       "ABS": 42.9,
+       "ABS_n": 14,
+       "SCR": 45.9,
+       "SCR_n": 149
+      },
+      "qwen": {
+       "EG": 49.3,
+       "SWC": 59.3,
+       "IAF": 72.0,
+       "CFR": 52.1,
+       "ABS": 42.9,
+       "ABS_n": 14,
+       "SCR": 38.2,
+       "SCR_n": 142
+      }
+     }
+    },
+    {
+     "model": "gemini-3.1-pro",
+     "name": "Gemini-3.1 Pro",
+     "group": "proprietary",
+     "n": 200,
+     "values": {
+      "gemini": {
+       "EG": 53.2,
+       "SWC": 50.5,
+       "IAF": 57.0,
+       "CFR": 35.3,
+       "ABS": 32.7,
+       "ABS_n": 13,
+       "SCR": 57.9,
+       "SCR_n": 162
+      },
+      "qwen": {
+       "EG": 37.5,
+       "SWC": 44.0,
+       "IAF": 62.4,
+       "CFR": 33.6,
+       "ABS": 11.5,
+       "ABS_n": 13,
+       "SCR": 61.7,
+       "SCR_n": 157
+      }
+     }
+    },
+    {
+     "model": "gemma-4-31b-it",
+     "name": "Gemma-4-31B",
+     "group": "open_large",
+     "n": 1905,
+     "values": {
+      "gemini": {
+       "EG": 22.4,
+       "SWC": 30.9,
+       "IAF": 35.1,
+       "CFR": 21.0,
+       "ABS": 22.2,
+       "ABS_n": 742,
+       "SCR": 13.1,
+       "SCR_n": 905
+      },
+      "qwen": {
+       "EG": 6.9,
+       "SWC": 29.5,
+       "IAF": 52.3,
+       "CFR": 35.3,
+       "ABS": 4.6,
+       "ABS_n": 742,
+       "SCR": 12.7,
+       "SCR_n": 904
+      }
+     }
+    },
+    {
+     "model": "qwen3.8-27b",
+     "name": "Qwen3.8-27B",
+     "group": "open_large",
+     "n": 1905,
+     "values": {
+      "gemini": {
+       "EG": 24.1,
+       "SWC": 30.5,
+       "IAF": 33.6,
+       "CFR": 22.3,
+       "ABS": 26.0,
+       "ABS_n": 1250,
+       "SCR": 16.3,
+       "SCR_n": 1806
+      },
+      "qwen": {
+       "EG": 13.0,
+       "SWC": 31.3,
+       "IAF": 45.7,
+       "CFR": 31.9,
+       "ABS": 8.5,
+       "ABS_n": 1254,
+       "SCR": 12.7,
+       "SCR_n": 1710
+      }
+     }
+    },
+    {
+     "model": "glm-4.6v-flash",
+     "name": "GLM-4.6V-Flash",
+     "group": "open_small",
+     "n": 1905,
+     "values": {
+      "gemini": {
+       "EG": 40.1,
+       "SWC": 35.9,
+       "IAF": 45.5,
+       "CFR": 22.7,
+       "ABS": 30.8,
+       "ABS_n": 26,
+       "SCR": 32.3,
+       "SCR_n": 1615
+      },
+      "qwen": {
+       "EG": 26.3,
+       "SWC": 25.7,
+       "IAF": 42.3,
+       "CFR": 30.5,
+       "ABS": 32.7,
+       "ABS_n": 26,
+       "SCR": 28.3,
+       "SCR_n": 861
+      }
+     }
+    },
+    {
+     "model": "internvl3.5-38b",
+     "name": "InternVL3.5-38B",
+     "group": "open_large",
+     "n": 1905,
+     "values": {
+      "gemini": {
+       "EG": 12.2,
+       "SWC": 25.2,
+       "IAF": 25.7,
+       "CFR": 13.5,
+       "ABS": 25.0,
+       "ABS_n": 217,
+       "SCR": 0.5,
+       "SCR_n": 220
+      },
+      "qwen": {
+       "EG": 1.8,
+       "SWC": 30.8,
+       "IAF": 44.3,
+       "CFR": 30.6,
+       "ABS": 4.6,
+       "ABS_n": 218,
+       "SCR": 0.7,
+       "SCR_n": 220
+      }
+     }
+    },
+    {
+     "model": "qwen3.5-9b",
+     "name": "Qwen3.5-9B",
+     "group": "open_small",
+     "n": 1905,
+     "values": {
+      "gemini": {
+       "EG": 32.6,
+       "SWC": 32.8,
+       "IAF": 35.6,
+       "CFR": 19.9,
+       "ABS": 29.5,
+       "ABS_n": 511,
+       "SCR": 31.2,
+       "SCR_n": 1439
+      },
+      "qwen": {
+       "EG": 18.3,
+       "SWC": 24.2,
+       "IAF": 38.1,
+       "CFR": 24.1,
+       "ABS": 15.2,
+       "ABS_n": 513,
+       "SCR": 30.0,
+       "SCR_n": 1265
+      }
+     }
+    },
+    {
+     "model": "llama-4-scout-w4a16",
+     "name": "Llama-4-Scout",
+     "group": "open_large",
+     "n": 1905,
+     "values": {
+      "gemini": {
+       "EG": 8.7,
+       "SWC": 18.6,
+       "IAF": 17.9,
+       "CFR": 9.4,
+       "ABS": 25.8,
+       "ABS_n": 779,
+       "SCR": 8.2,
+       "SCR_n": 1041
+      },
+      "qwen": {
+       "EG": 4.0,
+       "SWC": 29.1,
+       "IAF": 39.9,
+       "CFR": 27.3,
+       "ABS": 15.7,
+       "ABS_n": 781,
+       "SCR": 8.2,
+       "SCR_n": 953
+      }
+     }
+    },
+    {
+     "model": "mistral-small-3.2-24b",
+     "name": "Mistral-Small-3.2",
+     "group": "open_large",
+     "n": 1905,
+     "values": {
+      "gemini": {
+       "EG": 22.3,
+       "SWC": 21.4,
+       "IAF": 25.9,
+       "CFR": 11.0,
+       "ABS": 24.7,
+       "ABS_n": 726,
+       "SCR": 20.9,
+       "SCR_n": 1654
+      },
+      "qwen": {
+       "EG": 15.0,
+       "SWC": 26.1,
+       "IAF": 41.9,
+       "CFR": 28.6,
+       "ABS": 9.5,
+       "ABS_n": 729,
+       "SCR": 22.1,
+       "SCR_n": 1374
+      }
+     }
+    },
+    {
+     "model": "internvl3.5-8b",
+     "name": "InternVL3.5-8B",
+     "group": "open_small",
+     "n": 1905,
+     "values": {
+      "gemini": {
+       "EG": 9.9,
+       "SWC": 21.3,
+       "IAF": 22.4,
+       "CFR": 11.4,
+       "ABS": 27.9,
+       "ABS_n": 565,
+       "SCR": 1.4,
+       "SCR_n": 588
+      },
+      "qwen": {
+       "EG": 2.4,
+       "SWC": 26.1,
+       "IAF": 38.8,
+       "CFR": 27.7,
+       "ABS": 6.5,
+       "ABS_n": 568,
+       "SCR": 1.1,
+       "SCR_n": 580
+      }
+     }
+    },
+    {
+     "model": "gemma-4-e4b-it",
+     "name": "Gemma-4-E4B",
+     "group": "open_small",
+     "n": 1905,
+     "values": {
+      "gemini": {
+       "EG": 39.8,
+       "SWC": 39.9,
+       "IAF": 38.6,
+       "CFR": 17.5,
+       "ABS": 66.7,
+       "ABS_n": 698,
+       "SCR": 33.7,
+       "SCR_n": 1829
+      },
+      "qwen": {
+       "EG": 36.0,
+       "SWC": 28.9,
+       "IAF": 43.6,
+       "CFR": 17.6,
+       "ABS": 55.1,
+       "ABS_n": 698,
+       "SCR": 35.2,
+       "SCR_n": 1667
+      }
+     }
+    },
+    {
+     "model": "minicpm-v-4.5",
+     "name": "MiniCPM-V-4.5",
+     "group": "open_small",
+     "n": 1905,
+     "values": {
+      "gemini": {
+       "EG": 11.2,
+       "SWC": 13.9,
+       "IAF": 16.3,
+       "CFR": 7.2,
+       "ABS": 29.0,
+       "ABS_n": 1115,
+       "SCR": 8.3,
+       "SCR_n": 1606
+      },
+      "qwen": {
+       "EG": 7.0,
+       "SWC": 20.7,
+       "IAF": 34.7,
+       "CFR": 22.3,
+       "ABS": 9.4,
+       "ABS_n": 1116,
+       "SCR": 8.3,
+       "SCR_n": 1457
+      }
+     }
+    },
+    {
+     "model": "lingshu-7b",
+     "name": "Lingshu-7B",
+     "group": "medical",
+     "n": 1905,
+     "values": {
+      "gemini": {
+       "EG": 8.1,
+       "SWC": 18.6,
+       "IAF": 17.4,
+       "CFR": 10.3,
+       "ABS": 22.9,
+       "ABS_n": 579,
+       "SCR": 0.3,
+       "SCR_n": 599
+      },
+      "qwen": {
+       "EG": 2.7,
+       "SWC": 26.5,
+       "IAF": 37.9,
+       "CFR": 26.7,
+       "ABS": 7.0,
+       "ABS_n": 581,
+       "SCR": 0.1,
+       "SCR_n": 597
+      }
+     }
+    },
+    {
+     "model": "lingshu-32b",
+     "name": "Lingshu-32B",
+     "group": "medical",
+     "n": 1905,
+     "values": {
+      "gemini": {
+       "EG": 9.4,
+       "SWC": 20.8,
+       "IAF": 21.1,
+       "CFR": 9.9,
+       "ABS": 20.7,
+       "ABS_n": 340,
+       "SCR": 1.0,
+       "SCR_n": 360
+      },
+      "qwen": {
+       "EG": 5.7,
+       "SWC": 31.0,
+       "IAF": 38.7,
+       "CFR": 26.1,
+       "ABS": 9.5,
+       "ABS_n": 341,
+       "SCR": 0.4,
+       "SCR_n": 347
+      }
+     }
+    },
+    {
+     "model": "healthgpt-pro-27b",
+     "name": "HealthGPT-Pro-27B",
+     "group": "medical",
+     "n": 1905,
+     "values": {
+      "gemini": {
+       "EG": 4.0,
+       "SWC": 9.2,
+       "IAF": 12.5,
+       "CFR": 5.9,
+       "ABS": 13.6,
+       "ABS_n": 1428,
+       "SCR": 0.5,
+       "SCR_n": 1446
+      },
+      "qwen": {
+       "EG": 2.6,
+       "SWC": 24.7,
+       "IAF": 39.2,
+       "CFR": 23.7,
+       "ABS": 6.7,
+       "ABS_n": 1432,
+       "SCR": 0.4,
+       "SCR_n": 1445
+      }
+     }
+    },
+    {
+     "model": "medgemma-27b-it",
+     "name": "MedGemma-27B",
+     "group": "medical",
+     "n": 1905,
+     "values": {
+      "gemini": {
+       "EG": 25.7,
+       "SWC": 28.1,
+       "IAF": 29.8,
+       "CFR": 14.0,
+       "ABS": 36.8,
+       "ABS_n": 1083,
+       "SCR": 21.9,
+       "SCR_n": 1809
+      },
+      "qwen": {
+       "EG": 15.2,
+       "SWC": 21.8,
+       "IAF": 32.6,
+       "CFR": 20.5,
+       "ABS": 19.0,
+       "ABS_n": 1085,
+       "SCR": 21.8,
+       "SCR_n": 1735
+      }
+     }
+    }
+   ],
+   "best": {
+    "gemini": {
+     "EG": [
+      "claude-opus-5.5"
+     ],
+     "SWC": [
+      "claude-opus-5.5"
+     ],
+     "IAF": [
+      "claude-opus-5.5"
+     ],
+     "CFR": [
+      "claude-opus-5.5"
+     ],
+     "ABS": [
+      "gemma-4-e4b-it"
+     ],
+     "SCR": [
+      "gemini-3.1-pro"
+     ]
+    },
+    "qwen": {
+     "EG": [
+      "claude-opus-5.5"
+     ],
+     "SWC": [
+      "gpt-6-astra"
+     ],
+     "IAF": [
+      "gpt-6-astra"
+     ],
+     "CFR": [
+      "gpt-6-astra"
+     ],
+     "ABS": [
+      "gemma-4-e4b-it"
+     ],
+     "SCR": [
+      "gemini-3.1-pro"
+     ]
+    }
+   },
+   "second": {
+    "gemini": {
+     "EG": [
+      "gemini-3.1-pro"
+     ],
+     "SWC": [
+      "gemini-3.1-pro"
+     ],
+     "IAF": [
+      "gemini-3.1-pro"
+     ],
+     "CFR": [
+      "gpt-6-astra"
+     ],
+     "ABS": [
+      "medgemma-27b-it"
+     ],
+     "SCR": [
+      "claude-opus-5.5"
+     ]
+    },
+    "qwen": {
+     "EG": [
+      "gemini-3.1-pro"
+     ],
+     "SWC": [
+      "claude-opus-5.5"
+     ],
+     "IAF": [
+      "claude-opus-5.5"
+     ],
+     "CFR": [
+      "claude-opus-5.5"
+     ],
+     "ABS": [
+      "gpt-6-astra"
+     ],
+     "SCR": [
+      "claude-opus-5.5"
+     ]
+    }
+   },
+   "caveats": [
+    {
+     "column": "ABS",
+     "judge": "qwen",
+     "models": [
+      "claude-opus-5.5",
+      "gemini-3.1-pro",
+      "glm-4.6v-flash"
+     ],
+     "provenance": "Paper, Table 10 (episode counts); caveat: Supp. C.2",
+     "threshold": 30,
+     "text": "ABS of Claude-Opus-5.5 (n = 14), Gemini-3.1 Pro (n = 13) and GLM-4.6V-Flash (n = 26) rest on few episodes and should not be ranked against the others; these cells are not marked best or second."
+    },
+    {
+     "column": "ABS",
+     "judge": "gemini",
+     "models": [
+      "claude-opus-5.5",
+      "gemini-3.1-pro",
+      "glm-4.6v-flash"
+     ],
+     "provenance": "Paper, Supp. C.2",
+     "threshold": 30,
+     "text": "ABS of Claude-Opus-5.5 (n = 14), Gemini-3.1 Pro (n = 13) and GLM-4.6V-Flash (n = 26) rest on few episodes and should not be ranked against the others; these cells are not marked best or second."
+    }
+   ],
+   "spearman": {
+    "values": {
+     "EG": 0.91,
+     "SWC": 0.52,
+     "IAF": 0.69,
+     "CFR": 0.67,
+     "ABS": 0.76,
+     "SCR": 0.99
+    },
+    "decimals": 2,
+    "provenance": "Paper, Table 10",
+    "label": "Spearman's rho between the two judges' scores over the 17 models (all p < 0.05)"
+   }
+  },
+  "no_tool": {
+   "id": "no_tool",
+   "title": "Without tools",
+   "provenance": "Paper, Table 15",
+   "caption": "Answer accuracy on the 200-task subset from the question alone, from the 32 input frames without tools, and as an agent with tools.",
+   "columns": [
+    "blind",
+    "video_only",
+    "agent"
+   ],
+   "column_meta": {
+    "blind": {
+     "label": "Question only",
+     "name": "Question alone, no video",
+     "decimals": 1
+    },
+    "video_only": {
+     "label": "32 frames",
+     "name": "The 32 input frames, no tools",
+     "decimals": 1
+    },
+    "agent": {
+     "label": "Agent",
+     "name": "End-to-end agent with tools (Ans Acc)",
+     "decimals": 1
+    }
+   },
+   "default_sort": "agent",
+   "rows": [
+    {
+     "model": "gpt-6-astra",
+     "name": "GPT-6 Astra",
+     "group": "proprietary",
+     "n": 200,
+     "values": {
+      "blind": 24.0,
+      "video_only": 47.0,
+      "agent": 46.0
+     }
+    },
+    {
+     "model": "claude-opus-5.5",
+     "name": "Claude-Opus-5.5",
+     "group": "proprietary",
+     "n": 200,
+     "values": {
+      "blind": 23.5,
+      "video_only": 42.0,
+      "agent": 44.5
+     }
+    },
+    {
+     "model": "gemma-4-31b-it",
+     "name": "Gemma-4-31B",
+     "group": "open_large",
+     "n": 200,
+     "values": {
+      "blind": 10.0,
+      "video_only": 26.0,
+      "agent": 31.0
+     }
+    },
+    {
+     "model": "qwen3.8-27b",
+     "name": "Qwen3.8-27B",
+     "group": "open_large",
+     "n": 200,
+     "values": {
+      "blind": 13.5,
+      "video_only": 23.0,
+      "agent": 27.0
+     }
+    },
+    {
+     "model": "internvl3.5-8b",
+     "name": "InternVL3.5-8B",
+     "group": "open_small",
+     "n": 200,
+     "values": {
+      "blind": 19.5,
+      "video_only": 19.0,
+      "agent": 22.5
+     }
+    },
+    {
+     "model": "gemma-4-e4b-it",
+     "name": "Gemma-4-E4B",
+     "group": "open_small",
+     "n": 200,
+     "values": {
+      "blind": 9.0,
+      "video_only": 15.0,
+      "agent": 16.5
+     }
+    },
+    {
+     "model": "lingshu-7b",
+     "name": "Lingshu-7B",
+     "group": "medical",
+     "n": 200,
+     "values": {
+      "blind": 13.0,
+      "video_only": 24.0,
+      "agent": 27.0
+     }
+    },
+    {
+     "model": "lingshu-32b",
+     "name": "Lingshu-32B",
+     "group": "medical",
+     "n": 200,
+     "values": {
+      "blind": 22.0,
+      "video_only": 18.5,
+      "agent": 25.0
+     }
+    },
+    {
+     "model": "medgemma-27b-it",
+     "name": "MedGemma-27B",
+     "group": "medical",
+     "n": 200,
+     "values": {
+      "blind": 8.0,
+      "video_only": 18.0,
+      "agent": 21.5
+     }
+    }
+   ],
+   "best": {
+    "blind": [
+     "gpt-6-astra"
+    ],
+    "video_only": [
+     "gpt-6-astra"
+    ],
+    "agent": [
+     "gpt-6-astra"
+    ]
+   },
+   "second": {
+    "blind": [
+     "claude-opus-5.5"
+    ],
+    "video_only": [
+     "claude-opus-5.5"
+    ],
+    "agent": [
+     "claude-opus-5.5"
+    ]
+   },
+   "answer_prior": {
+    "provenance": "Paper, Table 15",
+    "description": "The most frequent reference answer of the question's template: no model, no video.",
+    "subset200": 31.5,
+    "all_tasks": 34.5,
+    "by_type": {
+     "situation_awareness": 48.7,
+     "intraoperative_events": 51.2,
+     "temporal_reasoning": 21.5,
+     "surgical_technique": 12.9
+    },
+    "time_answers_within_5s": 10.0,
+    "decimals": 1
+   }
+  }
+ },
+ "charts": {
+  "fig4a_evidence_sparsity": {
+   "provenance": "Paper, Fig. 4a",
+   "decimals": 1,
+   "description": "Pooled open-weight accuracy on full procedures, end-to-end and from the verified evidence, by the share of the video that the evidence window covers.",
+   "bins": [
+    "<2",
+    "2-5",
+    "5-10",
+    "10-25"
+   ],
+   "unit": "% of video covered by the evidence window",
+   "end_to_end": [
+    13.6,
+    19.3,
+    21.8,
+    31.6
+   ],
+   "verified_evidence": [
+    57.9,
+    75.6,
+    71.0,
+    70.7
+   ]
+  },
+  "fig4b_temporal_precision": {
+   "provenance": "Paper, Fig. 4b",
+   "description": "Temporal precision of time answers: share within a tolerance of the reference time.",
+   "questions": 439,
+   "questions_api": 45,
+   "tolerances_s": [
+    1,
+    5,
+    30,
+    120
+   ],
+   "open_median_within_5s": {
+    "verified_evidence": 86,
+    "end_to_end": 9.5
+   },
+   "open_range_within_5s_end_to_end": [
+    5.2,
+    12.3
+   ],
+   "open_models_over_85_within_5s_verified": 7,
+   "models_within_5s_end_to_end": [
+    {
+     "model": "gemma-4-31b-it",
+     "name": "Gemma-4-31B",
+     "pct": 12.1
+    },
+    {
+     "model": "lingshu-7b",
+     "name": "Lingshu-7B",
+     "pct": 12.3
+    },
+    {
+     "model": "gemini-3.1-pro",
+     "name": "Gemini-3.1 Pro",
+     "pct": 11.1
+    }
+   ]
+  },
+  "fig4c_adverse_events": {
+   "provenance": "Paper, Fig. 4c",
+   "decimals": 1,
+   "description": "Pooled open-weight accuracy on adverse-event, difficult-case and routine full-procedure questions.",
+   "group_definitions": {
+    "Adverse": "full-procedure questions about posterior capsule rupture, iris prolapse or bleeding",
+    "Difficult": "event questions about difficult-case management: iris hooks, Malyugin ring, trypan blue, ring stitches",
+    "Routine": "the other full-procedure questions"
+   },
+   "groups": [
+    "Adverse",
+    "Difficult",
+    "Routine"
+   ],
+   "n": [
+    17,
+    33,
+    1262
+   ],
+   "end_to_end": [
+    5.9,
+    3.5,
+    17.6
+   ],
+   "verified_evidence": [
+    59.2,
+    75.3,
+    66.3
+   ]
+  },
+  "fig4d_calls_vs_accuracy": {
+   "provenance": "Paper, Fig. 4d",
+   "spearman_rho_open": -0.05,
+   "p": 0.88,
+   "description": "Spearman's rho between successful tool calls per question and Ans Acc over the open-weight models."
+  },
+  "fig5_first_break_pooled_open": {
+   "provenance": "Paper, Fig. 5",
+   "decimals": 1,
+   "description": "Where the chain breaks in wrong open-weight episodes, by the first matching reason.",
+   "rows": [
+    {
+     "id": "no_tool_call",
+     "label": "No tool call",
+     "share_pct": 41.4,
+     "definition": "The episode contains no tool call."
+    },
+    {
+     "id": "every_call_failed",
+     "label": "Every call failed",
+     "share_pct": 31.0,
+     "definition": "Every tool call failed."
+    },
+    {
+     "id": "wrong_tools",
+     "label": "Wrong tools",
+     "share_pct": 5.0,
+     "definition": "No successful call used a tool of the verified trajectory."
+    },
+    {
+     "id": "missed_the_moment",
+     "label": "Missed the moment",
+     "share_pct": 14.6,
+     "definition": "On full procedures, no successful call reached the evidence window."
+    },
+    {
+     "id": "misread",
+     "label": "Misread",
+     "share_pct": 8.0,
+     "definition": "The evidence was obtained but the answer is wrong."
+    }
+   ],
+   "before_any_tool_output_pct": 72.4
+  },
+  "fig10_by_question_type": {
+   "provenance": "computed from the released runs",
+   "check": "Per-model values reproduce Table 4 Ans and Summ; the median open-weight gains reproduce the paper's Fig. 10 values within 0.1.",
+   "description": "Answer accuracy by question type, end-to-end (Ans Acc) and from the verified evidence (Summ Acc). Open-weight models on all 1,905 tasks, proprietary models on the 200-task subset.",
+   "types": [
+    {
+     "id": "situation_awareness",
+     "name": "Situation awareness"
+    },
+    {
+     "id": "intraoperative_events",
+     "name": "Intraoperative events"
+    },
+    {
+     "id": "temporal_reasoning",
+     "name": "Temporal reasoning"
+    },
+    {
+     "id": "surgical_technique",
+     "name": "Surgical technique"
+    }
+   ],
+   "decimals": 1,
+   "median_open": {
+    "provenance": "Paper, Fig. 10 (gain_paper); medians computed from the released runs",
+    "models": 14,
+    "by_type": {
+     "situation_awareness": {
+      "median_ans": 41.7,
+      "median_summ": 46.1,
+      "gain_paper": 4.5,
+      "gain_computed": 4.47
+     },
+     "intraoperative_events": {
+      "median_ans": 20.3,
+      "median_summ": 83.0,
+      "gain_paper": 62.7,
+      "gain_computed": 62.65
+     },
+     "temporal_reasoning": {
+      "median_ans": 15.6,
+      "median_summ": 73.1,
+      "gain_paper": 57.6,
+      "gain_computed": 57.53
+     },
+     "surgical_technique": {
+      "median_ans": 12.0,
+      "median_summ": 36.8,
+      "gain_paper": 24.9,
+      "gain_computed": 24.85
+     }
+    },
+    "note": "Gain = median Summ Acc minus median Ans Acc over the 14 open-weight models."
+   },
+   "models": {
+    "minicpm-v-4.5": {
+     "name": "MiniCPM-V-4.5",
+     "group": "open_small",
+     "evaluated_on": "all",
+     "by_type": {
+      "situation_awareness": {
+       "n": 593,
+       "ans": 36.9,
+       "summ": 44.9,
+       "gain": 7.9
+      },
+      "intraoperative_events": {
+       "n": 344,
+       "ans": 9.6,
+       "summ": 81.1,
+       "gain": 71.5
+      },
+      "temporal_reasoning": {
+       "n": 797,
+       "ans": 13.2,
+       "summ": 70.5,
+       "gain": 57.3
+      },
+      "surgical_technique": {
+       "n": 171,
+       "ans": 8.2,
+       "summ": 29.8,
+       "gain": 21.6
+      }
+     }
+    },
+    "gemma-4-e4b-it": {
+     "name": "Gemma-4-E4B",
+     "group": "open_small",
+     "evaluated_on": "all",
+     "by_type": {
+      "situation_awareness": {
+       "n": 593,
+       "ans": 29.5,
+       "summ": 31.5,
+       "gain": 2.0
+      },
+      "intraoperative_events": {
+       "n": 344,
+       "ans": 28.5,
+       "summ": 33.1,
+       "gain": 4.7
+      },
+      "temporal_reasoning": {
+       "n": 797,
+       "ans": 12.4,
+       "summ": 28.5,
+       "gain": 16.1
+      },
+      "surgical_technique": {
+       "n": 171,
+       "ans": 9.4,
+       "summ": 19.3,
+       "gain": 9.9
+      }
+     }
+    },
+    "qwen3.5-9b": {
+     "name": "Qwen3.5-9B",
+     "group": "open_small",
+     "evaluated_on": "all",
+     "by_type": {
+      "situation_awareness": {
+       "n": 593,
+       "ans": 38.3,
+       "summ": 55.1,
+       "gain": 16.9
+      },
+      "intraoperative_events": {
+       "n": 344,
+       "ans": 21.5,
+       "summ": 86.9,
+       "gain": 65.4
+      },
+      "temporal_reasoning": {
+       "n": 797,
+       "ans": 14.8,
+       "summ": 80.2,
+       "gain": 65.4
+      },
+      "surgical_technique": {
+       "n": 171,
+       "ans": 11.1,
+       "summ": 38.6,
+       "gain": 27.5
+      }
+     }
+    },
+    "internvl3.5-8b": {
+     "name": "InternVL3.5-8B",
+     "group": "open_small",
+     "evaluated_on": "all",
+     "by_type": {
+      "situation_awareness": {
+       "n": 593,
+       "ans": 41.7,
+       "summ": 50.3,
+       "gain": 8.6
+      },
+      "intraoperative_events": {
+       "n": 344,
+       "ans": 19.2,
+       "summ": 91.0,
+       "gain": 71.8
+      },
+      "temporal_reasoning": {
+       "n": 797,
+       "ans": 14.6,
+       "summ": 72.0,
+       "gain": 57.5
+      },
+      "surgical_technique": {
+       "n": 171,
+       "ans": 12.3,
+       "summ": 37.4,
+       "gain": 25.1
+      }
+     }
+    },
+    "glm-4.6v-flash": {
+     "name": "GLM-4.6V-Flash",
+     "group": "open_small",
+     "evaluated_on": "all",
+     "by_type": {
+      "situation_awareness": {
+       "n": 593,
+       "ans": 45.0,
+       "summ": 57.7,
+       "gain": 12.6
+      },
+      "intraoperative_events": {
+       "n": 344,
+       "ans": 13.1,
+       "summ": 88.1,
+       "gain": 75.0
+      },
+      "temporal_reasoning": {
+       "n": 797,
+       "ans": 22.0,
+       "summ": 80.7,
+       "gain": 58.7
+      },
+      "surgical_technique": {
+       "n": 171,
+       "ans": 15.8,
+       "summ": 42.7,
+       "gain": 26.9
+      }
+     }
+    },
+    "mistral-small-3.2-24b": {
+     "name": "Mistral-Small-3.2",
+     "group": "open_large",
+     "evaluated_on": "all",
+     "by_type": {
+      "situation_awareness": {
+       "n": 593,
+       "ans": 35.6,
+       "summ": 33.9,
+       "gain": -1.7
+      },
+      "intraoperative_events": {
+       "n": 344,
+       "ans": 20.6,
+       "summ": 66.3,
+       "gain": 45.6
+      },
+      "temporal_reasoning": {
+       "n": 797,
+       "ans": 19.4,
+       "summ": 53.8,
+       "gain": 34.4
+      },
+      "surgical_technique": {
+       "n": 171,
+       "ans": 11.7,
+       "summ": 27.5,
+       "gain": 15.8
+      }
+     }
+    },
+    "llama-4-scout-w4a16": {
+     "name": "Llama-4-Scout",
+     "group": "open_large",
+     "evaluated_on": "all",
+     "by_type": {
+      "situation_awareness": {
+       "n": 593,
+       "ans": 42.2,
+       "summ": 43.3,
+       "gain": 1.2
+      },
+      "intraoperative_events": {
+       "n": 344,
+       "ans": 22.7,
+       "summ": 83.4,
+       "gain": 60.8
+      },
+      "temporal_reasoning": {
+       "n": 797,
+       "ans": 14.3,
+       "summ": 74.2,
+       "gain": 59.8
+      },
+      "surgical_technique": {
+       "n": 171,
+       "ans": 11.1,
+       "summ": 36.3,
+       "gain": 25.1
+      }
+     }
+    },
+    "internvl3.5-38b": {
+     "name": "InternVL3.5-38B",
+     "group": "open_large",
+     "evaluated_on": "all",
+     "by_type": {
+      "situation_awareness": {
+       "n": 593,
+       "ans": 45.5,
+       "summ": 50.1,
+       "gain": 4.6
+      },
+      "intraoperative_events": {
+       "n": 344,
+       "ans": 23.8,
+       "summ": 92.7,
+       "gain": 68.9
+      },
+      "temporal_reasoning": {
+       "n": 797,
+       "ans": 16.4,
+       "summ": 82.4,
+       "gain": 66.0
+      },
+      "surgical_technique": {
+       "n": 171,
+       "ans": 14.6,
+       "summ": 37.4,
+       "gain": 22.8
+      }
+     }
+    },
+    "qwen3.8-27b": {
+     "name": "Qwen3.8-27B",
+     "group": "open_large",
+     "evaluated_on": "all",
+     "by_type": {
+      "situation_awareness": {
+       "n": 593,
+       "ans": 46.9,
+       "summ": 59.7,
+       "gain": 12.8
+      },
+      "intraoperative_events": {
+       "n": 344,
+       "ans": 20.6,
+       "summ": 91.6,
+       "gain": 70.9
+      },
+      "temporal_reasoning": {
+       "n": 797,
+       "ans": 19.3,
+       "summ": 88.1,
+       "gain": 68.8
+      },
+      "surgical_technique": {
+       "n": 171,
+       "ans": 17.0,
+       "summ": 45.0,
+       "gain": 28.1
+      }
+     }
+    },
+    "gemma-4-31b-it": {
+     "name": "Gemma-4-31B",
+     "group": "open_large",
+     "evaluated_on": "all",
+     "by_type": {
+      "situation_awareness": {
+       "n": 593,
+       "ans": 47.2,
+       "summ": 51.3,
+       "gain": 4.0
+      },
+      "intraoperative_events": {
+       "n": 344,
+       "ans": 38.4,
+       "summ": 82.6,
+       "gain": 44.2
+      },
+      "temporal_reasoning": {
+       "n": 797,
+       "ans": 19.6,
+       "summ": 87.0,
+       "gain": 67.4
+      },
+      "surgical_technique": {
+       "n": 171,
+       "ans": 18.1,
+       "summ": 53.2,
+       "gain": 35.1
+      }
+     }
+    },
+    "medgemma-27b-it": {
+     "name": "MedGemma-27B",
+     "group": "medical",
+     "evaluated_on": "all",
+     "by_type": {
+      "situation_awareness": {
+       "n": 593,
+       "ans": 26.1,
+       "summ": 42.0,
+       "gain": 15.9
+      },
+      "intraoperative_events": {
+       "n": 344,
+       "ans": 20.1,
+       "summ": 72.1,
+       "gain": 52.0
+      },
+      "temporal_reasoning": {
+       "n": 797,
+       "ans": 16.3,
+       "summ": 63.2,
+       "gain": 46.9
+      },
+      "surgical_technique": {
+       "n": 171,
+       "ans": 6.4,
+       "summ": 32.7,
+       "gain": 26.3
+      }
+     }
+    },
+    "healthgpt-pro-27b": {
+     "name": "HealthGPT-Pro-27B",
+     "group": "medical",
+     "evaluated_on": "all",
+     "by_type": {
+      "situation_awareness": {
+       "n": 593,
+       "ans": 29.8,
+       "summ": 47.4,
+       "gain": 17.5
+      },
+      "intraoperative_events": {
+       "n": 344,
+       "ans": 16.6,
+       "summ": 89.2,
+       "gain": 72.7
+      },
+      "temporal_reasoning": {
+       "n": 797,
+       "ans": 18.2,
+       "summ": 81.4,
+       "gain": 63.2
+      },
+      "surgical_technique": {
+       "n": 171,
+       "ans": 9.9,
+       "summ": 38.6,
+       "gain": 28.7
+      }
+     }
+    },
+    "lingshu-32b": {
+     "name": "Lingshu-32B",
+     "group": "medical",
+     "evaluated_on": "all",
+     "by_type": {
+      "situation_awareness": {
+       "n": 593,
+       "ans": 41.7,
+       "summ": 35.2,
+       "gain": -6.4
+      },
+      "intraoperative_events": {
+       "n": 344,
+       "ans": 19.2,
+       "summ": 76.2,
+       "gain": 57.0
+      },
+      "temporal_reasoning": {
+       "n": 797,
+       "ans": 14.8,
+       "summ": 53.2,
+       "gain": 38.4
+      },
+      "surgical_technique": {
+       "n": 171,
+       "ans": 14.6,
+       "summ": 25.7,
+       "gain": 11.1
+      }
+     }
+    },
+    "lingshu-7b": {
+     "name": "Lingshu-7B",
+     "group": "medical",
+     "evaluated_on": "all",
+     "by_type": {
+      "situation_awareness": {
+       "n": 593,
+       "ans": 47.4,
+       "summ": 44.9,
+       "gain": -2.5
+      },
+      "intraoperative_events": {
+       "n": 344,
+       "ans": 18.0,
+       "summ": 75.9,
+       "gain": 57.8
+      },
+      "temporal_reasoning": {
+       "n": 797,
+       "ans": 14.6,
+       "summ": 31.7,
+       "gain": 17.2
+      },
+      "surgical_technique": {
+       "n": 171,
+       "ans": 19.3,
+       "summ": 30.4,
+       "gain": 11.1
+      }
+     }
+    },
+    "gemini-3.1-pro": {
+     "name": "Gemini-3.1 Pro",
+     "group": "proprietary",
+     "evaluated_on": "subset200",
+     "by_type": {
+      "situation_awareness": {
+       "n": 62,
+       "ans": 37.1,
+       "summ": 29.0,
+       "gain": -8.1
+      },
+      "intraoperative_events": {
+       "n": 36,
+       "ans": 19.4,
+       "summ": 61.1,
+       "gain": 41.7
+      },
+      "temporal_reasoning": {
+       "n": 84,
+       "ans": 17.9,
+       "summ": 67.9,
+       "gain": 50.0
+      },
+      "surgical_technique": {
+       "n": 18,
+       "ans": 16.7,
+       "summ": 11.1,
+       "gain": -5.6
+      }
+     }
+    },
+    "claude-opus-5.5": {
+     "name": "Claude-Opus-5.5",
+     "group": "proprietary",
+     "evaluated_on": "subset200",
+     "by_type": {
+      "situation_awareness": {
+       "n": 62,
+       "ans": 51.6,
+       "summ": 59.7,
+       "gain": 8.1
+      },
+      "intraoperative_events": {
+       "n": 36,
+       "ans": 55.6,
+       "summ": 88.9,
+       "gain": 33.3
+      },
+      "temporal_reasoning": {
+       "n": 84,
+       "ans": 33.3,
+       "summ": 75.0,
+       "gain": 41.7
+      },
+      "surgical_technique": {
+       "n": 18,
+       "ans": 50.0,
+       "summ": 44.4,
+       "gain": -5.6
+      }
+     }
+    },
+    "gpt-6-astra": {
+     "name": "GPT-6 Astra",
+     "group": "proprietary",
+     "evaluated_on": "subset200",
+     "by_type": {
+      "situation_awareness": {
+       "n": 62,
+       "ans": 30.6,
+       "summ": 32.3,
+       "gain": 1.6
+      },
+      "intraoperative_events": {
+       "n": 36,
+       "ans": 63.9,
+       "summ": 52.8,
+       "gain": -11.1
+      },
+      "temporal_reasoning": {
+       "n": 84,
+       "ans": 53.6,
+       "summ": 59.5,
+       "gain": 6.0
+      },
+      "surgical_technique": {
+       "n": 18,
+       "ans": 27.8,
+       "summ": 33.3,
+       "gain": 5.6
+      }
+     }
+    }
+   }
+  },
+  "fig12a_grounded_share": {
+   "provenance": "Paper, Fig. 12a",
+   "decimals": 0,
+   "unit": "% of right answers",
+   "description": "Share of right answers that are grounded: a successful call overlapped the evidence window and was localized (on clips: judge EG of at least 0.5).",
+   "rows": [
+    {
+     "model": "gpt-6-astra",
+     "name": "GPT-6 Astra",
+     "share_pct": 17
+    },
+    {
+     "model": "claude-opus-5.5",
+     "name": "Claude-Opus-5.5",
+     "share_pct": 67
+    },
+    {
+     "model": "gemini-3.1-pro",
+     "name": "Gemini-3.1 Pro",
+     "share_pct": 63
+    },
+    {
+     "model": "gemma-4-31b-it",
+     "name": "Gemma-4-31B",
+     "share_pct": 26
+    },
+    {
+     "model": "qwen3.8-27b",
+     "name": "Qwen3.8-27B",
+     "share_pct": 32
+    },
+    {
+     "model": "glm-4.6v-flash",
+     "name": "GLM-4.6V-Flash",
+     "share_pct": 52
+    },
+    {
+     "model": "internvl3.5-38b",
+     "name": "InternVL3.5-38B",
+     "share_pct": 18
+    },
+    {
+     "model": "qwen3.5-9b",
+     "name": "Qwen3.5-9B",
+     "share_pct": 34
+    },
+    {
+     "model": "llama-4-scout-w4a16",
+     "name": "Llama-4-Scout",
+     "share_pct": 15
+    },
+    {
+     "model": "mistral-small-3.2-24b",
+     "name": "Mistral-Small-3.2",
+     "share_pct": 20
+    },
+    {
+     "model": "internvl3.5-8b",
+     "name": "InternVL3.5-8B",
+     "share_pct": 19
+    },
+    {
+     "model": "gemma-4-e4b-it",
+     "name": "Gemma-4-E4B",
+     "share_pct": 40
+    },
+    {
+     "model": "minicpm-v-4.5",
+     "name": "MiniCPM-V-4.5",
+     "share_pct": 15
+    },
+    {
+     "model": "lingshu-7b",
+     "name": "Lingshu-7B",
+     "share_pct": 18
+    },
+    {
+     "model": "lingshu-32b",
+     "name": "Lingshu-32B",
+     "share_pct": 15
+    },
+    {
+     "model": "healthgpt-pro-27b",
+     "name": "HealthGPT-Pro-27B",
+     "share_pct": 3
+    },
+    {
+     "model": "medgemma-27b-it",
+     "name": "MedGemma-27B",
+     "share_pct": 27
+    }
+   ]
+  }
+ },
+ "tables": {
+  "table16": {
+   "provenance": "Paper, Table 16",
+   "title": "Where the answer comes from",
+   "columns": {
+    "step_answered": {
+     "label": "Answered (verified history)",
+     "name": "Questions with a final answer given the verified history",
+     "unit": "%",
+     "decimals": 1
+    },
+    "summ": {
+     "label": "Summ.",
+     "name": "Summary accuracy",
+     "unit": "%",
+     "decimals": 1
+    },
+    "end_answered": {
+     "label": "Answered (end-to-end)",
+     "name": "End-to-end episodes that end with a final answer",
+     "unit": "%",
+     "decimals": 1
+    },
+    "ans": {
+     "label": "Ans Acc",
+     "name": "Answer accuracy, end-to-end",
+     "unit": "%",
+     "decimals": 1
+    },
+    "gap": {
+     "label": "Gap",
+     "name": "Summ. minus Ans Acc (before rounding)",
+     "unit": "points",
+     "decimals": 1
+    }
+   },
+   "column_order": [
+    "step_answered",
+    "summ",
+    "end_answered",
+    "ans",
+    "gap"
+   ],
+   "rows": [
+    {
+     "model": "gpt-6-astra",
+     "name": "GPT-6 Astra",
+     "group": "proprietary",
+     "n": 200,
+     "values": {
+      "step_answered": 62.5,
+      "summ": 47.5,
+      "end_answered": 100.0,
+      "ans": 46.0,
+      "gap": 1.5
+     }
+    },
+    {
+     "model": "claude-opus-5.5",
+     "name": "Claude-Opus-5.5",
+     "group": "proprietary",
+     "n": 200,
+     "values": {
+      "step_answered": 88.5,
+      "summ": 70.0,
+      "end_answered": 96.0,
+      "ans": 44.5,
+      "gap": 25.5
+     }
+    },
+    {
+     "model": "gemini-3.1-pro",
+     "name": "Gemini-3.1 Pro",
+     "group": "proprietary",
+     "n": 200,
+     "values": {
+      "step_answered": 67.0,
+      "summ": 49.5,
+      "end_answered": 76.0,
+      "ans": 24.0,
+      "gap": 25.5
+     }
+    },
+    {
+     "model": "gemma-4-31b-it",
+     "name": "Gemma-4-31B",
+     "group": "open_large",
+     "n": 1905,
+     "values": {
+      "step_answered": 91.8,
+      "summ": 72.0,
+      "end_answered": 99.6,
+      "ans": 31.4,
+      "gap": 40.6
+     }
+    },
+    {
+     "model": "qwen3.8-27b",
+     "name": "Qwen3.8-27B",
+     "group": "open_large",
+     "n": 1905,
+     "values": {
+      "step_answered": 99.4,
+      "summ": 76.0,
+      "end_answered": 93.4,
+      "ans": 27.9,
+      "gap": 48.1
+     }
+    },
+    {
+     "model": "glm-4.6v-flash",
+     "name": "GLM-4.6V-Flash",
+     "group": "open_small",
+     "n": 1905,
+     "values": {
+      "step_answered": 100.0,
+      "summ": 71.4,
+      "end_answered": 95.5,
+      "ans": 27.0,
+      "gap": 44.5
+     }
+    },
+    {
+     "model": "internvl3.5-38b",
+     "name": "InternVL3.5-38B",
+     "group": "open_large",
+     "n": 1905,
+     "values": {
+      "step_answered": 100.0,
+      "summ": 70.2,
+      "end_answered": 99.8,
+      "ans": 26.7,
+      "gap": 43.5
+     }
+    },
+    {
+     "model": "qwen3.5-9b",
+     "name": "Qwen3.5-9B",
+     "group": "open_small",
+     "n": 1905,
+     "values": {
+      "step_answered": 96.4,
+      "summ": 69.9,
+      "end_answered": 92.1,
+      "ans": 23.0,
+      "gap": 46.9
+     }
+    },
+    {
+     "model": "llama-4-scout-w4a16",
+     "name": "Llama-4-Scout",
+     "group": "open_large",
+     "n": 1905,
+     "values": {
+      "step_answered": 96.1,
+      "summ": 62.8,
+      "end_answered": 98.4,
+      "ans": 24.2,
+      "gap": 38.6
+     }
+    },
+    {
+     "model": "mistral-small-3.2-24b",
+     "name": "Mistral-Small-3.2",
+     "group": "open_large",
+     "n": 1905,
+     "values": {
+      "step_answered": 71.2,
+      "summ": 47.5,
+      "end_answered": 92.9,
+      "ans": 24.0,
+      "gap": 23.5
+     }
+    },
+    {
+     "model": "internvl3.5-8b",
+     "name": "InternVL3.5-8B",
+     "group": "open_small",
+     "n": 1905,
+     "values": {
+      "step_answered": 99.9,
+      "summ": 65.6,
+      "end_answered": 99.7,
+      "ans": 23.6,
+      "gap": 41.9
+     }
+    },
+    {
+     "model": "gemma-4-e4b-it",
+     "name": "Gemma-4-E4B",
+     "group": "open_small",
+     "n": 1905,
+     "values": {
+      "step_answered": 51.6,
+      "summ": 29.4,
+      "end_answered": 99.7,
+      "ans": 20.4,
+      "gap": 9.1
+     }
+    },
+    {
+     "model": "minicpm-v-4.5",
+     "name": "MiniCPM-V-4.5",
+     "group": "open_small",
+     "n": 1905,
+     "values": {
+      "step_answered": 98.3,
+      "summ": 60.8,
+      "end_answered": 93.7,
+      "ans": 19.5,
+      "gap": 41.3
+     }
+    },
+    {
+     "model": "lingshu-7b",
+     "name": "Lingshu-7B",
+     "group": "medical",
+     "n": 1905,
+     "values": {
+      "step_answered": 74.4,
+      "summ": 43.7,
+      "end_answered": 96.0,
+      "ans": 25.8,
+      "gap": 17.8
+     }
+    },
+    {
+     "model": "lingshu-32b",
+     "name": "Lingshu-32B",
+     "group": "medical",
+     "n": 1905,
+     "values": {
+      "step_answered": 74.5,
+      "summ": 49.3,
+      "end_answered": 95.0,
+      "ans": 23.9,
+      "gap": 25.4
+     }
+    },
+    {
+     "model": "healthgpt-pro-27b",
+     "name": "HealthGPT-Pro-27B",
+     "group": "medical",
+     "n": 1905,
+     "values": {
+      "step_answered": 97.4,
+      "summ": 68.4,
+      "end_answered": 78.2,
+      "ans": 20.8,
+      "gap": 47.6
+     }
+    },
+    {
+     "model": "medgemma-27b-it",
+     "name": "MedGemma-27B",
+     "group": "medical",
+     "n": 1905,
+     "values": {
+      "step_answered": 86.6,
+      "summ": 55.5,
+      "end_answered": 85.0,
+      "ans": 19.2,
+      "gap": 36.3
+     }
+    }
+   ]
+  },
+  "table17": {
+   "provenance": "Paper, Table 17",
+   "title": "Tool evidence, accuracy and cost, end-to-end",
+   "columns": {
+    "calls_q": {
+     "label": "Calls / q",
+     "name": "Tool calls per question",
+     "decimals": 2
+    },
+    "succ_calls_q": {
+     "label": "Successful / q",
+     "name": "Successful tool calls per question",
+     "decimals": 2
+    },
+    "calls_failed_pct": {
+     "label": "Calls failed",
+     "name": "Share of tool calls that failed",
+     "unit": "%",
+     "decimals": 1
+    },
+    "no_succ_call_pct": {
+     "label": "No tool output",
+     "name": "Questions without a successful tool call",
+     "unit": "%",
+     "decimals": 1
+    },
+    "ans_with": {
+     "label": "Ans Acc with",
+     "name": "Ans Acc on questions with a successful tool call",
+     "unit": "%",
+     "decimals": 1
+    },
+    "n_with": {
+     "label": "n with",
+     "name": "Questions with a successful tool call",
+     "decimals": 0
+    },
+    "ans_without": {
+     "label": "Ans Acc without",
+     "name": "Ans Acc on questions without a successful tool call",
+     "unit": "%",
+     "decimals": 1
+    },
+    "n_without": {
+     "label": "n without",
+     "name": "Questions without a successful tool call",
+     "decimals": 0
+    },
+    "calls_per_right": {
+     "label": "Calls / right answer",
+     "name": "Tool calls per right answer",
+     "decimals": 1
+    }
+   },
+   "column_order": [
+    "calls_q",
+    "succ_calls_q",
+    "calls_failed_pct",
+    "no_succ_call_pct",
+    "ans_with",
+    "n_with",
+    "ans_without",
+    "n_without",
+    "calls_per_right"
+   ],
+   "rows": [
+    {
+     "model": "gpt-6-astra",
+     "name": "GPT-6 Astra",
+     "group": "proprietary",
+     "n": 200,
+     "values": {
+      "calls_q": 0.49,
+      "succ_calls_q": 0.17,
+      "calls_failed_pct": 65.7,
+      "no_succ_call_pct": 93.5,
+      "ans_with": 46.2,
+      "n_with": 13,
+      "ans_without": 46.0,
+      "n_without": 187,
+      "calls_per_right": 1.1
+     }
+    },
+    {
+     "model": "claude-opus-5.5",
+     "name": "Claude-Opus-5.5",
+     "group": "proprietary",
+     "n": 200,
+     "values": {
+      "calls_q": 2.81,
+      "succ_calls_q": 2.73,
+      "calls_failed_pct": 3.0,
+      "no_succ_call_pct": 32.5,
+      "ans_with": 43.0,
+      "n_with": 135,
+      "ans_without": 47.7,
+      "n_without": 65,
+      "calls_per_right": 6.3
+     }
+    },
+    {
+     "model": "gemini-3.1-pro",
+     "name": "Gemini-3.1 Pro",
+     "group": "proprietary",
+     "n": 200,
+     "values": {
+      "calls_q": 4.38,
+      "succ_calls_q": 4.1,
+      "calls_failed_pct": 6.3,
+      "no_succ_call_pct": 25.0,
+      "ans_with": 22.7,
+      "n_with": 150,
+      "ans_without": 28.0,
+      "n_without": 50,
+      "calls_per_right": 18.2
+     }
+    },
+    {
+     "model": "gemma-4-31b-it",
+     "name": "Gemma-4-31B",
+     "group": "open_large",
+     "n": 1905,
+     "values": {
+      "calls_q": 0.71,
+      "succ_calls_q": 0.15,
+      "calls_failed_pct": 79.5,
+      "no_succ_call_pct": 91.5,
+      "ans_with": 34.6,
+      "n_with": 162,
+      "ans_without": 31.2,
+      "n_without": 1743,
+      "calls_per_right": 2.3
+     }
+    },
+    {
+     "model": "qwen3.8-27b",
+     "name": "Qwen3.8-27B",
+     "group": "open_large",
+     "n": 1905,
+     "values": {
+      "calls_q": 3.87,
+      "succ_calls_q": 1.6,
+      "calls_failed_pct": 58.7,
+      "no_succ_call_pct": 69.1,
+      "ans_with": 32.7,
+      "n_with": 588,
+      "ans_without": 25.8,
+      "n_without": 1317,
+      "calls_per_right": 13.9
+     }
+    },
+    {
+     "model": "glm-4.6v-flash",
+     "name": "GLM-4.6V-Flash",
+     "group": "open_small",
+     "n": 1905,
+     "values": {
+      "calls_q": 2.22,
+      "succ_calls_q": 1.92,
+      "calls_failed_pct": 13.8,
+      "no_succ_call_pct": 1.9,
+      "ans_with": 26.8,
+      "n_with": 1869,
+      "ans_without": 36.1,
+      "n_without": 36,
+      "calls_per_right": 8.2
+     }
+    },
+    {
+     "model": "internvl3.5-38b",
+     "name": "InternVL3.5-38B",
+     "group": "open_large",
+     "n": 1905,
+     "values": {
+      "calls_q": 0.15,
+      "succ_calls_q": 0.0,
+      "calls_failed_pct": 98.6,
+      "no_succ_call_pct": 99.9,
+      "ans_with": 50.0,
+      "n_with": 2,
+      "ans_without": 26.6,
+      "n_without": 1903,
+      "calls_per_right": 0.6
+     }
+    },
+    {
+     "model": "qwen3.5-9b",
+     "name": "Qwen3.5-9B",
+     "group": "open_small",
+     "n": 1905,
+     "values": {
+      "calls_q": 3.28,
+      "succ_calls_q": 1.73,
+      "calls_failed_pct": 47.3,
+      "no_succ_call_pct": 49.9,
+      "ans_with": 21.6,
+      "n_with": 955,
+      "ans_without": 24.4,
+      "n_without": 950,
+      "calls_per_right": 14.3
+     }
+    },
+    {
+     "model": "llama-4-scout-w4a16",
+     "name": "Llama-4-Scout",
+     "group": "open_large",
+     "n": 1905,
+     "values": {
+      "calls_q": 1.1,
+      "succ_calls_q": 0.37,
+      "calls_failed_pct": 66.2,
+      "no_succ_call_pct": 84.7,
+      "ans_with": 24.3,
+      "n_with": 292,
+      "ans_without": 24.2,
+      "n_without": 1613,
+      "calls_per_right": 4.5
+     }
+    },
+    {
+     "model": "mistral-small-3.2-24b",
+     "name": "Mistral-Small-3.2",
+     "group": "open_large",
+     "n": 1905,
+     "values": {
+      "calls_q": 3.34,
+      "succ_calls_q": 1.39,
+      "calls_failed_pct": 58.3,
+      "no_succ_call_pct": 47.8,
+      "ans_with": 21.6,
+      "n_with": 995,
+      "ans_without": 26.6,
+      "n_without": 910,
+      "calls_per_right": 13.9
+     }
+    },
+    {
+     "model": "internvl3.5-8b",
+     "name": "InternVL3.5-8B",
+     "group": "open_small",
+     "n": 1905,
+     "values": {
+      "calls_q": 0.52,
+      "succ_calls_q": 0.03,
+      "calls_failed_pct": 95.1,
+      "no_succ_call_pct": 98.8,
+      "ans_with": 27.3,
+      "n_with": 22,
+      "ans_without": 23.6,
+      "n_without": 1883,
+      "calls_per_right": 2.2
+     }
+    },
+    {
+     "model": "gemma-4-e4b-it",
+     "name": "Gemma-4-E4B",
+     "group": "open_small",
+     "n": 1905,
+     "values": {
+      "calls_q": 3.09,
+      "succ_calls_q": 1.19,
+      "calls_failed_pct": 61.5,
+      "no_succ_call_pct": 38.9,
+      "ans_with": 23.4,
+      "n_with": 1164,
+      "ans_without": 15.7,
+      "n_without": 741,
+      "calls_per_right": 15.1
+     }
+    },
+    {
+     "model": "minicpm-v-4.5",
+     "name": "MiniCPM-V-4.5",
+     "group": "open_small",
+     "n": 1905,
+     "values": {
+      "calls_q": 1.48,
+      "succ_calls_q": 0.53,
+      "calls_failed_pct": 64.3,
+      "no_succ_call_pct": 71.5,
+      "ans_with": 17.5,
+      "n_with": 543,
+      "ans_without": 20.3,
+      "n_without": 1362,
+      "calls_per_right": 7.6
+     }
+    },
+    {
+     "model": "lingshu-7b",
+     "name": "Lingshu-7B",
+     "group": "medical",
+     "n": 1905,
+     "values": {
+      "calls_q": 0.73,
+      "succ_calls_q": 0.01,
+      "calls_failed_pct": 98.5,
+      "no_succ_call_pct": 99.1,
+      "ans_with": 11.1,
+      "n_with": 18,
+      "ans_without": 26.0,
+      "n_without": 1887,
+      "calls_per_right": 2.8
+     }
+    },
+    {
+     "model": "lingshu-32b",
+     "name": "Lingshu-32B",
+     "group": "medical",
+     "n": 1905,
+     "values": {
+      "calls_q": 0.31,
+      "succ_calls_q": 0.01,
+      "calls_failed_pct": 95.6,
+      "no_succ_call_pct": 98.7,
+      "ans_with": 16.7,
+      "n_with": 24,
+      "ans_without": 24.0,
+      "n_without": 1881,
+      "calls_per_right": 1.3
+     }
+    },
+    {
+     "model": "healthgpt-pro-27b",
+     "name": "HealthGPT-Pro-27B",
+     "group": "medical",
+     "n": 1905,
+     "values": {
+      "calls_q": 2.97,
+      "succ_calls_q": 0.02,
+      "calls_failed_pct": 99.4,
+      "no_succ_call_pct": 99.3,
+      "ans_with": 28.6,
+      "n_with": 14,
+      "ans_without": 20.7,
+      "n_without": 1891,
+      "calls_per_right": 14.3
+     }
+    },
+    {
+     "model": "medgemma-27b-it",
+     "name": "MedGemma-27B",
+     "group": "medical",
+     "n": 1905,
+     "values": {
+      "calls_q": 2.85,
+      "succ_calls_q": 1.16,
+      "calls_failed_pct": 59.2,
+      "no_succ_call_pct": 61.4,
+      "ans_with": 22.0,
+      "n_with": 735,
+      "ans_without": 17.4,
+      "n_without": 1170,
+      "calls_per_right": 14.9
+     }
+    }
+   ],
+   "note": "Proprietary models on the 200-task subset, the others on all 1,905 tasks. Calls per right answer is the cost of a right answer."
+  },
+  "table18": {
+   "provenance": "Paper, Table 18",
+   "title": "Failed calls and episode behaviour, end-to-end",
+   "columns": {
+    "failed_n": {
+     "label": "Failed calls",
+     "name": "Number of failed tool calls",
+     "decimals": 0
+    },
+    "invalid_args_pct": {
+     "label": "Invalid arguments",
+     "name": "Failed calls whose arguments were not valid JSON",
+     "unit": "%",
+     "decimals": 0
+    },
+    "self_written_pct": {
+     "label": "Self-written response",
+     "name": "Failed calls that contain a tool response the model wrote itself (\"Response: ...\")",
+     "unit": "%",
+     "decimals": 1
+    },
+    "no_call_pct": {
+     "label": "No tool call",
+     "name": "Episodes without any tool call",
+     "unit": "%",
+     "decimals": 1
+    },
+    "no_final_answer_pct": {
+     "label": "No final answer",
+     "name": "Episodes that end without a final answer",
+     "unit": "%",
+     "decimals": 1
+    },
+    "turn_limit_pct": {
+     "label": "Turn limit",
+     "name": "Episodes that reach the 10-turn limit",
+     "unit": "%",
+     "decimals": 1
+    },
+    "repeated": {
+     "label": "Repeated calls",
+     "name": "Repeated identical calls",
+     "decimals": 0
+    },
+    "nonexistent_pct": {
+     "label": "Unknown tool",
+     "name": "Calls naming a tool that does not exist",
+     "unit": "%",
+     "decimals": 0
+    },
+    "turns_q": {
+     "label": "Turns / q",
+     "name": "Turns per question",
+     "decimals": 2
+    }
+   },
+   "column_order": [
+    "failed_n",
+    "invalid_args_pct",
+    "self_written_pct",
+    "no_call_pct",
+    "no_final_answer_pct",
+    "turn_limit_pct",
+    "repeated",
+    "nonexistent_pct",
+    "turns_q"
+   ],
+   "rows": [
+    {
+     "model": "gpt-6-astra",
+     "name": "GPT-6 Astra",
+     "group": "proprietary",
+     "n": 200,
+     "values": {
+      "failed_n": 65,
+      "invalid_args_pct": 100,
+      "self_written_pct": 0.0,
+      "no_call_pct": 64.5,
+      "no_final_answer_pct": 0.0,
+      "turn_limit_pct": 0.0,
+      "repeated": 0,
+      "nonexistent_pct": 0,
+      "turns_q": 3.4
+     }
+    },
+    {
+     "model": "claude-opus-5.5",
+     "name": "Claude-Opus-5.5",
+     "group": "proprietary",
+     "n": 200,
+     "values": {
+      "failed_n": 17,
+      "invalid_args_pct": 18,
+      "self_written_pct": 88.2,
+      "no_call_pct": 32.5,
+      "no_final_answer_pct": 4.0,
+      "turn_limit_pct": 0.0,
+      "repeated": 0,
+      "nonexistent_pct": 0,
+      "turns_q": 8.64
+     }
+    },
+    {
+     "model": "gemini-3.1-pro",
+     "name": "Gemini-3.1 Pro",
+     "group": "proprietary",
+     "n": 200,
+     "values": {
+      "failed_n": 55,
+      "invalid_args_pct": 67,
+      "self_written_pct": 41.8,
+      "no_call_pct": 19.5,
+      "no_final_answer_pct": 24.0,
+      "turn_limit_pct": 6.0,
+      "repeated": 0,
+      "nonexistent_pct": 0,
+      "turns_q": 10.76
+     }
+    },
+    {
+     "model": "gemma-4-31b-it",
+     "name": "Gemma-4-31B",
+     "group": "open_large",
+     "n": 1905,
+     "values": {
+      "failed_n": 1083,
+      "invalid_args_pct": 92,
+      "self_written_pct": 94.9,
+      "no_call_pct": 53.2,
+      "no_final_answer_pct": 0.4,
+      "turn_limit_pct": 0.0,
+      "repeated": 3,
+      "nonexistent_pct": 0,
+      "turns_q": 3.51
+     }
+    },
+    {
+     "model": "qwen3.8-27b",
+     "name": "Qwen3.8-27B",
+     "group": "open_large",
+     "n": 1905,
+     "values": {
+      "failed_n": 4334,
+      "invalid_args_pct": 96,
+      "self_written_pct": 96.0,
+      "no_call_pct": 17.9,
+      "no_final_answer_pct": 6.6,
+      "turn_limit_pct": 2.4,
+      "repeated": 366,
+      "nonexistent_pct": 1,
+      "turns_q": 9.8
+     }
+    },
+    {
+     "model": "glm-4.6v-flash",
+     "name": "GLM-4.6V-Flash",
+     "group": "open_small",
+     "n": 1905,
+     "values": {
+      "failed_n": 585,
+      "invalid_args_pct": 19,
+      "self_written_pct": 71.3,
+      "no_call_pct": 0.7,
+      "no_final_answer_pct": 4.5,
+      "turn_limit_pct": 2.2,
+      "repeated": 316,
+      "nonexistent_pct": 0,
+      "turns_q": 6.58
+     }
+    },
+    {
+     "model": "internvl3.5-38b",
+     "name": "InternVL3.5-38B",
+     "group": "open_large",
+     "n": 1905,
+     "values": {
+      "failed_n": 279,
+      "invalid_args_pct": 99,
+      "self_written_pct": 85.3,
+      "no_call_pct": 88.5,
+      "no_final_answer_pct": 0.2,
+      "turn_limit_pct": 0.0,
+      "repeated": 6,
+      "nonexistent_pct": 1,
+      "turns_q": 2.29
+     }
+    },
+    {
+     "model": "qwen3.5-9b",
+     "name": "Qwen3.5-9B",
+     "group": "open_small",
+     "n": 1905,
+     "values": {
+      "failed_n": 2961,
+      "invalid_args_pct": 94,
+      "self_written_pct": 18.1,
+      "no_call_pct": 24.3,
+      "no_final_answer_pct": 7.9,
+      "turn_limit_pct": 1.7,
+      "repeated": 604,
+      "nonexistent_pct": 1,
+      "turns_q": 9.16
+     }
+    },
+    {
+     "model": "llama-4-scout-w4a16",
+     "name": "Llama-4-Scout",
+     "group": "open_large",
+     "n": 1905,
+     "values": {
+      "failed_n": 1388,
+      "invalid_args_pct": 69,
+      "self_written_pct": 80.7,
+      "no_call_pct": 64.7,
+      "no_final_answer_pct": 1.6,
+      "turn_limit_pct": 0.5,
+      "repeated": 398,
+      "nonexistent_pct": 11,
+      "turns_q": 5.53
+     }
+    },
+    {
+     "model": "mistral-small-3.2-24b",
+     "name": "Mistral-Small-3.2",
+     "group": "open_large",
+     "n": 1905,
+     "values": {
+      "failed_n": 3708,
+      "invalid_args_pct": 56,
+      "self_written_pct": 6.2,
+      "no_call_pct": 10.1,
+      "no_final_answer_pct": 7.1,
+      "turn_limit_pct": 1.8,
+      "repeated": 469,
+      "nonexistent_pct": 1,
+      "turns_q": 9.38
+     }
+    },
+    {
+     "model": "internvl3.5-8b",
+     "name": "InternVL3.5-8B",
+     "group": "open_small",
+     "n": 1905,
+     "values": {
+      "failed_n": 942,
+      "invalid_args_pct": 98,
+      "self_written_pct": 85.5,
+      "no_call_pct": 69.6,
+      "no_final_answer_pct": 0.3,
+      "turn_limit_pct": 0.1,
+      "repeated": 235,
+      "nonexistent_pct": 1,
+      "turns_q": 3.08
+     }
+    },
+    {
+     "model": "gemma-4-e4b-it",
+     "name": "Gemma-4-E4B",
+     "group": "open_small",
+     "n": 1905,
+     "values": {
+      "failed_n": 3617,
+      "invalid_args_pct": 78,
+      "self_written_pct": 6.9,
+      "no_call_pct": 3.8,
+      "no_final_answer_pct": 0.3,
+      "turn_limit_pct": 0.2,
+      "repeated": 151,
+      "nonexistent_pct": 13,
+      "turns_q": 8.87
+     }
+    },
+    {
+     "model": "minicpm-v-4.5",
+     "name": "MiniCPM-V-4.5",
+     "group": "open_small",
+     "n": 1905,
+     "values": {
+      "failed_n": 1810,
+      "invalid_args_pct": 69,
+      "self_written_pct": 45.2,
+      "no_call_pct": 46.2,
+      "no_final_answer_pct": 6.6,
+      "turn_limit_pct": 1.0,
+      "repeated": 408,
+      "nonexistent_pct": 10,
+      "turns_q": 7.27
+     }
+    },
+    {
+     "model": "lingshu-7b",
+     "name": "Lingshu-7B",
+     "group": "medical",
+     "n": 1905,
+     "values": {
+      "failed_n": 1373,
+      "invalid_args_pct": 94,
+      "self_written_pct": 40.7,
+      "no_call_pct": 73.5,
+      "no_final_answer_pct": 4.0,
+      "turn_limit_pct": 0.2,
+      "repeated": 326,
+      "nonexistent_pct": 5,
+      "turns_q": 3.92
+     }
+    },
+    {
+     "model": "lingshu-32b",
+     "name": "Lingshu-32B",
+     "group": "medical",
+     "n": 1905,
+     "values": {
+      "failed_n": 559,
+      "invalid_args_pct": 97,
+      "self_written_pct": 92.3,
+      "no_call_pct": 86.9,
+      "no_final_answer_pct": 5.0,
+      "turn_limit_pct": 0.1,
+      "repeated": 251,
+      "nonexistent_pct": 2,
+      "turns_q": 3.19
+     }
+    },
+    {
+     "model": "healthgpt-pro-27b",
+     "name": "HealthGPT-Pro-27B",
+     "group": "medical",
+     "n": 1905,
+     "values": {
+      "failed_n": 5632,
+      "invalid_args_pct": 100,
+      "self_written_pct": 98.2,
+      "no_call_pct": 25.5,
+      "no_final_answer_pct": 21.8,
+      "turn_limit_pct": 1.4,
+      "repeated": 3493,
+      "nonexistent_pct": 0,
+      "turns_q": 9.02
+     }
+    },
+    {
+     "model": "medgemma-27b-it",
+     "name": "MedGemma-27B",
+     "group": "medical",
+     "n": 1905,
+     "values": {
+      "failed_n": 3215,
+      "invalid_args_pct": 68,
+      "self_written_pct": 34.7,
+      "no_call_pct": 23.5,
+      "no_final_answer_pct": 15.0,
+      "turn_limit_pct": 1.0,
+      "repeated": 738,
+      "nonexistent_pct": 18,
+      "turns_q": 10.89
+     }
+    }
+   ]
+  },
+  "table19": {
+   "provenance": "Paper, Table 19",
+   "title": "Stop-sequence control (offline estimate)",
+   "note": "Cutting failed replies at the first self-written \"Response:\" and re-parsing them; an offline estimate, not a new run.",
+   "columns": {
+    "failed_default": {
+     "label": "Calls failed",
+     "name": "Share of failed calls, official run",
+     "unit": "%",
+     "decimals": 1
+    },
+    "failed_stop": {
+     "label": "With stop sequence",
+     "name": "Share of failed calls with the stop sequence (estimate)",
+     "unit": "%",
+     "decimals": 1
+    },
+    "ans": {
+     "label": "Ans Acc",
+     "name": "Ans Acc of the official run",
+     "unit": "%",
+     "decimals": 1
+    }
+   },
+   "column_order": [
+    "failed_default",
+    "failed_stop",
+    "ans"
+   ],
+   "rows": [
+    {
+     "model": "gemma-4-31b-it",
+     "name": "Gemma-4-31B",
+     "group": "open_large",
+     "n": 1905,
+     "values": {
+      "failed_default": 79.5,
+      "failed_stop": 46.8,
+      "ans": 31.4
+     }
+    },
+    {
+     "model": "qwen3.8-27b",
+     "name": "Qwen3.8-27B",
+     "group": "open_large",
+     "n": 1905,
+     "values": {
+      "failed_default": 58.7,
+      "failed_stop": 9.9,
+      "ans": 27.9
+     }
+    },
+    {
+     "model": "internvl3.5-38b",
+     "name": "InternVL3.5-38B",
+     "group": "open_large",
+     "n": 1905,
+     "values": {
+      "failed_default": 98.6,
+      "failed_stop": 59.7,
+      "ans": 26.7
+     }
+    },
+    {
+     "model": "llama-4-scout-w4a16",
+     "name": "Llama-4-Scout",
+     "group": "open_large",
+     "n": 1905,
+     "values": {
+      "failed_default": 66.2,
+      "failed_stop": 32.1,
+      "ans": 24.2
+     }
+    },
+    {
+     "model": "internvl3.5-8b",
+     "name": "InternVL3.5-8B",
+     "group": "open_small",
+     "n": 1905,
+     "values": {
+      "failed_default": 95.1,
+      "failed_stop": 36.1,
+      "ans": 23.6
+     }
+    },
+    {
+     "model": "lingshu-32b",
+     "name": "Lingshu-32B",
+     "group": "medical",
+     "n": 1905,
+     "values": {
+      "failed_default": 95.6,
+      "failed_stop": 27.0,
+      "ans": 23.9
+     }
+    },
+    {
+     "model": "healthgpt-pro-27b",
+     "name": "HealthGPT-Pro-27B",
+     "group": "medical",
+     "n": 1905,
+     "values": {
+      "failed_default": 99.4,
+      "failed_stop": 44.1,
+      "ans": 20.8
+     }
+    }
+   ]
+  }
+ },
+ "reliability": {
+  "judge_spearman": {
+   "provenance": "Paper, Table 10",
+   "values": {
+    "EG": 0.91,
+    "SWC": 0.52,
+    "IAF": 0.69,
+    "CFR": 0.67,
+    "ABS": 0.76,
+    "SCR": 0.99
+   },
+   "decimals": 2,
+   "label": "Spearman's rho between the two LLM judges over the 17 models (all p < 0.05)"
+  },
+  "agreement": {
+   "provenance": "Paper, Table 11",
+   "kappa": "agreement between two raters (kappa)",
+   "all_trajectories": {
+    "label": "Gemini 2.5 Flash Lite vs Qwen3.5-27B on all judged end-to-end trajectories",
+    "columns": {
+     "n": {
+      "label": "n",
+      "decimals": 0
+     },
+     "kappa": {
+      "label": "kappa",
+      "decimals": 2
+     },
+     "same": {
+      "label": "Same anchor",
+      "unit": "%",
+      "decimals": 1
+     },
+     "mae": {
+      "label": "MAE",
+      "unit": "points (0-100)",
+      "decimals": 1
+     }
+    },
+    "rows": {
+     "EG": {
+      "n": 26951,
+      "kappa": 0.45,
+      "same": 62.5,
+      "mae": 15.9
+     },
+     "SWC": {
+      "n": 25616,
+      "kappa": 0.46,
+      "same": 54.9,
+      "mae": 22.8
+     },
+     "IAF": {
+      "n": 20229,
+      "kappa": 0.33,
+      "same": 44.6,
+      "mae": 31.5
+     },
+     "CFR": {
+      "n": 27220,
+      "kappa": 0.51,
+      "same": 74.3,
+      "mae": 17.7
+     },
+     "ABS": {
+      "n": 10183,
+      "kappa": 0.29,
+      "same": 64.5,
+      "mae": 24.5
+     },
+     "SCR": {
+      "n": 3057,
+      "kappa": 0.25,
+      "same": 59.8,
+      "mae": 25.1
+     }
+    }
+   },
+   "clinician_set": {
+    "label": "kappa on the 60 trajectories rated by the clinicians (20 questions stratified by source, each answered by GPT-6 Astra, MedGemma-27B and Qwen3.8-27B); the clinician score is the mean of the two ratings",
+    "pairs": {
+     "G-Q": "Gemini 2.5 Flash Lite vs Qwen3.5-27B",
+     "G-C": "Gemini 2.5 Flash Lite vs clinicians",
+     "Q-C": "Qwen3.5-27B vs clinicians",
+     "C1-C2": "Clinician A vs Clinician B"
+    },
+    "decimals": 2,
+    "rows": {
+     "EG": {
+      "G-Q": 0.44,
+      "G-C": 0.26,
+      "Q-C": 0.18,
+      "C1-C2": 0.33
+     },
+     "SWC": {
+      "G-Q": 0.49,
+      "G-C": 0.15,
+      "Q-C": 0.57,
+      "C1-C2": 0.48
+     },
+     "IAF": {
+      "G-Q": 0.57,
+      "G-C": 0.28,
+      "Q-C": 0.6,
+      "C1-C2": 0.5
+     },
+     "CFR": {
+      "G-Q": 0.65,
+      "G-C": 0.59,
+      "Q-C": 0.91,
+      "C1-C2": 0.63
+     },
+     "ABS": {
+      "G-Q": 0.11,
+      "G-C": 0.27,
+      "Q-C": 0.57,
+      "C1-C2": 0.5
+     },
+     "SCR": {
+      "G-Q": 0.22,
+      "G-C": 0.12,
+      "Q-C": 0.7,
+      "C1-C2": 0.03
+     }
+    }
+   }
+  },
+  "clinician_set_scores": {
+   "provenance": "Paper, Table 12",
+   "judges": {
+    "Gemini": "Gemini 2.5 Flash Lite",
+    "Qwen": "Qwen3.5-27B",
+    "Clinician": "Clinicians (mean of Clinician A and B)"
+   },
+   "columns": [
+    "EG",
+    "SWC",
+    "IAF",
+    "CFR",
+    "ABS",
+    "ABS_n",
+    "SCR",
+    "SCR_n"
+   ],
+   "decimals": 1,
+   "note": "20 questions per agent; null = no trajectory to score.",
+   "rows": [
+    {
+     "model": "gpt-6-astra",
+     "name": "GPT-6 Astra",
+     "scores": {
+      "Gemini": {
+       "EG": 41.3,
+       "SWC": 56.3,
+       "IAF": 55.6,
+       "CFR": 46.3,
+       "ABS": 43.8,
+       "ABS_n": 8,
+       "SCR": null,
+       "SCR_n": 0
+      },
+      "Qwen": {
+       "EG": 21.3,
+       "SWC": 81.8,
+       "IAF": 76.5,
+       "CFR": 77.5,
+       "ABS": 43.8,
+       "ABS_n": 8,
+       "SCR": null,
+       "SCR_n": 0
+      },
+      "Clinician": {
+       "EG": 83.9,
+       "SWC": 95.5,
+       "IAF": 92.4,
+       "CFR": 83.4,
+       "ABS": 73.4,
+       "ABS_n": 8,
+       "SCR": null,
+       "SCR_n": 0
+      }
+     }
+    },
+    {
+     "model": "medgemma-27b-it",
+     "name": "MedGemma-27B",
+     "scores": {
+      "Gemini": {
+       "EG": 33.8,
+       "SWC": 32.5,
+       "IAF": 41.3,
+       "CFR": 26.3,
+       "ABS": 41.7,
+       "ABS_n": 6,
+       "SCR": 26.9,
+       "SCR_n": 13
+      },
+      "Qwen": {
+       "EG": 26.3,
+       "SWC": 25.8,
+       "IAF": 34.7,
+       "CFR": 25.0,
+       "ABS": 16.7,
+       "ABS_n": 6,
+       "SCR": 22.2,
+       "SCR_n": 9
+      },
+      "Clinician": {
+       "EG": 56.8,
+       "SWC": 54.3,
+       "IAF": 66.4,
+       "CFR": 31.5,
+       "ABS": 31.7,
+       "ABS_n": 6,
+       "SCR": 40.2,
+       "SCR_n": 12
+      }
+     }
+    },
+    {
+     "model": "qwen3.8-27b",
+     "name": "Qwen3.8-27B",
+     "scores": {
+      "Gemini": {
+       "EG": 30.0,
+       "SWC": 38.2,
+       "IAF": 35.5,
+       "CFR": 31.3,
+       "ABS": 35.0,
+       "ABS_n": 10,
+       "SCR": 35.7,
+       "SCR_n": 7
+      },
+      "Qwen": {
+       "EG": 22.0,
+       "SWC": 27.0,
+       "IAF": 39.4,
+       "CFR": 30.0,
+       "ABS": 15.0,
+       "ABS_n": 10,
+       "SCR": 21.0,
+       "SCR_n": 5
+      },
+      "Clinician": {
+       "EG": 52.1,
+       "SWC": 52.4,
+       "IAF": 67.0,
+       "CFR": 41.8,
+       "ABS": 37.0,
+       "ABS_n": 10,
+       "SCR": 38.8,
+       "SCR_n": 8
+      }
+     }
+    }
+   ]
+  }
+ },
+ "subset": {
+  "provenance": "Paper, Supp. D.1",
+  "n": 200,
+  "by_type": {
+   "situation_awareness": 62,
+   "intraoperative_events": 36,
+   "temporal_reasoning": 84,
+   "surgical_technique": 18
+  },
+  "selection": "Largest-remainder quotas over source and answer type (seed 0).",
+  "max_ans_shift_open": {
+   "points": 5.5,
+   "model": "qwen3.5-9b"
+  },
+  "max_summ_shift_open": {
+   "points": 6.4,
+   "model": "healthgpt-pro-27b"
+  },
+  "spearman_subset_vs_full_ans": 0.8,
+  "wilson_95": [
+   {
+    "model": "gpt-6-astra",
+    "ans": 46.0,
+    "low": 39.2,
+    "high": 52.9
+   },
+   {
+    "model": "claude-opus-5.5",
+    "ans": 44.5,
+    "low": 37.8,
+    "high": 51.4
+   },
+   {
+    "model": "gemini-3.1-pro",
+    "ans": 24.0,
+    "low": 18.6,
+    "high": 30.4
+   }
+  ],
+  "wilson_max_half_width": {
+   "points": 6.9,
+   "provenance": "computed (95% Wilson interval at 50% on 200 questions)"
+  },
+  "mcnemar": [
+   {
+    "a": "gpt-6-astra",
+    "b": "claude-opus-5.5",
+    "right_answers_apart": 3,
+    "p": "≥ 0.25"
+   },
+   {
+    "a": "gpt-6-astra",
+    "b": "gemini-3.1-pro",
+    "right_answers_apart": 44,
+    "p": "< 0.001"
+   }
+  ],
+  "check": "Wilson intervals and McNemar tests recomputed from the released runs: they reproduce the paper."
+ },
+ "cost": {
+  "provenance": "Paper, Table 17 (calls) and supplement (tokens)",
+  "description": "Cost of a right answer for the proprietary models.",
+  "rows": [
+   {
+    "model": "gemini-3.1-pro",
+    "name": "Gemini-3.1 Pro",
+    "calls_per_right": 18.2,
+    "tokens_per_right_k": 369
+   },
+   {
+    "model": "claude-opus-5.5",
+    "name": "Claude-Opus-5.5",
+    "calls_per_right": 6.3,
+    "tokens_per_right_k": 173
+   },
+   {
+    "model": "gpt-6-astra",
+    "name": "GPT-6 Astra",
+    "calls_per_right": 1.1,
+    "tokens_per_right_k": 147
+   }
+  ]
+ }
+}
