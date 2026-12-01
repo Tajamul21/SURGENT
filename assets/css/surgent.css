@@ -1106,3 +1106,6 @@ td.h--end-1 { background-color: rgb(var(--h-end) / .04); } td.h--end-2 { backgro
 .foot__end > :last-child { justify-self: end; }
 .foot__end .foot__logos { margin: 0; padding: 0; list-style: none; }
 @media (max-width: 520px) { .foot__end .foot__logos .logo { width: 150px; } }
+.bib__bar { flex-wrap: wrap; gap: 8px; }
+@media (max-width: 520px) { .foot__end { grid-template-columns: auto auto; } .foot__end .foot__logos { grid-column: 1 / -1; grid-row: 1; justify-self: center; } }
+.res .ric { width: 1.15em; height: 1.15em; flex: none; }
