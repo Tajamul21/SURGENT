@@ -2,15 +2,15 @@
 
 Each full video gets at most MAX_FRAMES frames, one every >= MIN_STEP s, spread evenly over the video (frame k at the middle of
 the k-th equal part). Files are named t_<second, 4 digits>.jpg (the agent sees the names, so they tell it the time) and go to
-data/Final_CVPR_clean/all/video_frames/<case>/. The video itself stays in "files" first, the frame folder is added after it
+data/surgent/video_frames/<case>/. The video itself stays in "files" first, the frame folder is added after it
 (the same order as rhexis: video, then image folder).
 
 It never touches dataset.json (running evaluations read it): the new samples go to dataset.with_frames.json. After the
-running jobs are done:  python tools/final_cvpr/add_video_frames.py --swap   (keeps dataset.json as dataset.no_frames.json).
+running jobs are done:  python tools/surgent/add_video_frames.py --swap   (keeps dataset.json as dataset.no_frames.json).
 
-  python tools/final_cvpr/add_video_frames.py --limit 3        # try 3 videos
-  python tools/final_cvpr/add_video_frames.py --workers 8      # extract (resumable) and write dataset.with_frames.json
-  python tools/final_cvpr/add_video_frames.py --swap
+  python tools/surgent/add_video_frames.py --limit 3        # try 3 videos
+  python tools/surgent/add_video_frames.py --workers 8      # extract (resumable) and write dataset.with_frames.json
+  python tools/surgent/add_video_frames.py --swap
 """
 import argparse
 import json
@@ -23,7 +23,7 @@ import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
-ALL = Path('data/Final_CVPR_clean/all')
+ALL = Path('data/surgent')
 MAX_FRAMES, MIN_STEP = 32, 10.0
 
 

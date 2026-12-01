@@ -2,7 +2,7 @@
 
 Read-only: it only looks at the run folder, so it can be started and stopped at any time without affecting the run.
 
-  python tools/final_cvpr/progress.py <run folder> [--total 200] [--spend outputs/final_run/gpt-6-astra/spend.jsonl] [--budget 50]
+  python tools/surgent/progress.py <run folder> [--total 200] [--spend outputs/surgent_runs/gpt-6-astra/spend.jsonl] [--budget 50]
 <run folder> is the folder with predictions/ in it (the run's timestamped folder, or its parent: the newest one is used).
 --total defaults to 200 for gpt-6-astra runs and 1905 otherwise.
 """

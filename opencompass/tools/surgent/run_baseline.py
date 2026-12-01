@@ -1,18 +1,18 @@
 """No-tool baselines for the end-to-end answer accuracy.
 
-Two baselines, the answer accuracy only, scored with the SAME scorer as the end-to-end runs (GTABenchEvaluator.answer_score:
+Two baselines, the answer accuracy only, scored with the SAME scorer as the end-to-end runs (SurgentEvaluator.answer_score:
 regex for objective, NLI for open, the grading rule for timeline and comment questions):
   blind  the question only: no video, no tools        (how much the answers can be guessed from the text)
   video  the question + the video as N frames, no tools (what the model sees without being able to search or measure)
 The model is asked once, at temperature 0, thinking off, and answers in one or two sentences.
 
-  python tools/final_cvpr/run_baseline.py --mode blind --model qwen3.8-27b --base-url http://localhost:12603/v1 \
-         --out outputs/final_run/qwen3.8-27b/baseline_blind.jsonl
-  python tools/final_cvpr/run_baseline.py --mode video --model qwen3.8-27b --base-url http://localhost:12603/v1 \
-         --out outputs/final_run/qwen3.8-27b/baseline_video.jsonl --frames 32
+  python tools/surgent/run_baseline.py --mode blind --model qwen3.8-27b --base-url http://localhost:12603/v1 \
+         --out outputs/surgent_runs/qwen3.8-27b/baseline_blind.jsonl
+  python tools/surgent/run_baseline.py --mode video --model qwen3.8-27b --base-url http://localhost:12603/v1 \
+         --out outputs/surgent_runs/qwen3.8-27b/baseline_video.jsonl --frames 32
 Gateway models (GPT-6 Astra, Claude, Gemini; /v1/responses, key from $OPENAI_API_KEY, frames sent as low-detail images, spend logged and capped):
-  python tools/final_cvpr/run_baseline.py --api responses --mode video --model openai/gpt-6-astra --set subset200 \
-         --price-in 10 --price-out 50 --budget 40 --out outputs/final_run/gpt-6-astra/baseline_video.jsonl
+  python tools/surgent/run_baseline.py --api responses --mode video --model openai/gpt-6-astra --set subset200 \
+         --price-in 10 --price-out 50 --budget 40 --out outputs/surgent_runs/gpt-6-astra/baseline_video.jsonl
 Options: --set all|subset200 (default all), --limit N (first N questions), --workers 16, --dry-run (print the first prompt),
 --score-only (no model calls: score the answers already in --out), --nli-device cpu|cuda (default: cuda when visible).
 Resumable: rerun the same command to fill in missing questions (answered keys are skipped).  Writes <out> (one line per question)
@@ -30,7 +30,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
 sys.path.insert(0, '.')
-DATA = Path('data/Final_CVPR_clean/all')
+DATA = Path('data/surgent')
 THINK = re.compile(r'<think>.*?</think>', re.S)
 INSTRUCTION = 'Answer the question in one or two sentences. If you are unsure, give your best guess.'
 
@@ -116,8 +116,8 @@ def ask_gateway(url, model, key, messages, max_tokens, spend, retries=4):
 
 
 def score(rows, data):
-    from opencompass.datasets.gta_bench import GTABenchEvaluator
-    ev = GTABenchEvaluator(mode='every', subjective='nli')
+    from opencompass.datasets.surgent_bench import SurgentEvaluator
+    ev = SurgentEvaluator(mode='every', subjective='nli')
     if args.nli_device:
         ev._get_nli().device = args.nli_device
     by = {r['key']: r for r in rows}

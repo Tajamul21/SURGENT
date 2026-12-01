@@ -1,4 +1,4 @@
-"""Write a fixed subset of data/Final_CVPR_clean/all that represents the whole dataset (run from opencompass/).
+"""Write a fixed subset of data/surgent that represents the whole dataset (run from opencompass/).
 
 Used for the closed API model (GPT-6 Astra), whose full run costs too much. The open models are scored on the same
 questions from their existing full-run predictions, so the comparison is on identical questions.
@@ -7,7 +7,7 @@ Selection: stratified by set x answer type (rhexis objective / subjective, timel
 list / whitelist); each stratum gets its share of --n by largest remainder (at least 1 when the stratum exists), drawn
 with a fixed seed. The subset keeps the row order of all/dataset.json (already shuffled), so it has the same mix.
 
-  python tools/final_cvpr/make_subset.py [--n 200] [--seed 0]
+  python tools/surgent/make_subset.py [--n 200] [--seed 0]
 Writes  all/dataset_subset<n>.json  (same item format; media paths unchanged, so it lives in all/) and
         all/subset<n>_keys.json     (the keys, in row order) and prints the subset vs full statistics.
 """
@@ -17,7 +17,7 @@ import json
 import random
 from pathlib import Path
 
-ALL = Path('data/Final_CVPR_clean/all')
+ALL = Path('data/surgent')
 
 
 def stratum(v):

@@ -1,17 +1,17 @@
-"""Build ONE dataset folder with every Final_CVPR_clean sample, in GTA's layout (one json, toolmeta, media):
+"""Build ONE dataset folder with every surgent sample, in the SURGENT layout (one json, toolmeta, media):
 
-  data/Final_CVPR_clean/all/
+  data/surgent/
     dataset.json        all samples {key: {tools, files, dialogs, gt_answer, set, orig_key}}, sorted by key
     toolmeta.json       the 20 tools (for step-by-step mode)
     key_map.csv         key, set, orig_key, vqid, batch_key (maps every key back to its source folder)
     trajectories_open.jsonl, README.txt
     clips/ frames_1fps/ (rhexis)   videos/ traj_frames/ (phase_comment, phase_timeline)
 
-Sources (all under data/Final_CVPR_clean, left untouched): rhexis (576) + rhexis_regen (17) -> 593 rhexis samples that keep
-their own keys; phase_comment keys + 1000; phase_timeline keys + 2000 (GTABenchDataset needs unique integer keys).
+Sources (all under data/surgent, left untouched): rhexis (576) + rhexis_regen (17) -> 593 rhexis samples that keep
+their own keys; phase_comment keys + 1000; phase_timeline keys + 2000 (SurgentDataset needs unique integer keys).
 So key < 1000: rhexis, 1000-1999: phase_comment, >= 2000: phase_timeline; dataset.json order is key order.
 Media are HARD-LINKED from the source folders (no second copy; falls back to copying where links are not possible), so
-run this on the storage host:  ssh <storage host> 'cd <opencompass> && python3 tools/final_cvpr/build_all.py'.
+run this on the storage host:  ssh <storage host> 'cd <opencompass> && python3 tools/surgent/build_all.py'.
 File paths inside the samples are unchanged (relative to the dataset root), so nothing in the dialogs is rewritten.
 """
 import csv
@@ -25,7 +25,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from pack_expansion import referenced_paths  # noqa: E402
 
-OUT = Path('data/Final_CVPR_clean')
+OUT = Path('data/surgent')
 DEST = OUT / 'all'
 SETS = [  # folder, set name, key offset, media folders
     ('rhexis', 'rhexis', 0, ('clips', 'frames_1fps')),
@@ -86,7 +86,7 @@ def main():
     rows.sort(key=lambda r: r['key'])
     traj.sort(key=lambda t: int(t['key']))
 
-    (DEST / 'dataset.json').write_text(json.dumps(dataset, indent=2, ensure_ascii=False))   # GTA's format
+    (DEST / 'dataset.json').write_text(json.dumps(dataset, indent=2, ensure_ascii=False))   # SURGENT format
     (DEST / 'trajectories_open.jsonl').write_text(''.join(json.dumps(t, ensure_ascii=False) + '\n' for t in traj))
     with open(DEST / 'key_map.csv', 'w', newline='') as f:
         w = csv.DictWriter(f, fieldnames=['key', 'set', 'orig_key', 'vqid', 'batch_key'])
@@ -103,7 +103,7 @@ def main():
 
     by_set = {s: sum(1 for r in rows if r['set'] == s) for s in ('rhexis', 'phase_comment', 'phase_timeline', 'gpt_generated')}
     (DEST / 'README.txt').write_text(
-        f'Final_CVPR_clean, all samples in one folder (GTA layout): {len(dataset)} trajectories.\n'
+        f'surgent, all samples in one folder (SURGENT layout): {len(dataset)} trajectories.\n'
         f'  rhexis        {by_set["rhexis"]}  keys 1-798   (the 576 final + the 17 regenerated and re-checked after the clinician review)\n'
         f'  phase_comment {by_set["phase_comment"]}  keys 1000+  (comment key + 1000): questions from surgeon comments on full videos\n'
         f'  phase_timeline {by_set["phase_timeline"]}  keys 2000+  (timeline key + 2000): when / how long steps happen, on full videos\n'
@@ -113,7 +113,7 @@ def main():
         '{whitelist, blacklist} (rhexis yes/no), {kind, answer, ...} (phase_timeline), {comment, canonical, rules} (phase_comment).\n'
         'Phase samples list only the full video in "files": the agent finds what it needs with its tools (by design).\n'
         'Left out after the clinician review (rated flag/wrong): rhexis_114, rhexis_410, comment_80, comment_163, comment_179\n'
-        '(see ../excluded_after_review.json). Media are hard links to the per-set folders next to this one (tools/final_cvpr/build_all.py).\n')
+        '(see ../excluded_after_review.json). Media are hard links to the per-set folders next to this one (tools/surgent/build_all.py).\n')
 
     # check: every media path a sample refers to is here and the sizes match the source folders
     problems, checked = [], 0

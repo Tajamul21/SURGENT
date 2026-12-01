@@ -2,12 +2,12 @@
 import json,collections,re,os
 M=[('gemma-4-31b-it','Gemma-4-31B'),('qwen3.8-27b','Qwen3.8-27B'),('internvl3.5-38b','InternVL3.5-38B'),('llama-4-scout-w4a16','Llama-4-Scout'),
    ('internvl3.5-8b','InternVL3.5-8B'),('lingshu-32b','Lingshu-32B'),('healthgpt-pro-27b','HealthGPT-Pro-27B')]
-TM=json.load(open('data/Final_CVPR_clean/all/toolmeta.json'))
+TM=json.load(open('data/surgent/toolmeta.json'))
 REQ={n:[i['name'] for i in (t.get('inputs') or []) if not i.get('optional')] for n,t in TM.items()}
 ALLOWED={n:{i['name'] for i in (t.get('inputs') or [])} for n,t in TM.items()}
 FILEARGS=('video','image')
 st={m:collections.Counter() for m,_ in M}
-for l in open('outputs/final_run/_analysis/per_question_v3.jsonl'):
+for l in open('outputs/surgent_runs/_analysis/per_question_v3.jsonl'):
     r=json.loads(l)
     if r['mode']!='end' or r['model'] not in st: continue
     c=st[r['model']]

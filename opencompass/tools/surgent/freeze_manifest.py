@@ -1,8 +1,8 @@
-"""Write data/Final_CVPR_clean/all/FREEZE.json: what the final experiments run on (run from opencompass/, ideally on the storage host).
+"""Write data/surgent/FREEZE.json: what the final experiments run on (run from opencompass/, ideally on the storage host).
 
 Records the sample counts per set, the SHA-256 of the dataset and its companion files, the number of media files, and the SHA-256 of
 the code and configs that define the evaluation (run config, dataset config, agent wrapper, graders, evaluator, tool metadata).
-It changes nothing else. Check later that nothing moved:  python tools/final_cvpr/freeze_manifest.py --check
+It changes nothing else. Check later that nothing moved:  python tools/surgent/freeze_manifest.py --check
 """
 import argparse
 import collections
@@ -13,14 +13,14 @@ import sys
 import time
 from pathlib import Path
 
-ALL = Path('data/Final_CVPR_clean/all')
+ALL = Path('data/surgent')
 OUT = ALL / 'FREEZE.json'
-CODE = ['configs/eval_final_cvpr.py', 'configs/datasets/final_cvpr_all.py', 'opencompass/models/lagent.py',
-        'opencompass/models/openai_api.py', 'opencompass/datasets/gta_bench.py', 'opencompass/datasets/phase_grading.py',
-        'tools/final_cvpr/build_all.py', 'tools/final_cvpr/pack_gpt_generated.py', 'tools/final_cvpr/qa_sanity_check.py',
-        'tools/final_cvpr/judge_reasoning.py', 'tools/final_cvpr/reasoning_prompts.py']
+CODE = ['configs/eval_surgent.py', 'configs/datasets/surgent_all.py', 'opencompass/models/lagent.py',
+        'opencompass/models/openai_api.py', 'opencompass/datasets/surgent_bench.py', 'opencompass/datasets/phase_grading.py',
+        'tools/surgent/build_all.py', 'tools/surgent/pack_gpt_generated.py', 'tools/surgent/qa_sanity_check.py',
+        'tools/surgent/judge_reasoning.py', 'tools/surgent/reasoning_prompts.py']
 DATA = ['dataset.json', 'key_map.csv', 'toolmeta.json', 'trajectories_open.jsonl', 'README.txt']
-EXTRA = ['data/Final_CVPR_clean/excluded_after_review.json', 'data/Final_CVPR_clean/excluded_after_qa_check.json']
+EXTRA = ['data/surgent/excluded_after_review.json', 'data/surgent/excluded_after_qa_check.json']
 
 
 def sha(path):

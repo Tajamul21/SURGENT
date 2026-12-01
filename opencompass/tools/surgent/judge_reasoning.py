@@ -1,7 +1,7 @@
-"""Surgical Reasoning mode: Gemini 2.5 Flash Lite (default; any gateway model via --judge-model) judges the reasoning of end-to-end (final_rhexis_end) runs.
+"""Surgical Reasoning mode: Gemini 2.5 Flash Lite (default; any gateway model via --judge-model) judges the reasoning of end-to-end (surgent_rhexis_end) runs.
 
-Run AFTER the end-to-end inference, separately from opencompass (no new inference, the GTA metrics are untouched).
-Four metrics, each in [0, 1] (prompts and exact definitions: tools/final_cvpr/reasoning_prompts.py):
+Run AFTER the end-to-end inference, separately from opencompass (no new inference, the benchmark metrics are untouched).
+Four metrics, each in [0, 1] (prompts and exact definitions: tools/surgent/reasoning_prompts.py):
   EG   Evidence Grounding           claims backed by a tool output the agent got (or confirmed by verified evidence)
   SWC  Surgical Workflow Coherence  time / phase statements coherent with the clip, each other and surgical order
   IAF  Instrument-Anatomy Fidelity  instruments, structures and instrument-action-structure pairings correct
@@ -20,11 +20,11 @@ there and is averaged over the questions where it applies (n is reported). The j
 
 Usage (from opencompass/; the key comes from $OPENAI_API_KEY and is never printed or stored):
   # check the prompts without calling the API (writes the rendered prompts of the first question)
-  python tools/final_cvpr/judge_reasoning.py --run outputs/default/<timestamp> --dry-run
+  python tools/surgent/judge_reasoning.py --run outputs/default/<timestamp> --dry-run
   # sanity check of the judge: gold trajectories should score ~1, trajectories of another case low
-  python tools/final_cvpr/judge_reasoning.py --sanity gold,corrupt --limit 20 --out outputs/reasoning_sanity
+  python tools/surgent/judge_reasoning.py --sanity gold,corrupt --limit 20 --out outputs/reasoning_sanity
   # the real run: all agents found in the run (or --agents a,b), all metrics (or --metrics EG,CFR)
-  python tools/final_cvpr/judge_reasoning.py --run outputs/default/<timestamp> --workers 4
+  python tools/surgent/judge_reasoning.py --run outputs/default/<timestamp> --workers 4
 Output (default <run>/reasoning/): <agent>/<metric>/<key>.json (the judge's labels, cached: re-runs only call the
 judge for missing or changed prompts), <agent>/scores.csv (per question), summary.json, summary.md.
 """
@@ -51,7 +51,7 @@ from reasoning_prompts import DIRECT, DIRECT_NOTE, METRICS, PROMPT_VERSION, SYST
 
 SRI_METRICS = ('EG', 'SWC', 'IAF', 'CFR')         # SRI = mean of these four; ABS and SCR are reported next to it
 DEFAULT_METRICS = 'EG,SWC,IAF,CFR,ABS,SCR'        # with --sanity: the four SRI metrics only
-DEFAULT_DATA = 'data/Final_CVPR_clean/all'    # the whole dataset (rhexis + phase_comment + phase_timeline)
+DEFAULT_DATA = 'data/surgent'    # the whole dataset (rhexis + phase_comment + phase_timeline)
 DEFAULT_URL = os.environ.get('SURGENT_API_URL', 'https://api.openai.com/v1/responses')          # OpenAI-style models (/responses)
 ANTHROPIC_BASE = os.environ.get('SURGENT_ANTHROPIC_BASE', 'https://api.anthropic.com')                    # Claude models: SDK adds /v1/messages
 DEFAULT_JUDGE = 'google-ai-studio/gemini-2.5-flash-lite'
@@ -63,7 +63,7 @@ MAX_OUTPUT_CHARS = 3000   # one tool output in the prompt (longer ones are cut, 
 def load_dataset(root, file='dataset.json'):
     data = json.loads((Path(root) / file).read_text())
     samples = []
-    for key, item in data.items():          # same order as GTABenchDataset
+    for key, item in data.items():          # same order as SurgentDataset
         dialogs = item['dialogs']
         samples.append(dict(key=key, question=dialogs[0]['content'], gt=item['gt_answer'], gold=dialogs[1:],
                             video=next((f['path'] for f in item['files'] if f['type'] == 'video'), '')))
@@ -145,7 +145,7 @@ def strip_root(s, data_root):
 
 
 def final_answer(steps):
-    """The answer GTA scores (the last step if it is an assistant message without a tool call), or None."""
+    """The answer the scorer uses (the last step if it is an assistant message without a tool call), or None."""
     if not steps:
         return None
     last = steps[-1]
@@ -511,7 +511,7 @@ def skip_reason(metric, steps):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--run', help='opencompass run folder (contains predictions/, or <timestamp>/predictions/)')
-    ap.add_argument('--dataset', default='final_all_end', help='prediction file name (final_rhexis_end_smoke ...)')
+    ap.add_argument('--dataset', default='surgent_all_end', help='prediction file name (surgent_rhexis_end_smoke ...)')
     ap.add_argument('--agents', help='comma-separated agent folders (default: every agent in the run)')
     ap.add_argument('--metrics', help=f'default {DEFAULT_METRICS} (with --sanity: EG,SWC,IAF,CFR). SCR = SCR_T '
                                       '(from the tool calls, no judge) + SCR_R (judged)')
@@ -569,7 +569,7 @@ def main():
         files = find_prediction_files(args.run, args.dataset)
         wanted = [a.strip() for a in args.agents.split(',')] if args.agents else list(files)
         for a in wanted:
-            name = a if a in files else f'{a}-final'
+            name = a if a in files else f'{a}-final'   # also accepts run folders of the paper runs (<model>-final)
             if name not in files:
                 sys.exit(f'no {args.dataset} predictions for {a} under {args.run}; found {list(files)}')
             preds = load_predictions(files[name])

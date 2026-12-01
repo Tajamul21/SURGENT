@@ -27,7 +27,7 @@ def get_all_file_paths(directory: str) -> list:
 
 def organize_dialogs(sample: dict, path: str) -> List[dict]:
     dialogs = []
-    # GTA walked the whole dataset folder here once PER SAMPLE (get_all_file_paths) to learn which tool arguments are
+    # The original loader walked the whole dataset folder here once PER SAMPLE (get_all_file_paths) to learn which tool arguments are
     # files; on the 1,739-sample folder over the sshfs mount that took hours. One isfile() per argument is the same test.
     for item in sample['dialogs']:
         if item['role'] == 'tool':
@@ -50,8 +50,8 @@ def organize_dialogs(sample: dict, path: str) -> List[dict]:
 
 
 @LOAD_DATASET.register_module()
-class GTABenchDataset(BaseDataset):
-    """GTA Benchmark."""
+class SurgentDataset(BaseDataset):
+    """SURGENT benchmark."""
 
     @staticmethod
     def load(path: str, file: str = 'dataset.json'):
@@ -145,7 +145,7 @@ class RelaxedArgMatcher:
       query / event / attribute / text   NLI: entailment in either direction, no contradiction (`text_match`)
       anything else              equal (numbers compared as numbers)
     The call matches when every argument given on either side passes (`context` is ignored; an argument given on only
-    one side is a mismatch, as in GTA's exact match).
+    one side is a mismatch, as in an exact match).
     """
 
     FREE_TEXT = ('query', 'event', 'attribute', 'text')
@@ -240,23 +240,23 @@ class RelaxedArgMatcher:
 
 
 @ICL_EVALUATORS.register_module()
-class GTABenchEvaluator(BaseEvaluator):
+class SurgentEvaluator(BaseEvaluator):
 
-    GTA_TYPES = ('perception', 'operation', 'logic', 'creativity')
+    TOOL_TYPES = ('perception', 'operation', 'logic', 'creativity')
 
     def __init__(self, mode, tool_types=None, subjective='similarity', nli_model=NLI_MODEL,
                  nli_threshold=0.5, report_answer=True, arg_match='exact', arg_match_cfg=None) -> None:
         """tool_types: optional {category: [tool names]} for the per-category tool F1 of the end-to-end mode
-        (reported as <category>_f1). None: GTA's own four categories and tool names (p_f1, o_f1, l_f1, c_f1).
+        (reported as <category>_f1). None: the original four categories and tool names (p_f1, o_f1, l_f1, c_f1).
         Tools missing from the map are counted in `unmapped_gt_calls` / `unmapped_pred_calls` instead of crashing.
 
-        Answers: objective questions (whitelist/blacklist gold) always use GTA's regex (0/1). Subjective questions
-        (list of reference answers): subjective='similarity' is GTA's sentence-embedding score (0-1);
+        Answers: objective questions (whitelist/blacklist gold) always use keyword-whitelist regex (0/1). Subjective questions
+        (list of reference answers): subjective='similarity' is a sentence-embedding score (0-1);
         subjective='nli' is NLIAnswerScorer (0/1). answer_acc covers both; answer_acc_objective /
         answer_acc_subjective report each part.
         report_answer=False (step-by-step mode only): leave out the answer metrics. The final answer step still counts
         toward inst_align (an answer where the gold step is an answer); its content is not scored.
-        arg_match (step-by-step arg_acc): 'exact' is GTA's (arguments identical); 'relaxed' is RelaxedArgMatcher
+        arg_match (step-by-step arg_acc): 'exact' means arguments identical; 'relaxed' is RelaxedArgMatcher
         (arg_match_cfg: its frame_tol / time_tol / window_iou / bbox_iou / synonyms), free text compared by NLI."""
         assert mode in ['every', 'every_with_gt']
         assert subjective in ['similarity', 'nli']
@@ -305,7 +305,7 @@ class GTABenchEvaluator(BaseEvaluator):
 
     @staticmethod
     def answer_kind(ref):
-        """Which scorer a gold answer needs: whitelist/blacklist dict -> objective (GTA regex), list of references ->
+        """Which scorer a gold answer needs: whitelist/blacklist dict -> objective (regex), list of references ->
         subjective (NLI), {kind, ...} -> timeline, {comment, rules, ...} -> comment."""
         if isinstance(ref, dict):
             return 'timeline' if 'kind' in ref else ('comment' if 'rules' in ref else 'objective')
@@ -337,7 +337,7 @@ class GTABenchEvaluator(BaseEvaluator):
         return out
 
     def _categories(self):
-        return tuple(self.tool_types) if self.tool_types else self.GTA_TYPES
+        return tuple(self.tool_types) if self.tool_types else self.TOOL_TYPES
 
     def _tool_type(self, name: str):
         if self.tool_types:
@@ -556,11 +556,11 @@ class GTABenchEvaluator(BaseEvaluator):
 
 
 @ICL_EVALUATORS.register_module()
-class MedCTABenchEvaluator(GTABenchEvaluator):
-    """GTABenchEvaluator for MedCTA.
+class MedCTABenchEvaluator(SurgentEvaluator):
+    """SurgentEvaluator for MedCTA.
 
     MedCTA whitelist aliases are often full sentences ending in punctuation
-    (e.g. "... vein thrombosis."), where the trailing ``\\b`` of the GTA regex
+    (e.g. "... vein thrombosis."), where the trailing ``\\b`` of the regex
     can never match, so the reference answer fails to match itself. Use
     lookarounds instead: identical to ``\\b`` for aliases that start and end
     with a word character, and still correct for those that don't.

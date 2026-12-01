@@ -1,9 +1,9 @@
 """Every analysis that can be done from the EXISTING final-run predictions (no new agent runs).
 
-  CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=3 python tools/final_cvpr/analyses_existing.py
+  CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=3 python tools/surgent/analyses_existing.py
 
-Needs outputs/final_run/_analysis/per_question.jsonl (tools/final_cvpr/per_question_scores.py).
-Writes outputs/final_run/ANALYSES_EXISTING.txt (all tables, the rule behind each number, and the claims).
+Needs outputs/surgent_runs/_analysis/per_question.jsonl (tools/surgent/per_question_scores.py).
+Writes outputs/surgent_runs/ANALYSES_EXISTING.txt (all tables, the rule behind each number, and the claims).
 The GPU is only used by the NLI scorer for the prior (no-video) baseline of the open questions.
 """
 import collections
@@ -20,12 +20,12 @@ from pathlib import Path
 
 from scipy import stats
 
-sys.path.insert(0, 'tools/final_cvpr')
+sys.path.insert(0, 'tools/surgent')
 sys.path.insert(0, '.')
 import make_report as MR  # noqa: E402
 
-RUN = Path('outputs/final_run')
-DATA = Path('data/Final_CVPR_clean/all')
+RUN = Path('outputs/surgent_runs')
+DATA = Path('data/surgent')
 OUTF = RUN / os.environ.get('OUT_FILE', 'ANALYSES_EXISTING.txt')
 PQ_FILE = RUN / '_analysis' / os.environ.get('PQ_FILE', 'per_question.jsonl')
 PQ_CHECK = RUN / '_analysis' / os.environ.get('PQ_CHECK', 'per_question_check.tsv')
@@ -224,11 +224,11 @@ def all_calls(row):
 
 # ================================================================================================ 0. header
 P(BAR)
-P('ANALYSES FROM THE EXISTING FINAL-RUN PREDICTIONS (no new agent runs)          tools/final_cvpr/analyses_existing.py')
+P('ANALYSES FROM THE EXISTING FINAL-RUN PREDICTIONS (no new agent runs)          tools/surgent/analyses_existing.py')
 P(BAR)
-P('Inputs: per-question re-scores of every official run (outputs/final_run/_analysis/per_question.jsonl, made by\n'
-  'tools/final_cvpr/per_question_scores.py with the evaluator\'s own answer_score: regex / NLI / phase rules), the dataset\n'
-  '(data/Final_CVPR_clean/all, 1,905 q; API models on the frozen 200-question subset), the judge scores per question\n'
+P('Inputs: per-question re-scores of every official run (outputs/surgent_runs/_analysis/per_question.jsonl, made by\n'
+  'tools/surgent/per_question_scores.py with the evaluator\'s own answer_score: regex / NLI / phase rules), the dataset\n'
+  '(data/surgent, 1,905 q; API models on the frozen 200-question subset), the judge scores per question\n'
   '(<model>/reasoning_direct*/.../scores.csv) and results_all.csv.  * = API model, 200-question subset.\n'
   'Re-score check: the recomputed Ans / Summ of every run equals its summary csv (table in _analysis/per_question_check.tsv).')
 chk = list(csv.DictReader(open(PQ_CHECK), delimiter='\t'))
@@ -256,11 +256,11 @@ for m in MODELS:
     lines.append([nm(m), tot, pct(out, tot), len(names)])
 P(table(['model', 'end calls', '% outside the sample\'s gold tools', 'distinct tools called'], lines))
 P('  YES for end-to-end: the saved run configs have all_tools=True and every model calls tools outside each sample\'s\n'
-  '  gold toolset. Step-by-step uses the sample\'s own 3-5 tools (as GTA), so "choose among the 20 tools" is true only for\n'
+  '  gold toolset. Step-by-step uses the sample\'s own 3-5 tools, so "choose among the 20 tools" is true only for\n'
   '  end-to-end; the Fig. 2 caption / Sec. 3 must say step-by-step offers the sample\'s own toolset.')
 
 P('\n1b. Are Summ. and Ans. scored by the same answer scorer?')
-P('  YES in code: both call GTABenchEvaluator.answer_score (objective regex, open NLI, timeline / comment rules).\n'
+P('  YES in code: both call SurgentEvaluator.answer_score (objective regex, open NLI, timeline / comment rules).\n'
   '  The only difference is where the answer comes from: Summ. = the answer step after the gold history (step-by-step),\n'
   '  Ans. = the last message of the agent\'s own run. Answer produced at the answer step (step-by-step):')
 lines = []
@@ -300,8 +300,8 @@ P('  The 200-question numbers of the open models are within a few points of thei
 
 # ------------------------------------------------------------------------------------------- 1d prior baseline
 P('\n1d. Prior baseline (answers from the question statistics only, no video, no model)')
-from opencompass.datasets.gta_bench import GTABenchEvaluator  # noqa: E402
-EV = GTABenchEvaluator(mode='every', subjective='nli')
+from opencompass.datasets.surgent_bench import SurgentEvaluator  # noqa: E402
+EV = SurgentEvaluator(mode='every', subjective='nli')
 
 
 def loo_mode(vals, i):
@@ -772,9 +772,9 @@ P('  GPT-6 Astra tokens include the stopped end_full run that was merged with en
 # ================================================================================================ 11. clinician verification
 section('11. WHAT CLINICIAN VERIFICATION CHANGED')
 REV = {
-    'the clinician 2026-11-01 (rhexis 1st round)': '../data_old/rhexis_trajectories/catagent_traj_review_clinician_2026-11-01-19-51.json',
-    'the clinician 2026-11-09 (all sets, cumulative)': '../data_old/catagent_traj_review_clinician_2026-11-09-22-43.json',
-    'iali12 2026-11-07 (cumulative)': '../data_old/catagent_review_iali12_2026-11-07-16-21.json'}
+    'the clinician 2026-11-01 (rhexis 1st round)': '../data_old/rhexis_trajectories/surgent_traj_review_clinician_2026-11-01-19-51.json',
+    'the clinician 2026-11-09 (all sets, cumulative)': '../data_old/surgent_traj_review_clinician_2026-11-09-22-43.json',
+    'iali12 2026-11-07 (cumulative)': '../data_old/surgent_review_iali12_2026-11-07-16-21.json'}
 lines = []
 QA_LINES = []
 for lab, f in REV.items():

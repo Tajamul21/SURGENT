@@ -13,7 +13,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import surgical_tools as ST  # noqa: E402
 
-DATA = os.path.expanduser('<data_root>/catagent_cvpr/opencompass/data/Final_CVPR_clean/all')
+DATA = os.path.expanduser('<data_root>/surgent/opencompass/data/surgent')
 
 
 def main():

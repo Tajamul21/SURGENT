@@ -1,13 +1,13 @@
-"""Pack the final batch into data/Final_CVPR_clean/gpt_generated (run from opencompass/, ideally on the storage host).
+"""Pack the final batch into data/surgent/gpt_generated (run from opencompass/, ideally on the storage host).
 
 Source: data_old/clinician_review_004 (215 trajectories on questions a clinician selected; README there) and the review exports of
 the clinician. A sample is kept when
   1. it is new in the 2026-11-09 review export (not in the 2026-11-06 one),
   2. the clinician rated none of its steps flag / wrong / incorrect and left no comment on it,
-  3. the question-and-answer check (tools/final_cvpr/qa_sanity_check.py, GPT-6 Astra) did not flag it (flags_final_batch.csv).
+  3. the question-and-answer check (tools/surgent/qa_sanity_check.py, GPT-6 Astra) did not flag it (flags_final_batch.csv).
 That leaves 215 -> 174 -> 171 samples.
 
-Output (same layout as the other Final_CVPR_clean sets; GTABenchDataset needs integer keys, so a sample's key is its position
+Output (same layout as the other surgent sets; SurgentDataset needs integer keys, so a sample's key is its position
 0..170 in the sorted batch key, the batch key is kept in trajectories_open.jsonl and key_map.csv):
   gpt_generated/dataset.json, dataset.keys.json, samples_open/<key>.json, trajectories_open.jsonl, key_map.csv, toolmeta.json,
   README.txt, videos/ and frames_48/ (only what the kept samples reference; hard links, no copy)
@@ -25,11 +25,11 @@ from build_all import link_or_copy  # noqa: E402
 from pack_expansion import referenced_paths  # noqa: E402
 
 SRC = Path('data_old/clinician_review_004')
-REVIEW_NEW = Path('data_old/catagent_traj_review_clinician_2026-11-09-22-43.json')
-REVIEW_OLD = Path('data_old/catagent_traj_review_clinician_2026-11-06-21-34.json')
+REVIEW_NEW = Path('data_old/surgent_traj_review_clinician_2026-11-09-22-43.json')
+REVIEW_OLD = Path('data_old/surgent_traj_review_clinician_2026-11-06-21-34.json')
 QA_FLAGS = Path('outputs/qa_check_final_batch/flags_final_batch.csv')
-OUT = Path('data/Final_CVPR_clean/gpt_generated')
-TOOLMETA = Path('data/Final_CVPR_clean/rhexis/toolmeta.json')
+OUT = Path('data/surgent/gpt_generated')
+TOOLMETA = Path('data/surgent/rhexis/toolmeta.json')
 BAD = {'flag', 'wrong', 'incorrect'}
 
 
@@ -85,19 +85,19 @@ def main():
     for r in rows:
         by_src[r['source']] = by_src.get(r['source'], 0) + 1
     (OUT / 'README.txt').write_text(
-        f'gpt_generated: {len(dataset)} trajectories (GTA format) from the final batch (data_old/clinician_review_004: questions '
+        f'gpt_generated: {len(dataset)} trajectories (SURGENT format) from the final batch (data_old/clinician_review_004: questions '
         f'selected by a clinician, 2026-11-07), by source {by_src}.\n'
         'Kept after three steps: (1) new in the 2026-11-09 review of the clinician; (2) none of its steps rated flag / wrong and no '
         'comment on the sample; (3) not flagged by the question-and-answer check of GPT-6 Astra (it saw only the question and the '
-        'gold answer; tools/final_cvpr/qa_sanity_check.py). 215 -> 174 -> 171.\n'
+        'gold answer; tools/surgent/qa_sanity_check.py). 215 -> 174 -> 171.\n'
         'Left out: the 41 the clinician flagged (mostly "step not needed") and the 3 Astra flagged '
         '(lmm_raw RV_0065 q1, RV_0076 q2, RV_0169 q1: false-premise questions).\n'
-        '- samples_open/<key>.json, dataset.json, dataset.keys.json: GTA samples {tools, files, dialogs, gt_answer} + source, batch_key\n'
+        '- samples_open/<key>.json, dataset.json, dataset.keys.json: SURGENT samples {tools, files, dialogs, gt_answer} + source, batch_key\n'
         '- key_map.csv: key -> source and batch key; trajectories_open.jsonl: key, batch_key, concerns, dataset, batch, edits\n'
         '- toolmeta.json: the 20 tools; videos/ and frames_48/: media (hard links to data_old/clinician_review_004)\n'
         'gt_answer: a list with the reference answer (130 samples, scored by the NLI scorer like the open rhexis questions) or '
         '{whitelist, blacklist} (41 samples, scored by the regex check like the yes/no rhexis questions).\n'
-        'Packed by tools/final_cvpr/pack_gpt_generated.py.\n')
+        'Packed by tools/surgent/pack_gpt_generated.py.\n')
     print(f'wrote {len(dataset)} samples to {OUT} | media {counts} | referenced paths missing in source: {len(missing)} {missing[:5]}')
     sys.exit(1 if missing else 0)
 

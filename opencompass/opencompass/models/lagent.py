@@ -96,10 +96,10 @@ OUTPUT_CLEANUPS = ('think', 'glm_box', 'cut_call')
 def model_adapter(model, fix_roles=False, tool_images=False, max_out_len=None, output_cleanup=OUTPUT_CLEANUPS):
     """Modify the generate method to accept and return single item.
 
-    output_cleanup: which reply clean-ups to apply (upstream GTA applies none):
+    output_cleanup: which reply clean-ups to apply (the default applies none):
         'think' drops a <think>...</think> block, 'glm_box' drops GLM-V's box markers,
         'cut_call' keeps the reply only up to its first complete tool call.
-        Default: all three (the rhexis runs); the GTA-style final eval uses ('think',).
+        Default: all three (the rhexis runs); the SURGENT evaluation uses ('think',).
 
     fix_roles: send every system message after the first as a user message.
         Chat templates such as Qwen's render only a leading system message and
@@ -186,7 +186,7 @@ def image_files(files) -> List[str]:
 
 
 def file_paths(files) -> List[str]:
-    """Every file path, as GTA lists them: a folder of images (a clip's frames) is listed as the images inside it, so
+    """Every file path, as the loader lists them: a folder of images (a clip's frames) is listed as the images inside it, so
     the agent knows the exact frame file names to pass to tools."""
     paths = []
     for file in files:
@@ -548,7 +548,7 @@ class LagentAgent:
 
         self.tools = tools
         # all_tools=True: the agent can call every tool of the tool server / tool_meta at every step, whatever the
-        # sample's own `tools` list says (that list is exactly the gold trajectory's toolset in Final_CVPR_clean)
+        # sample's own `tools` list says (that list is exactly the gold trajectory's toolset in surgent)
         self.all_tools = all_tools
         # use_frames=False: image resources (a clip's frame folder) are neither listed nor attached; the agent gets the
         # video / clip path only and picks its own frames with tools (images that tools return are still shown)

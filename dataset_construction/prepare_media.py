@@ -9,7 +9,7 @@ The release ships JSON only. This script recreates the media folder next to data
   frames_48/<name>/frame_KK_tTTTTT.T.jpg   48 frames per video at the time in the file name (generated questions)
 
 Usage:
-  python prepare_media.py --data SURGENT_data --videos /path/to/source_videos --out <opencompass>/data/Final_CVPR_clean/all
+  python prepare_media.py --data SURGENT_data --videos /path/to/source_videos --out <opencompass>/data/surgent
 
 --videos is searched recursively by file name, so keep the three datasets in any layout under it:
   Cataract-1K (case_2xxx / case_4xxx / case_5xxx), Cataract-101 (case_XXX), Cataract-LMM (RV_*, SK_*, PH_*).

@@ -1,12 +1,12 @@
 """Question-by-question comparison of two runs of one model on the 200-question subset, by question type.
 
-  python tools/final_cvpr/paired_compare.py --model gpt-6-astra                      # end-to-end agent vs video-only baseline
-  python tools/final_cvpr/paired_compare.py --model claude-opus-5.5 --b baseline_blind
+  python tools/surgent/paired_compare.py --model gpt-6-astra                      # end-to-end agent vs video-only baseline
+  python tools/surgent/paired_compare.py --model claude-opus-5.5 --b baseline_blind
 
-Reads the end-to-end run (outputs/final_run/<model>/end200 or /end) and the baseline answers (<model>/baseline_<video|blind>.jsonl), scores the
-final answer of every question with the same scorer as the benchmark (GTABenchEvaluator.answer_score), and prints, per question type and
+Reads the end-to-end run (outputs/surgent_runs/<model>/end200 or /end) and the baseline answers (<model>/baseline_<video|blind>.jsonl), scores the
+final answer of every question with the same scorer as the benchmark (SurgentEvaluator.answer_score), and prints, per question type and
 per timeline kind: both right / only the agent right / only the baseline right / both wrong.  Scores are cached in
-outputs/final_run/<model>/paired_scores.json so a rerun is instant.
+outputs/surgent_runs/<model>/paired_scores.json so a rerun is instant.
 """
 import argparse
 import collections
@@ -17,7 +17,7 @@ import re
 import sys
 
 sys.path.insert(0, '.')
-ROOT = 'outputs/final_run'
+ROOT = 'outputs/surgent_runs'
 
 
 def first_user(it):
@@ -44,16 +44,16 @@ def main():
     ap.add_argument('--model', required=True)
     ap.add_argument('--b', default='baseline_video', help='the baseline answers file (without .jsonl) in the model folder')
     args = ap.parse_args()
-    from opencompass.datasets.gta_bench import GTABenchEvaluator
-    d = json.load(open('data/Final_CVPR_clean/all/dataset_subset200.json'))
+    from opencompass.datasets.surgent_bench import SurgentEvaluator
+    d = json.load(open('data/surgent/dataset_subset200.json'))
     keys = list(d)
     runs = sorted(glob.glob(f'{ROOT}/{args.model}/end200/*/') or glob.glob(f'{ROOT}/{args.model}/end/*/'), key=os.path.getmtime)
     recs = []
-    for f in sorted(glob.glob(runs[-1] + 'predictions/*/final_subset200_end_*.json'), key=lambda p: int(re.search(r'_(\d+)\.json$', p).group(1))):
+    for f in sorted(glob.glob(runs[-1] + 'predictions/*/surgent_subset200_end_*.json'), key=lambda p: int(re.search(r'_(\d+)\.json$', p).group(1))):
         x = json.load(open(f))
         recs += [x[k] for k in sorted(x, key=int)]
     assert len(recs) == 200, len(recs)
-    ev = GTABenchEvaluator(mode='every', subjective='nli')
+    ev = SurgentEvaluator(mode='every', subjective='nli')
     cache_f = f'{ROOT}/{args.model}/paired_scores.json'
     cache = json.load(open(cache_f)) if os.path.exists(cache_f) else {}
 

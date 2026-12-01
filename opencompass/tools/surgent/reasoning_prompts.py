@@ -1,4 +1,4 @@
-"""Judge prompts for the Surgical Reasoning mode (tools/final_cvpr/judge_reasoning.py).
+"""Judge prompts for the Surgical Reasoning mode (tools/surgent/judge_reasoning.py).
 
 One prompt per metric. The judge follows the procedure in the prompt (find the items, label them, count, apply the formula) and returns the score itself, a number in [0, 1] or null where nothing can be graded, with an explanation that shows its working (Agent-X style). judge_reasoning.py only checks the reply format, retries, caches and averages. The formulas the judge is told to apply:
 

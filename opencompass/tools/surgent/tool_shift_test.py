@@ -1,8 +1,8 @@
 """Standalone tool reliability with shifted windows (Table: standalone tool reliability; run from opencompass/).
 
-  python tools/final_cvpr/tool_shift_test.py --prep             # writes outputs/final_run/_toolshift/jobs.jsonl
-  (agentlego env)  python ../agentlego/run_tool_jobs.py outputs/final_run/_toolshift/jobs.jsonl outputs/final_run/_toolshift/outputs.jsonl
-  python tools/final_cvpr/tool_shift_test.py --score            # writes outputs/final_run/_toolshift/RESULTS.txt
+  python tools/surgent/tool_shift_test.py --prep             # writes outputs/surgent_runs/_toolshift/jobs.jsonl
+  (agentlego env)  python ../agentlego/run_tool_jobs.py outputs/surgent_runs/_toolshift/jobs.jsonl outputs/surgent_runs/_toolshift/outputs.jsonl
+  python tools/surgent/tool_shift_test.py --score            # writes outputs/surgent_runs/_toolshift/RESULTS.txt
 
 Windows: the verified windows, i.e. the (start_time, end_time) of the tool calls in the clinician-reviewed reference
 trajectories, on Cataract-1K videos with step annotations. Each call is run as is (shift 0) and with the window moved by
@@ -20,12 +20,12 @@ import re
 import sys
 from pathlib import Path
 
-D = Path('outputs/final_run/_toolshift')
+D = Path('outputs/surgent_runs/_toolshift')
 SHIFTS = [0, -5, 5, -10, 10]
 N_PER_TOOL = {'PhaseRecognition': 100, 'TemporalGrounding': 100, 'EventDetection': 100}
 
 # reuse the ground truth and the helpers of tool_reliability.py (everything before its report)
-_src = open('tools/final_cvpr/tool_reliability.py').read()
+_src = open('tools/surgent/tool_reliability.py').read()
 exec(compile(_src[:_src.index("BAR = '='")], 'tool_reliability.py', 'exec'))
 
 
@@ -107,7 +107,7 @@ def score():
             pred = {t for x, y in spans for t in range(int(x), int(y) + 1) if w[0] <= t <= w[1]}
             acc[k][0] += len(pred & g) / len(g)
             acc[k][1] += 1
-    lines = ['Standalone tool reliability, verified windows shifted (tools/final_cvpr/tool_shift_test.py)', '',
+    lines = ['Standalone tool reliability, verified windows shifted (tools/surgent/tool_shift_test.py)', '',
              f"{'tool':20}{'metric':28}{'shift 0':>10}{'+-5 s':>10}{'+-10 s':>10}   n (0 / 5 / 10)"]
     metric = {'PhaseRecognition': 'frame accuracy (seconds)', 'TemporalGrounding': 'R@1, IoU >= 0.5', 'EventDetection': 'recall in window'}
     for tool in N_PER_TOOL:

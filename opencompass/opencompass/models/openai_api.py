@@ -439,8 +439,8 @@ class OpenAI(BaseAPIModel):
                 self.spend.add(response.get('usage'))
             if use_responses:
                 text = _responses_text(response)
-                if os.environ.get('FINAL_LOG_REPLIES'):   # debug: every raw reply (or its error) appended to this file
-                    with open(os.environ['FINAL_LOG_REPLIES'], 'a') as _f:
+                if os.environ.get('SURGENT_LOG_REPLIES'):   # debug: every raw reply (or its error) appended to this file
+                    with open(os.environ['SURGENT_LOG_REPLIES'], 'a') as _f:
                         _f.write(json.dumps(dict(t=time.time(), text=text, resp=None if text is not None else str(response)[:600]),
                                             ensure_ascii=False) + '\n')
                 if text is not None:
@@ -451,10 +451,10 @@ class OpenAI(BaseAPIModel):
                     time.sleep(30)
                     continue
                 max_num_retries += 1
-                # FINAL_SOFT_FAIL=1: the model backend itself keeps failing on this request ("Failed to parse model output"):
+                # SURGENT_SOFT_FAIL=1: the model backend itself keeps failing on this request ("Failed to parse model output"):
                 # after the retries are used up the reply counts as empty (a format failure for this step) instead of
                 # crashing the whole shard.
-                if (os.environ.get('FINAL_SOFT_FAIL') and 'Failed to parse model output' in str(response)
+                if (os.environ.get('SURGENT_SOFT_FAIL') and 'Failed to parse model output' in str(response)
                         and max_num_retries >= self.retry):
                     self.logger.error('Backend failed on this request after all retries: reply counted as empty')
                     return ''

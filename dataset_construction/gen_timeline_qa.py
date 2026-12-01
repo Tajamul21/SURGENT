@@ -21,7 +21,7 @@ Run (any Python 3, stdlib only, from this folder):
     python gen_timeline_qa.py reword --limit 10     # smoke test of the GPT rewording; resumable
     python gen_timeline_qa.py reword                # all 800
     python gen_timeline_qa.py stats
-    python gen_timeline_qa.py export                # dataset.json (GTA format), questions_readable.json, questions.csv
+    python gen_timeline_qa.py export                # dataset.json (SURGENT format), questions_readable.json, questions.csv
     python gen_timeline_qa.py baseline              # question-only baseline (GPT without the video)
 """
 import argparse

@@ -1,6 +1,6 @@
 """Qualitative examples for the supplementary.
 
-  python tools/final_cvpr/make_supp_examples.py --out ../supp_examples
+  python tools/surgent/make_supp_examples.py --out ../supp_examples
 
 For each example question (one per question set, from the 200-question subset): 8 of the 32 frames the agents saw
 (same sampling: the middle of each of n equal parts), the key frames of the reference trajectory, the question, the
@@ -19,11 +19,11 @@ from pathlib import Path
 
 import cv2
 
-sys.path.insert(0, 'tools/final_cvpr')
+sys.path.insert(0, 'tools/surgent')
 import judge_reasoning as JR  # noqa: E402
 
-ROOT = Path('outputs/final_run')
-DATA = 'data/Final_CVPR_clean/all'
+ROOT = Path('outputs/surgent_runs')
+DATA = 'data/surgent'
 AGENTS = [  # folder, display name, run, prediction file name, judge scores
     ('claude-opus-5.5', 'Claude-Opus-5.5', 'claude-opus-5.5/end/claude-opus-5.5-final_all_20261112_000837', 'final_subset200_end',
      'claude-opus-5.5/reasoning_direct_subset200/claude-opus-5.5-final/scores.csv'),
@@ -44,7 +44,7 @@ SET_NAME = {'rhexis': 'Capsulorhexis clip', 'phase_comment': 'Surgeon comment (f
 
 def clean(s, root):
     s = s.replace(root.rstrip('/') + '/', '')
-    s = re.sub(r'/home/[^\s"\\]*?/Final_CVPR_clean/all/', '', s)
+    s = re.sub(r'/home/[^\s"\\]*?/surgent/', '', s)
     return re.sub(r'/home/[^\s"\\,)\]]*/([^/\s"\\,)\]]+)', r'\1', s)
 
 

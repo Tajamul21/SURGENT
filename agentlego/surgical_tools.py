@@ -1,6 +1,6 @@
-"""Cataract-surgery video tools for catagent_cvpr.
+"""Cataract-surgery video tools for surgent.
 
-Load after benchmark.py so the tools here replace GTA's versions of the same
+Load after benchmark.py so the tools here replace the general versions of the same
 name (VideoClip, ImageDescription, RegionAttributeDescription,
 VideoDescription, CountGivenObject):
 
@@ -15,7 +15,7 @@ Nothing is trained; every model is used zero-shot.
     URL ending in /responses uses the OpenAI Responses API.
   * Detection: Grounding DINO (TOOL_GDINO_MODEL). Masks: SAM (TOOL_SAM_MODEL).
     Optical flow: torchvision RAFT.
-Videos are passed as file paths (str); images as ImageIO, like GTA's tools.
+Videos are passed as file paths (str); images as ImageIO, like the general tools.
 """
 import base64
 import hashlib
@@ -59,8 +59,8 @@ CATARACT_INSTRUMENTS = [
 
 LIMBUS_MM = 11.7  # average adult horizontal corneal diameter (white-to-white)
 
-OUTPUT_DIR = os.getenv('CATAGENT_TOOL_OUTPUT_DIR',
-                       os.path.join(tempfile.gettempdir(), 'catagent_tools'))
+OUTPUT_DIR = os.getenv('SURGENT_TOOL_OUTPUT_DIR',
+                       os.path.join(tempfile.gettempdir(), 'surgent_tools'))
 
 _MODELS = {}  # shared model cache: (kind, name, device) -> objects
 
@@ -542,7 +542,7 @@ def _fmt_box(box) -> str:
 class VideoClip(BaseTool):
     """Cut a clip from a video and return the clip's file path.
 
-    Replaces GTA's VideoClip, which returns the clip as a video object that
+    Replaces the general VideoClip, which returns the clip as a video object that
     reaches the agent as raw base64 text.
     """
     default_desc = ('Cuts the part of a video between start_time and end_time '
@@ -1063,7 +1063,7 @@ class _PubMed:
       LITSEARCH_MINDATE/MAXDATE     publication-date window (YYYY or YYYY/MM/DD), fixed so reruns find the same
                                     papers; default up to 2026/06/30
       LITSEARCH_EXCLUDE_PMIDS       file with PMIDs to leave out (e.g. papers benchmark questions were written from)
-      LITSEARCH_CACHE               cache directory (default ~/.cache/catagent_pubmed); every request is cached
+      LITSEARCH_CACHE               cache directory (default ~/.cache/surgent_pubmed); every request is cached
     """
     BASE = 'https://eutils.ncbi.nlm.nih.gov/entrez/eutils/'
     _lock = threading.Lock()
@@ -1079,11 +1079,11 @@ class _PubMed:
         self.maxdate = os.getenv('LITSEARCH_MAXDATE', '2026/06/30')
         exclude = os.getenv('LITSEARCH_EXCLUDE_PMIDS')
         self.exclude = set(open(exclude).read().split()) if exclude else set()
-        self.cache_dir = os.path.expanduser(os.getenv('LITSEARCH_CACHE', '~/.cache/catagent_pubmed'))
+        self.cache_dir = os.path.expanduser(os.getenv('LITSEARCH_CACHE', '~/.cache/surgent_pubmed'))
 
     def _get(self, endpoint, params):
         import requests
-        params = dict(params, tool='catagent', **({'email': self.email} if self.email else {}))
+        params = dict(params, tool='surgent', **({'email': self.email} if self.email else {}))
         cache_key = hashlib.sha1(json.dumps([endpoint, sorted(params.items())]).encode()).hexdigest()
         path = os.path.join(self.cache_dir, cache_key + '.txt')
         if os.path.exists(path):

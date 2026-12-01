@@ -1,10 +1,10 @@
 """Per-question scores for every official final run (read-only on the runs; run from opencompass/).
 
-  CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=3 python tools/final_cvpr/per_question_scores.py
+  CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=3 python tools/surgent/per_question_scores.py
 
 The runs only store totals. This re-scores each answer with the evaluator's own answer_score()
-(regex / NLI / phase rules, exactly as GTABenchEvaluator.score does) and writes one row per
-(model, mode, question) to outputs/final_run/_analysis/per_question.jsonl, plus a check table
+(regex / NLI / phase rules, exactly as SurgentEvaluator.score does) and writes one row per
+(model, mode, question) to outputs/surgent_runs/_analysis/per_question.jsonl, plus a check table
 comparing the re-computed totals with the summary csv of each run.
 
 End-to-end rows also keep the trajectory in a compact form (each tool call: name, arguments, whether it failed,
@@ -15,13 +15,13 @@ import os
 import sys
 from pathlib import Path
 
-sys.path.insert(0, 'tools/final_cvpr')
+sys.path.insert(0, 'tools/surgent')
 sys.path.insert(0, '.')
 import make_report as MR  # noqa: E402  (run_dirs, load_preds, summary_of, msgs)
-from opencompass.datasets.gta_bench import GTABenchEvaluator  # noqa: E402
+from opencompass.datasets.surgent_bench import SurgentEvaluator  # noqa: E402
 
-OUT = Path('outputs/final_run/_analysis')
-DATA = Path('data/Final_CVPR_clean/all')
+OUT = Path('outputs/surgent_runs/_analysis')
+DATA = Path('data/surgent')
 
 
 def official_runs():
@@ -79,7 +79,7 @@ def compact_traj(ms):
 
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
-    ev = GTABenchEvaluator(mode='every', subjective='nli')
+    ev = SurgentEvaluator(mode='every', subjective='nli')
     rows, checks = [], []
     only = [m for m in os.environ.get('ONLY_MODELS', '').split(',') if m]
     for (model, mode), (run, n, summ) in sorted(official_runs().items()):

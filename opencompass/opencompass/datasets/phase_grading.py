@@ -1,4 +1,4 @@
-"""Answer grading for the phase_timeline and phase_comment questions of Final_CVPR_clean (no LLM judge).
+"""Answer grading for the phase_timeline and phase_comment questions of surgent (no LLM judge).
 
 Ported unchanged from the scripts that built the questions (data_old/phase_timeline_qa/gen_timeline_qa.py `grade`,
 data_old/phase_comment_qa/gen_comment_qa.py `norm_step` / `answer_ok`), so a question is graded by the rule it was built with:

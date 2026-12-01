@@ -10,8 +10,8 @@ import re
 import statistics
 from pathlib import Path
 
-ROOT = Path('outputs/final_run')
-DATA = Path('data/Final_CVPR_clean/all')
+ROOT = Path('outputs/surgent_runs')
+DATA = Path('data/surgent')
 PRICES = {'gpt-6-astra': (10, 50), 'claude-opus-5.5': (4, 20), 'gemini-3.1-pro': (2, 12)}   # USD per MTok in / out
 
 

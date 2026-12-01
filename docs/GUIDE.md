@@ -24,25 +24,25 @@ The benchmark data (JSON annotations and videos) will be released on Hugging Fac
 
 ## 1. What is in this folder
 
-The code is an overlay on the GTA benchmark repository (OpenCompass + AgentLego). Its folders mirror GTA's layout, so it copies straight over a GTA checkout.
+The code is an overlay on OpenCompass 0.2.5 and AgentLego 0.2.0: its folders mirror theirs, so it copies straight over source checkouts of both.
 
 ```
 SURGENT_code/
 ├── opencompass/
 │   ├── configs/
-│   │   ├── eval_final_cvpr.py              run config: every agent model, both modes, frames, API settings
-│   │   └── datasets/final_cvpr_all.py      dataset + evaluator settings (tool categories, relaxed argument match)
-│   │       datasets/final_cvpr_rhexis.py   the same for the capsulorhexis set alone
+│   │   ├── eval_surgent.py              run config: every agent model, both modes, frames, API settings
+│   │   └── datasets/surgent_all.py      dataset + evaluator settings (tool categories, relaxed argument match)
+│   │       datasets/surgent_clips.py   the same for the capsulorhexis set alone
 │   ├── opencompass/datasets/
-│   │   ├── gta_bench.py                    loader, answer scorer (regex / NLI), relaxed argument matcher, metrics
+│   │   ├── surgent_bench.py                    loader, answer scorer (regex / NLI), relaxed argument matcher, metrics
 │   │   └── phase_grading.py                grading rules of the timeline and surgeon-comment questions
 │   ├── opencompass/models/
 │   │   ├── lagent.py                       ReAct agent wrapper: all 20 tools, video input, tool-error handling
 │   │   └── openai_api.py                   OpenAI-compatible / Responses-API client: video as N frames, spend limit
-│   └── tools/final_cvpr/                   evaluation and analysis scripts (Section 5)
+│   └── tools/surgent/                   evaluation and analysis scripts (Section 5)
 ├── agentlego/
 │   ├── surgical_tools.py                   the 20 surgical tools
-│   ├── benchmark.py                        GTA's general tools (OCR, Calculator, DrawBox, search, ...)
+│   ├── benchmark.py                        general tools (OCR, Calculator, DrawBox, search, ...)
 │   ├── surgical_toollist.txt               the tool list the server loads
 │   └── start_surgical_tools.sh             starts the tool server
 ├── dataset_construction/
@@ -60,17 +60,18 @@ SURGENT_code/
 ### 2.1 Code
 
 ```bash
-git clone https://github.com/open-compass/GTA.git && cd GTA        # OpenCompass + AgentLego, as used by GTA
-cp -r /path/to/SURGENT_code/opencompass/. opencompass/
-cp -r /path/to/SURGENT_code/agentlego/.   agentlego/
+git clone -b 0.2.5 https://github.com/open-compass/opencompass.git
+git clone -b v0.2.0 https://github.com/InternLM/agentlego.git
+cp -r SURGENT/opencompass/. opencompass/
+cp -r SURGENT/agentlego/.   agentlego/
 ```
 
 The work runs in three Python environments:
 
 | Environment | Used for | Main packages |
 |---|---|---|
-| eval | OpenCompass runs, scoring, judge, analyses | GTA's OpenCompass, `lagent`, `sentence-transformers`, `transformers` (NLI scorer `MoritzLaurer/DeBERTa-v3-large-mnli-fever-anli-ling-wanli`), `opencv-python`, `requests`, `scipy`, `scikit-learn`, `matplotlib` |
-| tools | the tool server | GTA's `agentlego`, `torch`, `torchvision` (RAFT), `transformers` (`IDEA-Research/grounding-dino-base`, `facebook/sam-vit-huge`), `easyocr`, `opencv-python` |
+| eval | OpenCompass runs, scoring, judge, analyses | OpenCompass 0.2.5, `lagent`, `sentence-transformers`, `transformers` (NLI scorer `MoritzLaurer/DeBERTa-v3-large-mnli-fever-anli-ling-wanli`), `opencv-python`, `requests`, `scipy`, `scikit-learn`, `matplotlib` |
+| tools | the tool server | `agentlego` 0.2.0, `torch`, `torchvision` (RAFT), `transformers` (`IDEA-Research/grounding-dino-base`, `facebook/sam-vit-huge`), `easyocr`, `opencv-python` |
 | serving | agent models and the tool VLM | `vllm` (open agent models), `lmdeploy` (tool VLM Qwen3-VL-32B) |
 
 `ffmpeg` is needed for `prepare_media.py`.
@@ -78,10 +79,10 @@ The work runs in three Python environments:
 ### 2.2 Data
 
 ```bash
-mkdir -p opencompass/data/Final_CVPR_clean/all
-cp /path/to/SURGENT_data/*.json opencompass/data/Final_CVPR_clean/all/
+mkdir -p opencompass/data/surgent
+cp /path/to/SURGENT_data/*.json opencompass/data/surgent/
 python /path/to/SURGENT_code/dataset_construction/prepare_media.py \
-       --data /path/to/SURGENT_data --videos /path/to/source_videos --out opencompass/data/Final_CVPR_clean/all
+       --data /path/to/SURGENT_data --videos /path/to/source_videos --out opencompass/data/surgent
 ```
 
 `--videos` points at local copies of the three public datasets the videos come from: Cataract-1K, Cataract-101 and Cataract-LMM. The script then rebuilds the media the JSON refers to:
@@ -109,57 +110,57 @@ The API models (GPT-6 Astra, Claude Opus 5.5, Gemini 3.1 Pro), the reasoning jud
 lmdeploy serve api_server $MODEL_DIR/qwen3-vl-32b-instruct --server-port 12585 --model-name qwen3-vl-32b-instruct --tp 2
 cd agentlego && TOOL_VLM_BASE=http://localhost:12585/v1 ./start_surgical_tools.sh qwen 16200
 vllm serve $MODEL_DIR/qwen3.8-27b --port 12603 --served-model-name qwen3.8-27b \
-     --allowed-local-media-path $PWD/opencompass/data/Final_CVPR_clean --max-model-len 131072
+     --allowed-local-media-path $PWD/opencompass/data/surgent --max-model-len 131072
 ```
 
-The agent ports and model names are listed in `AGENT_LLMS` in `configs/eval_final_cvpr.py`.
+The agent ports and model names are listed in `AGENT_LLMS` in `configs/eval_surgent.py`.
 
 **The evaluation modes** (run from `opencompass/`):
 
 ```bash
 # process-level: the gold history is given, the next step is predicted; no tool server is needed
-FINAL_MODE=step FINAL_AGENTS=qwen3.8-27b FINAL_VIDEO=1 FINAL_FRAMES=0 \
-  python run.py configs/eval_final_cvpr.py -w outputs/final_run/qwen3.8-27b/step
+SURGENT_MODE=step SURGENT_AGENTS=qwen3.8-27b SURGENT_VIDEO=1 SURGENT_FRAMES=0 \
+  python run.py configs/eval_surgent.py -w outputs/surgent_runs/qwen3.8-27b/step
 
 # end-to-end: the agent calls any of the 20 tools, executed by the tool server
-FINAL_MODE=end FINAL_AGENTS=qwen3.8-27b FINAL_VIDEO=1 FINAL_FRAMES=0 \
-  python run.py configs/eval_final_cvpr.py -w outputs/final_run/qwen3.8-27b/end
+SURGENT_MODE=end SURGENT_AGENTS=qwen3.8-27b SURGENT_VIDEO=1 SURGENT_FRAMES=0 \
+  python run.py configs/eval_surgent.py -w outputs/surgent_runs/qwen3.8-27b/end
 
 # API models run on the fixed 200-question subset
-FINAL_SET=subset200 FINAL_MODE=end FINAL_AGENTS=claude-opus-5.5 FINAL_VIDEO=1 FINAL_FRAMES=0 \
-  python run.py configs/eval_final_cvpr.py -w outputs/final_run/claude-opus-5.5/end
+SURGENT_SET=subset200 SURGENT_MODE=end SURGENT_AGENTS=claude-opus-5.5 SURGENT_VIDEO=1 SURGENT_FRAMES=0 \
+  python run.py configs/eval_surgent.py -w outputs/surgent_runs/claude-opus-5.5/end
 
 # re-score a finished run without new inference
-FINAL_MODE=end FINAL_AGENTS=qwen3.8-27b python run.py configs/eval_final_cvpr.py -m eval -r <run folder>
+SURGENT_MODE=end SURGENT_AGENTS=qwen3.8-27b python run.py configs/eval_surgent.py -m eval -r <run folder>
 ```
 
 | Switch | Values |
 |---|---|
-| `FINAL_MODE` | `step` or `end` |
-| `FINAL_SET` | `all` (1,905 questions, default) or `subset200` |
-| `FINAL_AGENTS` | one or more keys of `AGENT_LLMS`, comma-separated |
-| `FINAL_VIDEO=1 FINAL_FRAMES=0` | send the video. Models with `video_frames=32` in `AGENT_LLMS` get 32 evenly spaced frames (the middle of each of 32 equal parts, max side 768 px) with a line giving their times. The others get the file and the server samples it. |
-| `FINAL_TOOL_SERVER` | tool server URL (default `http://localhost:16200`) |
-| `FINAL_MAX_SEQ` | client-side context limit (default 32768) |
-| `FINAL_SMOKE=1` | first 4 questions only |
-| `FINAL_BUDGET`, `FINAL_SPEND_LOG` | spend cap (USD) and spend log for API models |
+| `SURGENT_MODE` | `step` or `end` |
+| `SURGENT_SET` | `all` (1,905 questions, default) or `subset200` |
+| `SURGENT_AGENTS` | one or more keys of `AGENT_LLMS`, comma-separated |
+| `SURGENT_VIDEO=1 SURGENT_FRAMES=0` | send the video. Models with `video_frames=32` in `AGENT_LLMS` get 32 evenly spaced frames (the middle of each of 32 equal parts, max side 768 px) with a line giving their times. The others get the file and the server samples it. |
+| `SURGENT_TOOL_SERVER` | tool server URL (default `http://localhost:16200`) |
+| `SURGENT_MAX_SEQ` | client-side context limit (default 32768) |
+| `SURGENT_SMOKE=1` | first 4 questions only |
+| `SURGENT_BUDGET`, `SURGENT_SPEND_LOG` | spend cap (USD) and spend log for API models |
 
-**The agent** is GTA's unchanged ReAct agent (lagent; GTA's protocol and prompt; at most 10 turns). Only three things differ:
+**The agent** is a standard Lagent ReAct agent (its default protocol and prompt; at most 10 turns), with three changes:
 1. The agent sees the video.
 2. Tool results go as user turns.
 3. Only `<think>` blocks are stripped from replies.
 
-Each setting is explained at the top of `configs/eval_final_cvpr.py`.
+Each setting is explained at the top of `configs/eval_surgent.py`.
 
 ## 4. Scoring
 
-All scoring is in `opencompass/datasets/gta_bench.py`.
+All scoring is in `opencompass/datasets/surgent_bench.py`.
 
 **Final answers** are scored according to the form of the gold answer:
 
 | Question | Gold answer | Rule |
 |---|---|---|
-| Objective (yes/no, one term) | `{whitelist, blacklist}` | GTA's regex |
+| Objective (yes/no, one term) | `{whitelist, blacklist}` | keyword-whitelist regex |
 | Open | list of reference answers | NLI entailment with any reference |
 | Timeline | `{kind, answer, tolerance}` | step name, number within tolerance, time window, count or choice (`phase_grading.py`) |
 | Surgeon comment | `{comment, canonical, rules}` | the answer must match every regex rule |
@@ -173,7 +174,7 @@ All scoring is in `opencompass/datasets/gta_bench.py`.
 
 **End-to-end mode** reports tool-selection F1 for five tool categories: temporal, perception, spatial, measurement and knowledge.
 
-## 5. Evaluation and analysis scripts (`opencompass/tools/final_cvpr/`)
+## 5. Evaluation and analysis scripts (`opencompass/tools/surgent/`)
 
 | Paper item | Script |
 |---|---|
@@ -199,19 +200,19 @@ Examples:
 
 ```bash
 # reasoning judge on an end-to-end run (direct mode: one score per metric; cached, resumable)
-python tools/final_cvpr/judge_reasoning.py --run outputs/final_run/qwen3.8-27b/end/<run> --workers 4
+python tools/surgent/judge_reasoning.py --run outputs/surgent_runs/qwen3.8-27b/end/<run> --workers 4
 
 # zero-tool baselines
-python tools/final_cvpr/run_baseline.py --mode blind --model qwen3.8-27b --base-url http://localhost:12603/v1 \
-       --out outputs/final_run/qwen3.8-27b/baseline_blind.jsonl
-python tools/final_cvpr/run_baseline.py --mode video --model qwen3.8-27b --base-url http://localhost:12603/v1 \
-       --out outputs/final_run/qwen3.8-27b/baseline_video.jsonl --frames 32
-python tools/final_cvpr/run_baseline.py --api responses --mode video --model openai/gpt-6-astra --set subset200 \
-       --price-in 10 --price-out 50 --budget 40 --out outputs/final_run/gpt-6-astra/baseline_video.jsonl
+python tools/surgent/run_baseline.py --mode blind --model qwen3.8-27b --base-url http://localhost:12603/v1 \
+       --out outputs/surgent_runs/qwen3.8-27b/baseline_blind.jsonl
+python tools/surgent/run_baseline.py --mode video --model qwen3.8-27b --base-url http://localhost:12603/v1 \
+       --out outputs/surgent_runs/qwen3.8-27b/baseline_video.jsonl --frames 32
+python tools/surgent/run_baseline.py --api responses --mode video --model openai/gpt-6-astra --set subset200 \
+       --price-in 10 --price-out 50 --budget 40 --out outputs/surgent_runs/gpt-6-astra/baseline_video.jsonl
 
 # tables
-python tools/final_cvpr/collect_results.py
-python tools/final_cvpr/per_question_scores.py && python tools/final_cvpr/analyses_existing.py
+python tools/surgent/collect_results.py
+python tools/surgent/per_question_scores.py && python tools/surgent/analyses_existing.py
 ```
 
 ## 6. The surgical tools (`agentlego/surgical_tools.py`)
@@ -245,6 +246,6 @@ Every model is used zero-shot; nothing is trained. The tool VLM is Qwen3-VL-32B 
 
 ## 8. Notes
 
-- **Determinism.** Open models are served with vLLM; the agent's sampling settings are in `configs/eval_final_cvpr.py` and the baselines use temperature 0. API endpoints may not accept a temperature, so API runs can differ slightly from run to run.
+- **Determinism.** Open models are served with vLLM; the agent's sampling settings are in `configs/eval_surgent.py` and the baselines use temperature 0. API endpoints may not accept a temperature, so API runs can differ slightly from run to run.
 - **Cost guard.** API runs have a spend log and a budget cap (`spend_limit` in the config, `--budget` in the scripts).
-- **Code licenses.** The code inherits the licenses of OpenCompass, AgentLego and GTA for the files it modifies.
+- **Code licenses.** Apache 2.0; files derived from OpenCompass and AgentLego keep their Apache 2.0 terms.

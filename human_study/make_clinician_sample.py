@@ -1,6 +1,6 @@
 """Pick N judged trajectories for a clinician rating study and write a shareable folder.
 
-  python tools/final_cvpr/make_clinician_sample.py --n 20 --seed 2026 \
+  python tools/surgent/make_clinician_sample.py --n 20 --seed 2026 \
          --out ../clinician_judge_20 --key ../clinician_judge_20_KEY_DO_NOT_SHARE.csv
 
 Pool: the end-to-end trajectories of GPT-6 Astra, MedGemma-27B and Qwen3.8-27B on the 200-question subset, as scored by the
@@ -18,10 +18,10 @@ import re
 import sys
 from pathlib import Path
 
-sys.path.insert(0, 'tools/final_cvpr')
+sys.path.insert(0, 'tools/surgent')
 import judge_reasoning as JR  # noqa: E402
 
-ROOT = Path('outputs/final_run')
+ROOT = Path('outputs/surgent_runs')
 MODELS = {   # model folder -> (run folder with predictions, judge folder)
     # (run, judge folder, prediction file name): full runs are filtered to the 200-question subset by key
     'gpt-6-astra': ('gpt-6-astra/end200/gpt-6-astra-final_subset200_merged', 'gpt-6-astra/reasoning_direct_subset200/gpt-6-astra-final', 'final_subset200_end'),
@@ -44,7 +44,7 @@ def main():
                     'shuffled so that answers to the same question are never next to each other')
     args = ap.parse_args()
     rng = random.Random(args.seed)
-    data_dir = 'data/Final_CVPR_clean/all'
+    data_dir = 'data/surgent'
     data_root = str(Path(data_dir).absolute())
     samples = JR.load_dataset(data_dir, 'dataset_subset200.json')
     sets = {k: v['set'] for k, v in json.loads(Path(data_dir, 'dataset.json').read_text()).items()}
@@ -134,7 +134,7 @@ def main():
                 + (f'Already scored by rule (the agent gave no final answer): {fixed}\n' if fixed else ''))
         body = head + '\n' + '\n\n'.join(parts) + '\n'
         # server paths (with an account name) inside failed-call messages: keep only the path inside the dataset
-        body = re.sub(r'/home/[^\s"\\]*?/Final_CVPR_clean/all/', '', body)
+        body = re.sub(r'/home/[^\s"\\]*?/surgent/', '', body)
         body = re.sub(r'/home/[^\s"\\,)\]]*/([^/\s"\\,)\]]+)', r'\1', body)   # other server paths: file name only
         (out / 'samples' / f'{sid}.txt').write_text(body)
         combined.append(body)

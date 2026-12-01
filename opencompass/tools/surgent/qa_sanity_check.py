@@ -5,9 +5,9 @@ judge whether the answer is true (it cannot), only whether the question is a sou
 together. Verdict per sample: "pass", or "review" with a reason.
 
 Usage (the key comes from $OPENAI_API_KEY and is never printed or stored):
-  python tools/final_cvpr/qa_sanity_check.py --dry-run                 # show the first prompts, call nothing
-  python tools/final_cvpr/qa_sanity_check.py --limit 20 --out outputs/qa_check_test
-  python tools/final_cvpr/qa_sanity_check.py --workers 8               # all samples, resumable
+  python tools/surgent/qa_sanity_check.py --dry-run                 # show the first prompts, call nothing
+  python tools/surgent/qa_sanity_check.py --limit 20 --out outputs/qa_check_test
+  python tools/surgent/qa_sanity_check.py --workers 8               # all samples, resumable
 Output (default outputs/qa_check/): <key>.json per sample (cached: a re-run only calls the judge for missing samples or
 changed prompts), results.jsonl, review.csv (only the review samples, with the reason), summary.md.
 """
@@ -26,7 +26,7 @@ from pathlib import Path
 import requests
 
 PROMPT_VERSION = 'qa-v2'
-DEFAULT_DATA = 'data/Final_CVPR_clean/all/dataset.json'
+DEFAULT_DATA = 'data/surgent/dataset.json'
 DEFAULT_URL = os.environ.get('SURGENT_API_URL', 'https://api.openai.com/v1/responses')
 DEFAULT_JUDGE = 'openai/gpt-6-astra'
 

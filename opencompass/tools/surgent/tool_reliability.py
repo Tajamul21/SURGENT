@@ -1,11 +1,11 @@
 """How accurate are the surgical tools on cataract video? (read-only; run from opencompass/)
 
-  python tools/final_cvpr/tool_reliability.py            -> outputs/final_run/TOOL_RELIABILITY.txt
+  python tools/surgent/tool_reliability.py            -> outputs/surgent_runs/TOOL_RELIABILITY.txt
 
 Ground truth = the clinician step annotations of the Cataract-1K videos (data_old/annotations/done/bundle*/case_XXXX.txt,
 1 s resolution; lines "time  CODE  note", CODE = 2-digit step + 0 start / 1 end / 2 event note).
 Tool outputs = every real tool call that returned an output, from
-  (a) the end-to-end runs of all models (outputs/final_run/<model>/end*/...), and
+  (a) the end-to-end runs of all models (outputs/surgent_runs/<model>/end*/...), and
   (b) the gold (verified) trajectories of the dataset, ONLY as a sanity check: their tool outputs were WRITTEN by GPT-6 Astra
       from the annotated timeline (data_old/phase_trajectories, rhexis_trajectories READMEs), not produced by the tools
       (except Calculator, KeyFrame, PubMedSearch, GoogleSearch). They show what a correct tool would return; every
@@ -28,13 +28,13 @@ import re
 import sys
 from pathlib import Path
 
-sys.path.insert(0, 'tools/final_cvpr')
+sys.path.insert(0, 'tools/surgent')
 sys.path.insert(0, '.')
 import make_report as MR  # noqa: E402
 
 ANN = Path('data_old/annotations/done')
-DATA = Path('data/Final_CVPR_clean/all')
-OUT = Path('outputs/final_run/TOOL_RELIABILITY.txt')
+DATA = Path('data/surgent')
+OUT = Path('outputs/surgent_runs/TOOL_RELIABILITY.txt')
 BAD = {'case_2370': 'annotation file is a copy of case_2361', 'case_2901': 'annotation stops after cortical removal',
        'case_2645': 'no OVD removal / closure annotated', 'case_2677': 'no OVD removal / closure annotated',
        'case_2964': 'no closure annotated'}
@@ -196,7 +196,7 @@ for src, c in ALL:
 # ================================================================================================ report
 BAR = '=' * 112
 P(BAR)
-P('TOOL RELIABILITY ON CATARACT VIDEO                                      tools/final_cvpr/tool_reliability.py')
+P('TOOL RELIABILITY ON CATARACT VIDEO                                      tools/surgent/tool_reliability.py')
 P(BAR)
 P(__doc__.split('\n', 3)[3].strip())
 P(f'\nAnnotated videos: {len(GT)}; excluded for annotation defects: ' + ', '.join(f'{k} ({v})' for k, v in BAD.items()))

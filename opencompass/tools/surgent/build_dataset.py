@@ -1,10 +1,10 @@
-"""Pack the final rhexis open-question samples into the dataset.json that GTABenchDataset reads.
+"""Pack the final rhexis open-question samples into the dataset.json that SurgentDataset reads.
 
-    python tools/final_cvpr/build_dataset.py                       # all of samples_open/ -> dataset.json
-    python tools/final_cvpr/build_dataset.py --keys 17,24 --out dataset_recheck.json
+    python tools/surgent/build_dataset.py                       # all of samples_open/ -> dataset.json
+    python tools/surgent/build_dataset.py --keys 17,24 --out dataset_recheck.json
 
 Samples are copied unchanged, in ascending key order. dataset.json must sit in the folder that holds clips/ and
-frames_1fps/ (GTA's loader resolves file paths and gold tool arguments against it). Predictions are by row, so
+frames_1fps/ (the loader resolves file paths and gold tool arguments against it). Predictions are by row, so
 <out>.keys.json records the original key of every row. Add later samples as a separate dataset file rather than
 rebuilding this one: opencompass skips shards whose prediction file already exists.
 """
@@ -13,7 +13,7 @@ import json
 import os
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[2] / 'data/Final_CVPR_clean/rhexis'
+ROOT = Path(__file__).resolve().parents[2] / 'data/surgent/rhexis'
 
 ap = argparse.ArgumentParser()
 ap.add_argument('--root', default=str(ROOT))

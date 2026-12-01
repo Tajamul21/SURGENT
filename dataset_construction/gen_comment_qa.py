@@ -21,7 +21,7 @@ Run (any Python 3, stdlib only, from this folder):
     python gen_comment_qa.py show 0
     python gen_comment_qa.py stats
     python gen_comment_qa.py generate                # all comments
-    python gen_comment_qa.py export                  # dataset.json (GTA format) + questions.csv
+    python gen_comment_qa.py export                  # dataset.json (SURGENT format) + questions.csv
 """
 import argparse
 import base64

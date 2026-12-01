@@ -1,10 +1,10 @@
-"""Pack the clinician-reviewed expansion batch into data/Final_CVPR_clean (three new dataset folders, `rhexis/` untouched).
+"""Pack the clinician-reviewed expansion batch into data/surgent (three new dataset folders, `rhexis/` untouched).
 
 Source: data_old/clinician_review_batch_003 (the folder the CAT-Agent review tool exported, README says "batch 004") and
 the clinician's review export of it. A trajectory is left out when he rated any thought "flag" / "wrong" / "incorrect" or
 wrote a comment on the sample; everything else is kept (a blank rating counts as not flagged).
 
-Output folders (same layout as data/Final_CVPR_clean/rhexis; GTABenchDataset needs integer keys, so a sample keeps the
+Output folders (same layout as data/surgent/rhexis; SurgentDataset needs integer keys, so a sample keeps the
 `orig_key` of key_map.csv as its key; the batch key is kept in trajectories_open.jsonl as "batch_key"):
   rhexis_regen/    the rhexis trajectories regenerated after the first review (their keys are disjoint from rhexis/)
   phase_comment/   questions written from surgeon comments, on full Cataract-1K videos
@@ -14,9 +14,9 @@ and the media its samples reference (clips/ frames_1fps/ or videos/ traj_frames/
 work on this mount) and the copy is resumable: a file already there with the same size is skipped.
 
 Usage (from opencompass/):
-  python tools/final_cvpr/pack_expansion.py --dry-run            # counts and bytes only, writes nothing
-  python tools/final_cvpr/pack_expansion.py --no-media           # JSON, README and toolmeta only
-  python tools/final_cvpr/pack_expansion.py --workers 8          # everything
+  python tools/surgent/pack_expansion.py --dry-run            # counts and bytes only, writes nothing
+  python tools/surgent/pack_expansion.py --no-media           # JSON, README and toolmeta only
+  python tools/surgent/pack_expansion.py --workers 8          # everything
 """
 import argparse
 import csv
@@ -30,8 +30,8 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
 BATCH = Path('data_old/clinician_review_batch_003')
-REVIEW = Path('data_old/catagent_traj_review_clinician_2026-11-06-21-34.json')
-OUT = Path('data/Final_CVPR_clean')
+REVIEW = Path('data_old/surgent_traj_review_clinician_2026-11-06-21-34.json')
+OUT = Path('data/surgent')
 TOOLMETA = OUT / 'rhexis' / 'toolmeta.json'
 FOLDER = {'rhexis': 'rhexis_regen', 'phase_comment': 'phase_comment', 'phase_timeline': 'phase_timeline'}
 BAD = {'flag', 'wrong', 'incorrect'}
@@ -39,15 +39,15 @@ BATCH_PREFIX = {'rhexis': 'rhexis', 'phase_comment': 'comment', 'phase_timeline'
 REF = re.compile(r'(?:clips|videos|frames_1fps|frames_48|traj_frames)/[A-Za-z0-9_./-]+')
 
 READMES = {
-    'rhexis': ('Rhexis open-question tool-use trajectories (GTA format) regenerated after the first clinician review '
+    'rhexis': ('Rhexis open-question tool-use trajectories (SURGENT format) regenerated after the first clinician review '
                '(the clinician, 2026-11-01) and re-checked by him on 2026-11-05/06. Keys are the original rhexis keys and do not '
                'overlap those of ../rhexis, so the two can be merged by adding these samples to rhexis/dataset.json.\n'
                'Same answer format as rhexis (list of references or whitelist/blacklist), so the existing evaluator scores it.'),
-    'phase_comment': ('Questions written from surgeon comments on full Cataract-1K videos, with tool-use trajectories (GTA format).\n'
+    'phase_comment': ('Questions written from surgeon comments on full Cataract-1K videos, with tool-use trajectories (SURGENT format).\n'
                 'The agent gets the full video only (no frame folder in "files"). gt_answer is {comment, canonical, rules}: '
                 'rules are regexes from tools/phase_comment_qa; the current evaluator does not score this format yet.'),
     'phase_timeline': ('Questions about when surgical steps happen and how long they take, on full Cataract-1K videos, with tool-use '
-                 'trajectories (GTA format). The agent gets the full video only (no frame folder in "files").\n'
+                 'trajectories (SURGENT format). The agent gets the full video only (no frame folder in "files").\n'
                  'gt_answer is {kind, answer, ...} with kind in step / interval / number / choice / count / time; the answers and '
                  'tolerances come from phase_timeline_qa/gen_timeline_qa.py (see its README); the current evaluator does not '
                  'score this format yet.'),
@@ -166,10 +166,10 @@ def main():
             f'2026-11-06). Left out of the {len(by_set[s]) + sum(k.startswith(BATCH_PREFIX[s] + "_") for k in excl)} reviewed: '
             f'{sorted(k for k in excl if k.startswith(BATCH_PREFIX[s] + "_")) or "none"} (rated flag/wrong).\n'
             f'Source: data_old/clinician_review_batch_003 (key_map.csv: batch key -> orig_key; the sample key here is orig_key).\n'
-            f'- samples_open/<key>.json, dataset.json, dataset.keys.json: GTA samples {{tools, files, dialogs, gt_answer}}\n'
+            f'- samples_open/<key>.json, dataset.json, dataset.keys.json: SURGENT samples {{tools, files, dialogs, gt_answer}}\n'
             f'- trajectories_open.jsonl: key, batch_key, vqid, status, concerns (generator notes), regenerated_after_review\n'
             f'- toolmeta.json: the 20 tools (copy of rhexis/toolmeta.json), for step-by-step mode\n'
-            f'{READMES[s]}\nPacked by tools/final_cvpr/pack_expansion.py.\n')
+            f'{READMES[s]}\nPacked by tools/surgent/pack_expansion.py.\n')
     if not args.dry_run:
         (OUT / 'excluded_after_review.json').write_text(json.dumps(excl, indent=1, ensure_ascii=False))
 

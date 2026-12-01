@@ -1,5 +1,5 @@
 # OpenCompass runs, scoring, the reasoning judge and the analyses (Python 3.10)
-# Install GTA's OpenCompass first: https://github.com/open-compass/GTA
+# Install OpenCompass 0.2.5 from source first: https://github.com/open-compass/opencompass
 lagent
 transformers
 sentence-transformers

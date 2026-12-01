@@ -1,12 +1,12 @@
 """Collect the scores of every finished final run into one table (run from opencompass/; read-only on the runs).
 
-For each outputs/final_run/<model>/{step,end}[200] it takes the newest run folder that has a summary csv and reads it.
+For each outputs/surgent_runs/<model>/{step,end}[200] it takes the newest run folder that has a summary csv and reads it.
   step: Inst, Tool, Arg, Summ (= answer_acc of the step run), tool calls and failed calls per question
   end:  Ans, F1 per category (T temporal, P perception, S spatial, M measurement, K knowledge), tool calls / failed calls per question
 Per-question = total / number of questions in the run (n_objective + n_subjective + n_timeline + n_comment).
 A run with fewer than 1,905 questions is marked n<1905 (the 200-question subset of the API models).
 
-  python tools/final_cvpr/collect_results.py [--out outputs/final_run/results_all.csv] [--latex outputs/final_run/results_all_rows.tex]
+  python tools/surgent/collect_results.py [--out outputs/surgent_runs/results_all.csv] [--latex outputs/surgent_runs/results_all_rows.tex]
 """
 import argparse
 import csv
@@ -36,9 +36,9 @@ def f(m, k, nd=2):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument('--root', default='outputs/final_run')
-    ap.add_argument('--out', default='outputs/final_run/results_all.csv')
-    ap.add_argument('--latex', default='outputs/final_run/results_all_rows.tex')
+    ap.add_argument('--root', default='outputs/surgent_runs')
+    ap.add_argument('--out', default='outputs/surgent_runs/results_all.csv')
+    ap.add_argument('--latex', default='outputs/surgent_runs/results_all_rows.tex')
     args = ap.parse_args()
 
     cols = ['model', 'step_n', 'Inst', 'Tool', 'Arg', 'Summ', 'step_calls_q', 'step_fail_q',
