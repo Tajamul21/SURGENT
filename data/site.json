@@ -5,17 +5,75 @@
   "subtitle": "A Benchmark for Tool-Using Agents on Cataract Surgical Videos",
   "full_title": "SURGENT: A Benchmark for Tool-Using Agents on Cataract Surgical Videos",
   "authors": [
-    {"name": "Tajamul Ashraf", "aff": [1], "url": null},
-    {"name": "Tomas A. Cort", "aff": [1], "url": null},
-    {"name": "Ibrahim Dehshini Ali", "aff": [1], "url": null},
-    {"name": "Shameema Sikder", "aff": [2], "url": null},
-    {"name": "S. Swaroop Vedula", "aff": [1], "url": null},
-    {"name": "Daniel Khashabi", "aff": [1], "url": null},
-    {"name": "Vishal M. Patel", "aff": [1], "url": null}
+    {
+      "name": "Tajamul Ashraf",
+      "aff": [
+        1
+      ],
+      "url": null
+    },
+    {
+      "name": "Tomas A. Cort",
+      "aff": [
+        2
+      ],
+      "url": null
+    },
+    {
+      "name": "Ibrahim Dehshini Ali",
+      "aff": [
+        2
+      ],
+      "url": null
+    },
+    {
+      "name": "Shameema Sikder",
+      "aff": [
+        2,
+        3
+      ],
+      "url": null
+    },
+    {
+      "name": "S. Swaroop Vedula",
+      "aff": [
+        3
+      ],
+      "url": null
+    },
+    {
+      "name": "Daniel Khashabi",
+      "aff": [
+        1
+      ],
+      "url": null
+    },
+    {
+      "name": "Vishal M. Patel",
+      "aff": [
+        1,
+        4
+      ],
+      "url": null
+    }
   ],
   "affiliations": [
-    {"id": 1, "name": "Johns Hopkins University"},
-    {"id": 2, "name": "Wilmer Eye Institute, Johns Hopkins University"}
+    {
+      "id": 1,
+      "name": "Department of Computer Science, Johns Hopkins University"
+    },
+    {
+      "id": 2,
+      "name": "Wilmer Eye Institute, Johns Hopkins University"
+    },
+    {
+      "id": 3,
+      "name": "Malone Center for Engineering in Healthcare, Johns Hopkins University"
+    },
+    {
+      "id": 4,
+      "name": "Department of Electrical and Computer Engineering, Johns Hopkins University"
+    }
   ],
   "links": {
     "code": "https://github.com/Tajamul21/SURGENT",
