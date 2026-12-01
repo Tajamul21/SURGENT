@@ -33,36 +33,6 @@ Tajamul Ashraf<sup>1</sup> · Tomas A. Cort<sup>2</sup> · Ibrahim Dehshini Ali<
 
 - **2026-12** — Website and evaluation code released. Data on Hugging Face: coming soon.
 
-## Results
-
-End-to-end answer accuracy (**Ans Acc**), accuracy from the clinician-verified evidence (**Summ.**), and two surgical-reasoning scores (evidence grounding **EG**, clinical factor recall **CFR**). \*Proprietary models on the fixed 200-task subset; all others on 1,905 tasks.
-
-| Model | Summ. | EG | CFR | Ans Acc |
-|---|:-:|:-:|:-:|:-:|
-| ***Open-weight VLMs (<13B parameters)*** | | | | |
-| MiniCPM-V-4.5 | 60.8 | 11.2 | 7.2 | **19.5** |
-| Gemma-4-E4B | 29.4 | 39.8 | 17.5 | **20.4** |
-| Qwen3.5-9B | 69.9 | 32.6 | 19.9 | **23.0** |
-| InternVL3.5-8B | 65.6 | 9.9 | 11.4 | **23.6** |
-| GLM-4.6V-Flash | 71.4 | 40.1 | 22.7 | **27.0** |
-| ***Open-weight VLMs (>13B parameters)*** | | | | |
-| Mistral-Small-3.2 | 47.5 | 22.3 | 11.0 | **24.0** |
-| Llama-4-Scout | 62.8 | 8.7 | 9.4 | **24.2** |
-| InternVL3.5-38B | 70.2 | 12.2 | 13.5 | **26.7** |
-| Qwen3.8-27B | 76.0 | 24.1 | 22.3 | **27.9** |
-| Gemma-4-31B | 72.0 | 22.4 | 21.0 | **31.4** |
-| ***Medical VLMs*** | | | | |
-| MedGemma-27B | 55.5 | 25.7 | 14.0 | **19.2** |
-| HealthGPT-Pro-27B | 68.4 | 4.0 | 5.9 | **20.8** |
-| Lingshu-32B | 49.3 | 9.4 | 9.9 | **23.9** |
-| Lingshu-7B | 43.7 | 8.1 | 10.3 | **25.8** |
-| ***Proprietary VLMs*** | | | | |
-| Gemini-3.1 Pro\* | 49.5 | 53.2 | 35.3 | **24.0** |
-| Claude-Opus-5.5\* | 70.0 | 61.7 | 56.5 | **44.5** |
-| GPT-6 Astra\* | 47.5 | 32.5 | 40.0 | **46.0** |
-
-Full tables (every metric, the 200-task subset, the second judge, the no-tool baselines) and an interactive explorer of every agent's trajectory are on the **[website](https://tajamul21.github.io/SURGENT/)**.
-
 ## Repository layout
 
 ```
