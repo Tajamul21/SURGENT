@@ -1109,3 +1109,5 @@ td.h--end-1 { background-color: rgb(var(--h-end) / .04); } td.h--end-2 { backgro
 .bib__bar { flex-wrap: wrap; gap: 8px; }
 @media (max-width: 520px) { .foot__end { grid-template-columns: auto auto; } .foot__end .foot__logos { grid-column: 1 / -1; grid-row: 1; justify-self: center; } }
 .res .ric { width: 1.15em; height: 1.15em; flex: none; }
+/* author: one punchline above the key numbers (paper's Sec. 4.3 heading) */
+.punch { margin: clamp(36px, 5vw, 64px) 0 clamp(18px, 2.4vw, 28px); font-size: clamp(1.7rem, 3.6vw, 3.1rem); font-weight: 600; line-height: 1.08; letter-spacing: -.045em; color: var(--ink); text-wrap: balance; }
