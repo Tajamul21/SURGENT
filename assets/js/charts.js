@@ -102,7 +102,7 @@ function dumbbell(R, W) {
   const groups = groupsOf(R);
   const H = top + groups.length * gh + R.views.main.rows.length * rh + 30;
   const x = lin(0, 100, lw, W - rw);
-  const svg = svgEl(W, H, `Ans Acc and Summ. of the ${R.views.main.rows.length} agents (Table 4).`);
+  const svg = svgEl(W, H, `Ans Acc and Summ. of the ${R.views.main.rows.length} agents.`);
   const g0 = s('g');
   xAxis(g0, x, [0, 20, 40, 60, 80, 100], top - 6, H - 22, (t) => `${t}%`);
   svg.append(g0);
@@ -127,14 +127,14 @@ function dumbbell(R, W) {
       if (!narrow) svg.append(text(W - rw + 18, cy, `${fmt(a)} → ${fmt(sm)}`, 't-val'));
       if (gp != null) svg.append(text(W - 4, cy, `${gp >= 0 ? '+' : ''}${fmt(gp)}`, 't-gap', 'end'));
       const m = hit(0, y, W, rh, `${r.name}: Ans Acc ${fmt(a)}%, Summ. ${fmt(sm)}%`,
-        () => ttv(`${fmt(a)}% → ${fmt(sm)}%`, `${r.name}${prop ? ' (200-task subset)' : ''}`, gp != null ? `${gp >= 0 ? '+' : ''}${fmt(gp)} points with the verified evidence (Table 16)` : ''));
+        () => ttv(`${fmt(a)}% → ${fmt(sm)}%`, `${r.name}${prop ? ' (200-task subset)' : ''}`, gp != null ? `${gp >= 0 ? '+' : ''}${fmt(gp)} points with the verified evidence` : ''));
       marks.push(m); svg.append(m);
       y += rh;
     }
   }
   roving(marks);
   return [legend([['dt2', '--coral', 'End-to-end (Ans Acc)'], ['dt2', '--teal', 'From the verified evidence (Summ.)'], ['ast', '--ink', `* proprietary VLMs, on the ${evalOn(R, true)}; the others on ${evalOn(R, false)}`]]), svg,
-    dataTable(['Model', 'Group', 'Ans Acc (%)', 'Summ. (%)', 'Gap (Table 16)'],
+    dataTable(['Model', 'Group', 'Ans Acc (%)', 'Summ. (%)', 'Gap'],
       R.views.main.rows.map((r) => [r.name, R.groups.find((g) => g.id === r.group).label, fmt(r.values.Ans), fmt(r.values.Summ), gap[r.model] != null ? fmt(gap[r.model]) : '–']))];
 }
 
@@ -351,7 +351,7 @@ function table15(R, W) {
     if (em) svg.append(text(pts[pts.length - 1][0] + 10, pts[pts.length - 1][1] + (row.model === 'claude-opus-5.5' ? 0 : 2), row.name, 't-lab'));
   }
   roving(marks);
-  return [svg, legend([['ln2', '--ink', 'Claude-Opus-5.5 and Gemma-4-31B'], ['ln2', '--mark-faint', `The other ${v.rows.length - 2} models of Table 15`]]),
+  return [svg, legend([['ln2', '--ink', 'Claude-Opus-5.5 and Gemma-4-31B'], ['ln2', '--mark-faint', `The other ${v.rows.length - 2} models`]]),
     dataTable(['Model', ...cols.map(label)], v.rows.map((r2) => [r2.name, ...cols.map((c) => fmt(r2.values[c]))]))];
 }
 

@@ -151,7 +151,7 @@ export async function mount(el) {
     } else if (v.id === 'second_judge') {
       thead.append(h('tr', { class: 'lbt__g' }, h('th', { class: 'lbt__corner', rowspan: '2', scope: 'col' }, 'Model'),
         h('th', { colspan: String(cs.length), scope: 'colgroup', class: 'g--judge', 'data-mode': 'judge' }, `${L.column_groups.surgical_reasoning} · second judge, Qwen3.5-27B`,
-          h('small', null, state.primary ? 'second line: primary judge, Gemini 2.5 Flash Lite (Table 4)' : 'reasoning quality · behaviour'))));
+          h('small', null, state.primary ? 'second line: primary judge, Gemini 2.5 Flash Lite' : 'reasoning quality · behaviour'))));
     } else {
       thead.append(h('tr', { class: 'lbt__g' }, h('th', { class: 'lbt__corner', rowspan: '2', scope: 'col' }, 'Model'),
         h('th', { colspan: String(cs.length), scope: 'colgroup', class: 'g--end', 'data-mode': 'end' }, 'Ans Acc on the 200-task subset', h('small', null, 'no tools vs agent'))));
@@ -195,7 +195,7 @@ export async function mount(el) {
       if (n != null) more.push(`n = ${fmtInt(n)} episodes`);
       if (few && caveat) more.push(caveat.text);
       if (isBest) more.push('Best in this column'); else if (isSecond) more.push('Second best in this column');
-      if (v.id === 'second_judge') more.push(`Primary judge (Table 4): ${fmt(row.values.gemini[c], 1)}`);
+      if (v.id === 'second_judge') more.push(`Primary judge: ${fmt(row.values.gemini[c], 1)}`);
       return ttv(fmt(x, meta.decimals ?? 1), `${row.name} · ${meta.name || meta.label}`, more.join(' · '));
     });
     if (few) td.tabIndex = 0;
@@ -241,12 +241,12 @@ export async function mount(el) {
     const before = new Map();
     if (animate && !reduced()) $$('tr[data-model]', table).forEach((tr) => before.set(tr.dataset.model, tr.getBoundingClientRect().top));
     const t = h('table', { class: `lbt lbt--${v.id}${v.id === 'no_tool' || v.id === 'second_judge' ? ' lbt--narrow' : ''}`, 'data-colset': v.id === 'main' || v.id === 'subset200' ? state.colset : 'all' },
-      h('caption', { class: 'sr-only' }, `${v.copy.table}. ${v.copy.caption}`), header(v), body(v), foot(v));
+      h('caption', { class: 'sr-only' }, v.copy.caption), header(v), body(v), foot(v));
     scroll.replaceChildren(t);
     table = t;
-    caption.replaceChildren(h('b', null, v.copy.table), ` · ${v.copy.label}`);
+    caption.replaceChildren(v.copy.label);
     const cav = caveatOf(v);
-    captionMore.replaceChildren(h('p', null, h('b', null, `${v.copy.table}. `), v.copy.caption),
+    captionMore.replaceChildren(h('p', null, v.copy.caption),
       h('ul', { class: 'notes' }, [cav ? cav.text : null, ...L.notes].filter(Boolean).map((n) => h('li', null, n))));
     primary.hidden = v.id !== 'second_judge';
     colset.style.display = v.id === 'main' || v.id === 'subset200' ? '' : 'none';

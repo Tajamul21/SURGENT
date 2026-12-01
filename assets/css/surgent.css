@@ -1118,3 +1118,6 @@ td.h--end-1 { background-color: rgb(var(--h-end) / .04); } td.h--end-2 { backgro
   box-shadow: 0 0 0 100vmax #0E6B61; clip-path: inset(0 -100vmax); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .punch { background: #12504A; box-shadow: 0 0 0 100vmax #12504A; } }
 :root[data-theme="dark"] .punch { background: #12504A; box-shadow: 0 0 0 100vmax #12504A; }
+/* author: no paper-location labels ("Table 4", "Sec. 4.3") anywhere on the site */
+.stat__src, .cap--src, .finding .src, p.src { display: none !important; }
+.tab small, .scard__fig { display: none !important; }

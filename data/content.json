@@ -725,7 +725,7 @@
     },
     "body": "Among wrong open-weight episodes, 41.4% contain no tool call and 31.0% have every call fail, so nearly three-quarters fail before any search begins; only 14.6% miss the moment and 8.0% misread evidence they obtained. A frequent cause is fabricated observations: in seven of the 14 open-weight models, over 80% of failed calls contain a tool response the model wrote itself (96.0% for Qwen3.8-27B, 98.2% for HealthGPT-Pro-27B). Proprietary models fail later in the chain: Claude-Opus-5.5 and Gemini-3.1 Pro break only 3.0% and 6.3% of their calls, and their wrong answers mostly misread the evidence (43.2% and 48.7%) or miss the moment (20.7% and 26.3%).",
     "more": [
-     "Cutting failed replies at the first self-written “Response:” lowers the share of failed calls from 58.7–99.4% to 9.9–59.7% for the seven affected models (an offline estimate, Table 19).",
+     "Cutting failed replies at the first self-written “Response:” lowers the share of failed calls from 58.7–99.4% to 9.9–59.7% for the seven affected models (an offline estimate).",
      "Some episodes stall: HealthGPT-Pro-27B repeats an identical call 3,493 times across its episodes."
     ],
     "charts": [
@@ -1145,7 +1145,7 @@
     "id": "arguments",
     "title": "Argument matching",
     "text": [
-     "Low Arg. is not an artefact of the IoU threshold: counting any overlap of time windows as a match raises Arg. by at most 8.1 points (Table 13)."
+     "Low Arg. is not an artefact of the IoU threshold: counting any overlap of time windows as a match raises Arg. by at most 8.1 points."
     ]
    },
    {
