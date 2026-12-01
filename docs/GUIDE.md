@@ -104,18 +104,33 @@ The API models (GPT-6 Astra, Claude Opus 5.5, Gemini 3.1 Pro), the reasoning jud
 
 ## 3. Running the benchmark
 
-**Servers.** Start the tool VLM, the tool server and an agent model:
+**Servers.** Open a separate terminal for each server, in the folder that holds the three clones, and leave it running. The conda environments are set up in the README (Installation).
+
+Terminal 1: the tool VLM.
 
 ```bash
+conda activate surgent-lmdeploy
 lmdeploy serve api_server $MODEL_DIR/qwen3-vl-32b-instruct --server-port 12585 --model-name qwen3-vl-32b-instruct --tp 2
-cd agentlego && TOOL_VLM_BASE=http://localhost:12585/v1 ./start_surgical_tools.sh qwen 16200
-vllm serve $MODEL_DIR/qwen3.8-27b --port 12603 --served-model-name qwen3.8-27b \
-     --allowed-local-media-path $PWD/opencompass/data/surgent --max-model-len 131072
+```
+
+Terminal 2: the tool server.
+
+```bash
+conda activate surgent-tools
+cd agentlego
+TOOL_VLM_BASE=http://localhost:12585/v1 ./start_surgical_tools.sh qwen 16200
+```
+
+Terminal 3: an agent model.
+
+```bash
+conda activate surgent-vllm
+vllm serve $MODEL_DIR/qwen3.8-27b --port 12603 --served-model-name qwen3.8-27b --allowed-local-media-path $PWD/opencompass/data/surgent --max-model-len 131072
 ```
 
 The agent ports and model names are listed in `AGENT_LLMS` in `configs/eval_surgent.py`.
 
-**The evaluation modes** (run from `opencompass/`):
+**The evaluation modes** (in a fourth terminal: `conda activate surgent-eval`, then run from `opencompass/`):
 
 ```bash
 # process-level: the gold history is given, the next step is predicted; no tool server is needed

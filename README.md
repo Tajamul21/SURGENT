@@ -125,10 +125,40 @@ git clone -b 0.2.5 https://github.com/open-compass/opencompass.git
 git clone -b v0.2.0 https://github.com/InternLM/agentlego.git
 cp -r SURGENT/opencompass/. opencompass/
 cp -r SURGENT/agentlego/.   agentlego/
+```
 
-pip install -e opencompass -r SURGENT/requirements/eval.txt     # 🧪 agent + scoring environment
-pip install -e agentlego   -r SURGENT/requirements/tools.txt    # 🛠️ tool-server environment
-pip install -r SURGENT/requirements/serving.txt                  # 🚀 vLLM / LMDeploy for the models
+Create four conda environments, one per job (run these from the folder that holds the three clones):
+
+🧪 `surgent-eval`: agent runs, scoring and the reasoning judge.
+
+```bash
+conda create -y -n surgent-eval python=3.10
+conda activate surgent-eval
+pip install -e opencompass -r SURGENT/requirements/eval.txt
+```
+
+🛠️ `surgent-tools`: the surgical tool server.
+
+```bash
+conda create -y -n surgent-tools python=3.11
+conda activate surgent-tools
+pip install -e agentlego -r SURGENT/requirements/tools.txt
+```
+
+👁️ `surgent-lmdeploy`: the tool VLM.
+
+```bash
+conda create -y -n surgent-lmdeploy python=3.11
+conda activate surgent-lmdeploy
+pip install lmdeploy
+```
+
+🚀 `surgent-vllm`: the open-weight agent models.
+
+```bash
+conda create -y -n surgent-vllm python=3.11
+conda activate surgent-vllm
+pip install vllm
 ```
 
 ---
@@ -142,17 +172,36 @@ Place them in `opencompass/data/surgent/`.
 
 ## 🚀 Evaluation
 
-**1. Start the servers** — the tool VLM, the tool server and an agent model:
+**1. Start the servers.** Open a separate terminal for each server, in the folder that holds the three clones, and leave it running.
+
+Terminal 1: the tool VLM.
 
 ```bash
+conda activate surgent-lmdeploy
 lmdeploy serve api_server $MODELS/qwen3-vl-32b-instruct --server-port 12585 --model-name qwen3-vl-32b-instruct --tp 2
-cd agentlego && TOOL_VLM_BASE=http://localhost:12585/v1 ./start_surgical_tools.sh qwen 16200
-vllm serve $MODELS/qwen3.8-27b --port 12603 --served-model-name qwen3.8-27b --max-model-len 131072
 ```
 
-**2. Run the three modes** (from `opencompass/`):
+Terminal 2: the tool server.
 
 ```bash
+conda activate surgent-tools
+cd agentlego
+TOOL_VLM_BASE=http://localhost:12585/v1 ./start_surgical_tools.sh qwen 16200
+```
+
+Terminal 3: an agent model.
+
+```bash
+conda activate surgent-vllm
+vllm serve $MODELS/qwen3.8-27b --port 12603 --served-model-name qwen3.8-27b --allowed-local-media-path $PWD/opencompass/data/surgent --max-model-len 131072
+```
+
+**2. Run the three modes** in a fourth terminal:
+
+```bash
+conda activate surgent-eval
+cd opencompass
+
 # 🧩 process-level: predict each next step from the verified history (no tool server needed)
 SURGENT_MODE=step SURGENT_AGENTS=qwen3.8-27b SURGENT_VIDEO=1 SURGENT_FRAMES=0 \
   python run.py configs/eval_surgent.py -w outputs/qwen3.8-27b/process
