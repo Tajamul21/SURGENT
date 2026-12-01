@@ -135,23 +135,7 @@ function hydratePeople(people) {
     });
     $$('.author__ph img', list).forEach((im) => im.addEventListener('error', () => im.replaceWith(mono(im.closest('.author').dataset.name))));
   }
-  /* logos: a null src shows the affiliation as text (masthead and footer); a src shows the logo */
-  if (people && Array.isArray(people.logos)) {
-    for (const lg of people.logos) {
-      const name = lg.name || '';
-      const imgs = (src, dark) => [h('img', { class: 'logo logo--light', src, width: String(lg.w || 222), height: String(lg.h || 68), alt: name, loading: 'lazy' }),
-        dark ? h('img', { class: 'logo logo--dark', src: dark, width: String(lg.w || 222), height: String(lg.h || 68), alt: '', loading: 'lazy' }) : null];
-      $$(`.affils [data-aff="${lg.aff}"]`).forEach((li) => {
-        const sup = li.querySelector('sup');
-        if (!lg.src && li.querySelector('img.logo')) { li.classList.remove('affil--logo'); li.replaceChildren(sup, h('span', null, name)); }
-        else if (lg.src && !li.querySelector('img.logo')) { li.classList.add('affil--logo'); li.replaceChildren(sup, ...imgs(lg.src, lg.src_dark), h('span', { class: 'sr-only' }, name)); }
-      });
-      $$(`.foot__logos [data-aff="${lg.aff}"]`).forEach((li) => {
-        if (!lg.src && li.querySelector('img.logo')) { li.classList.add('foot__aff'); li.replaceChildren(name); }
-        else if (lg.src && !li.querySelector('img.logo')) { li.classList.remove('foot__aff'); li.replaceChildren(...imgs(lg.src, lg.src_dark)); }
-      });
-    }
-  }
+  /* logos are rendered once by the page generator; affiliations stay text (author decision) */
 }
 fetchJSON('data/people.json').then(hydratePeople).catch(() => { /* names and monograms stay as generated */ });
 
