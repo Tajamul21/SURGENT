@@ -260,7 +260,7 @@ Phase, grounding, event and description tools share one tool VLM (Qwen3-VL-32B),
 
 ## Acknowledgements
 
-Built on [OpenCompass](https://github.com/open-compass/opencompass), [Lagent](https://github.com/InternLM/lagent) and [AgentLego](https://github.com/InternLM/agentlego). Videos come from [Cataract-1K](https://doi.org/10.1038/s41597-024-03193-4) (CC BY 4.0), [Cataract-101](https://ftp.itec.aau.at/datasets/ovid/cat-101/index.html) (CC BY-NC 4.0) and [Cataract-LMM](https://mjahmadee.github.io/Cataract-LMM/) (CC BY-NC-ND 4.0).
+Built on [OpenCompass](https://github.com/open-compass/opencompass), [Lagent](https://github.com/InternLM/lagent) and [AgentLego](https://github.com/InternLM/agentlego). Videos come from [Cataract-1K](https://doi.org/10.1038/s41597-024-03193-4), [Cataract-101](https://ftp.itec.aau.at/datasets/ovid/cat-101/index.html) and [Cataract-LMM](https://mjahmadee.github.io/Cataract-LMM/).
 
 <div align="center">
   <img src="https://user-images.githubusercontent.com/74038190/212284115-f47cd8ff-2ffb-4b04-b5bf-4d1c14c0247f.gif" width="100%" />
