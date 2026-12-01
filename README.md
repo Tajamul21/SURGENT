@@ -23,7 +23,7 @@ SURGENT
 Tomas A. Cort<sup>2</sup> &nbsp;·&nbsp;
 <a href="https://orcid.org/0009-0004-7198-8607">Ibrahim Dehshini Ali</a><sup>2</sup> &nbsp;·&nbsp;
 <a href="https://profiles.hopkinsmedicine.org/provider/shameema-sikder/2704317">Shameema Sikder</a><sup>2,3</sup> &nbsp;·&nbsp;
-<a href="https://malonecenter.jhu.edu/people/swaroop-vedula/">S. Swaroop Vedula</a><sup>3</sup> &nbsp;·&nbsp;
+<a href="https://malonecenter.jhu.edu/people/swaroop-vedula/">S. Swaroop Vedula</a><sup>3</sup><br>
 <a href="https://danielkhashabi.com/">Daniel Khashabi</a><sup>1</sup> &nbsp;·&nbsp;
 <a href="https://engineering.jhu.edu/vpatel36/">Vishal M. Patel</a><sup>1,4</sup>
 </p>
