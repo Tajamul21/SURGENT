@@ -33,9 +33,6 @@
 <a href="#">
   <img src="https://img.shields.io/badge/ArXiv-Coming%20Soon-red?style=for-the-badge&logo=arxiv" />
 </a>
-<a href="https://github.com/Tajamul21/SURGENT">
-  <img src="https://img.shields.io/badge/GitHub-Repository-black?style=for-the-badge&logo=github" />
-</a>
 <a href="LICENSE">
   <img src="https://img.shields.io/badge/License-Apache%202.0-blue?style=for-the-badge" />
 </a>
