@@ -81,7 +81,8 @@
     "arxiv": "https://arxiv.org/abs/2612.06609",
     "data": null,
     "video": null,
-    "site_url": null
+    "site_url": null,
+    "license": "https://github.com/Tajamul21/SURGENT/blob/main/LICENSE"
   },
   "venue": "arXiv:2612.06609 [cs.CV], December 2026",
   "contact": null,
