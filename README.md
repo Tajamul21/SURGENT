@@ -30,8 +30,8 @@
 <a href="#-data">
   <img src="https://img.shields.io/badge/Dataset-Coming%20Soon-yellow?style=for-the-badge&logo=huggingface" />
 </a>
-<a href="#">
-  <img src="https://img.shields.io/badge/ArXiv-Coming%20Soon-red?style=for-the-badge&logo=arxiv" />
+<a href="https://arxiv.org/abs/2612.06609">
+  <img src="https://img.shields.io/badge/arXiv-2612.06609-b31b1b?style=for-the-badge&logo=arxiv&logoColor=white" />
 </a>
 <a href="LICENSE">
   <img src="https://img.shields.io/badge/License-Apache%202.0-blue?style=for-the-badge" />
@@ -60,7 +60,8 @@
 ## 📰 News
 
 - 📅 **[12/01/2026]** 🌐 The [project website](https://tajamul21.github.io/SURGENT/) and the evaluation code are live.
-- 📅 **Coming soon** 🤗 The SURGENT dataset (annotations + videos) on Hugging Face, and the paper on arXiv.
+- 📅 **[12/03/2026]** 📄 The paper is on [arXiv](https://arxiv.org/abs/2612.06609).
+- 📅 **Coming soon** 🤗 The SURGENT dataset (annotations + videos).
 
 ---
 
@@ -230,8 +231,11 @@ Phase, grounding, event and description tools share one tool VLM (Qwen3-VL-32B),
   title   = {{SURGENT}: A Benchmark for Tool-Using Agents on Cataract Surgical Videos},
   author  = {Ashraf, Tajamul and Cort, Tomas A. and Ali, Ibrahim Dehshini and Sikder, Shameema and
              Vedula, S. Swaroop and Khashabi, Daniel and Patel, Vishal M.},
-  journal = {arXiv preprint},
-  year    = {2026}
+  journal = {arXiv preprint arXiv:2612.06609},
+  year    = {2026},
+  eprint  = {2612.06609},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CV}
 }
 ```
 
