@@ -78,14 +78,14 @@
   "links": {
     "code": "https://github.com/Tajamul21/SURGENT",
     "paper": null,
-    "arxiv": null,
+    "arxiv": "https://arxiv.org/abs/2612.06609",
     "data": null,
     "video": null,
     "site_url": null
   },
-  "venue": null,
+  "venue": "arXiv:2612.06609 [cs.CV], December 2026",
   "contact": null,
-  "bibtex": null,
+  "bibtex": "@article{ashraf2026surgent,\n  title   = {{SURGENT}: A Benchmark for Tool-Using Agents on Cataract Surgical Videos},\n  author  = {Tajamul Ashraf and Tomas A. Cort and Ibrahim Dehshini Ali and\n             Shameema Sikder and S. Swaroop Vedula and Daniel Khashabi and\n             Vishal M. Patel},\n  journal = {arXiv preprint arXiv:2612.06609},\n  year    = {2026},\n  eprint  = {2612.06609},\n  archivePrefix = {arXiv},\n  primaryClass  = {cs.CV}\n}",
   "bibtex_placeholder": "@article{ashraf2026surgent,\n  title   = {{SURGENT}: A Benchmark for Tool-Using Agents on Cataract Surgical Videos},\n  author  = {Tajamul Ashraf and Tomas A. Cort and Ibrahim Dehshini Ali and\n             Shameema Sikder and S. Swaroop Vedula and Daniel Khashabi and\n             Vishal M. Patel},\n  journal = {arXiv preprint arXiv:TODO},\n  year    = {2026},\n  note    = {TODO: replace with the arXiv BibTeX once the paper is posted}\n}",
   "license": null,
   "logos": null,
