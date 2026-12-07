@@ -1067,9 +1067,8 @@ td.h--end-1 { background-color: rgb(var(--h-end) / .04); } td.h--end-2 { backgro
 }
 
 /* author: resource links more visible (2026-12-01) */
-.mast__side .res { padding: .5rem 1rem; border: 1.5px solid var(--ink); border-radius: 999px; color: var(--ink); font-size: 1.02rem; font-weight: 600; text-decoration: none; }
-.mast__side .res:not(.is-soon) { background: var(--ink); color: var(--paper); }
-.mast__side .res:not(.is-soon):hover { background: var(--accent); border-color: var(--accent); }
+.mast__side .res { padding: .5rem 1rem; border: 1.5px solid var(--line-strong); border-radius: 999px; background: transparent; color: var(--ink-2); font-size: 1.02rem; font-weight: 600; text-decoration: none; transition: border-color .15s, color .15s, background-color .15s; }
+.mast__side .res:not(.is-soon):hover { border-color: var(--accent); color: var(--accent); background: var(--accent-wash, transparent); }
 .mast__side .res.is-soon { border-color: var(--line-strong); color: var(--ink-2); background: transparent; }
 .mast__side .res.is-soon small { color: var(--ink-2); border-color: var(--line-strong); }
 .affils { flex-wrap: wrap; }
