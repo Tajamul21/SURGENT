@@ -844,7 +844,7 @@ td.h--end-1 { background-color: rgb(var(--h-end) / .04); } td.h--end-2 { backgro
 .pill[disabled] { opacity: .5; cursor: not-allowed; }
 .pill[disabled]:hover { background: transparent; }
 .bib--placeholder .bib__code { color: var(--muted); }
-.foot { padding: 36px 0 30px; border-top: 1px solid var(--line); background: var(--paper); }
+.foot { padding: 36px 0 30px; background: var(--paper); }
 .foot__logos { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 30px; margin-bottom: 22px; }
 .foot__logos .logo { width: 222px; height: auto; }
 .foot__aff { padding-left: 30px; border-left: 1px solid var(--line); font-size: .9rem; font-weight: 600; color: var(--ink-2); }
