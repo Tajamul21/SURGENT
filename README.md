@@ -89,7 +89,7 @@ SURGENT/
 │   ├── opencompass/models/                 ReAct agent wrapper (Lagent) and API client
 │   └── tools/surgent/                      reasoning judge, baselines, every analysis in the paper
 ├── agentlego/                         the 20 surgical tools and the tool server
-├── dataset_construction/              question generation and media rebuilding
+├── dataset_construction/              question generation, data setup script, media rebuilding
 ├── human_study/                       clinician rating protocol and agreement scripts
 ├── requirements/                      eval.txt · tools.txt · serving.txt
 └── docs/GUIDE.md                      detailed guide: every switch, metric and script
@@ -147,8 +147,14 @@ pip install vllm
 
 ## 🤗 Data
 
-The annotations (Parquet + JSON) and the 537 videos will be released on Hugging Face — **coming soon**.
-Place them in `opencompass/data/surgent/`.
+The annotations (tasks, verified trajectories, tool specs, tables) will be released in the **Johns Hopkins Research Data Repository**: DOI [10.7281/T1WHVNFK](https://doi.org/10.7281/T1WHVNFK) — **coming soon**.
+
+The videos are **not redistributed**. They come from three public datasets ([Cataract-1K](https://doi.org/10.1038/s41597-024-03193-4), [Cataract-101](https://ftp.itec.aau.at/datasets/ovid/cat-101/index.html), [Cataract-LMM](https://mjahmadee.github.io/Cataract-LMM/)). Download them from their sources, then one command checks every file against its SHA-256 and builds the data folder (clips and frame images included):
+
+```bash
+python SURGENT/dataset_construction/setup_data.py \
+    --deposit /path/to/SURGENT_data --sources /path/to/source_videos --out opencompass/data/surgent
+```
 
 ---
 

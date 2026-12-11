@@ -7,7 +7,7 @@ This is the code for **SURGENT**, a benchmark for tool-using agents on cataract 
 - the zero-tool baselines;
 - every analysis reported in the paper.
 
-The benchmark data (JSON annotations and videos) will be released on Hugging Face (coming soon).
+The benchmark annotations will be released in the Johns Hopkins Research Data Repository (coming soon); the videos come from their three public sources (see section 2.2).
 
 ```
             ┌────────────────────────────┐       tool calls        ┌──────────────────────────────────┐
@@ -74,18 +74,23 @@ The work runs in three Python environments:
 | tools | the tool server | `agentlego` 0.2.0, `torch`, `torchvision` (RAFT), `transformers` (`IDEA-Research/grounding-dino-base`, `facebook/sam-vit-huge`), `easyocr`, `opencv-python` |
 | serving | agent models and the tool VLM | `vllm` (open agent models), `lmdeploy` (tool VLM Qwen3-VL-32B) |
 
-`ffmpeg` is needed for `prepare_media.py`.
+`ffmpeg` is needed for `setup_data.py` and `prepare_media.py`.
 
 ### 2.2 Data
 
+The annotations are in the data deposit (Johns Hopkins Research Data Repository, DOI 10.7281/T1WHVNFK). The deposit holds no video: the videos stay at their public sources. `video_manifest.csv` in the deposit lists every video with its source and SHA-256.
+
 ```bash
-mkdir -p opencompass/data/surgent
-cp /path/to/SURGENT_data/*.json opencompass/data/surgent/
-python /path/to/SURGENT_code/dataset_construction/prepare_media.py \
-       --data /path/to/SURGENT_data --videos /path/to/source_videos --out opencompass/data/surgent
+python dataset_construction/setup_data.py \
+       --deposit /path/to/SURGENT_data --sources /path/to/source_videos --out opencompass/data/surgent
 ```
 
-`--videos` points at local copies of the three public datasets the videos come from: Cataract-1K, Cataract-101 and Cataract-LMM. The script then rebuilds the media the JSON refers to:
+`--sources` points at local copies of the three public datasets the videos come from: Cataract-1K, Cataract-101 and Cataract-LMM (any folder layout; files are matched by name). The script
+- copies the benchmark JSON files to `--out`;
+- checks every video against the SHA-256 in `video_manifest.csv` (`--verify size` is faster, `--verify none` skips it);
+- calls `prepare_media.py`, which builds the media the JSON refers to.
+
+The media that `prepare_media.py` rebuilds:
 - the capsulorhexis clips (cut with the times in `clip_boundaries.json`);
 - their 1 fps frames;
 - the key frames of the reference trajectories;
