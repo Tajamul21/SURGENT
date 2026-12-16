@@ -17,7 +17,7 @@ Options:
   --link                        hard-link the full videos instead of copying them (same file system only)
   --allow-missing               continue when some videos are not found (tasks on them cannot be run)
 
-Get the videos from (see the licences in the deposit README):
+Get the videos from (see the licenses in the deposit README):
   Cataract-1K   https://doi.org/10.1038/s41597-024-03193-4
   Cataract-101  https://ftp.itec.aau.at/datasets/ovid/cat-101/index.html
   Cataract-LMM  https://mjahmadee.github.io/Cataract-LMM/
